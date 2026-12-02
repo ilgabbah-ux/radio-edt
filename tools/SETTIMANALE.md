@@ -1,0 +1,35 @@
+# Radio EDT – lavoro settimanale (domenica sera) · motore v3
+
+Dal 1 dicembre 2026 la radio è a pezzi singoli: `lib/*.m4a` (brani, jingle, pubblicità, parlati) e il palinsesto di ogni giorno in
+`pal/AAAA-MM-GG.json` (lo leggono sito e app). I programmi, i conduttori e le regole sono in `tools/palinsesto.py`.
+Il TG del Gabbah è giornaliero: vedi `tools/TG.md`.
+
+## Ogni settimana (domenica sera, nel cloud)
+1. Clona il repo `ilgabbah-ux/radio-edt` (accesso push).
+2. CLASSIFICA EDT (va in onda sabato e domenica 10–11):
+   `python3 tools/classifica.py conta` → top 5 dei brani più votati con le reazioni dell'app negli ultimi 7 giorni
+   (se i voti non bastano completa la redazione: dillo nell'intro). Scrivi 7 battute: intro (Costa), annuncio n.5 (Costa), n.4 (Svetlana),
+   n.3 (Costa), n.2 (Svetlana), n.1 (Costa), chiusura (Svetlana, ricorda di votare con le reazioni 🔥🍺😂🤘).
+   Genera UNA voce per personaggio con tutte le sue battute separate da "[long pause] [long pause]", poi taglia sui silenzi:
+   `python3 tools/split.py voce.mp3 N prefisso_` (N = numero di battute). Poi
+   `python3 tools/classifica.py monta intro n5 n4 n3 n2 n1 chiusura` (i 7 mp3 in quest'ordine).
+3. PARLATI DELLA SETTIMANA rinnovati (stesse fasce, testi nuovi): almeno v-maggie-1, v-maggie-2, v-maggie-3 (barzellette per bambini,
+   pulite, 2 a clip), v-edt-news (Svetlana), e 4 a scelta fra gli altri slot (elenco in tools/settimana.py), voce del conduttore giusto.
+   Per ognuno: `python3 tools/settimana.py SLOT voce1.mp3 [voce2.mp3 ...]` (se il parlato è un dialogo, una generazione per voce e i file in fila).
+4. `python3 tools/palinsesto.py 14 --from <domani>` (NON rigenerare oggi: ha già TG e parlati del giorno).
+5. Commit normale e `git push origin main`.
+6. Riassumi in poche righe la classifica e i parlati nuovi.
+
+Voci ElevenLabs (model_id eleven_v4, generations_count 1): Costa d5aq7SPPlFdLuBivODyV, Miti ehDo2S3O4QrHlbEmoaoA, Linus pmEPcOoVpj60IczsK1Mt,
+Angelo P6fExca9aUjiGSYEmuvr, Gusta FU3Z2wRTFlYUCtPTYooS, Erika A0fYvjG1BzKZpMZH7Orb, Sergione 9TAAE2PIfUmJnOyCPFQu, Mirco zOKyCJJpDxRyDqKSdptk,
+Svetlana h9lZ6idL2GeKKarend4L, Katiusha 6Q6pz5rSDEoPiYWAGxZb, Irina pg6wvUIFOFVwycShHpZP, Purcello gjPPpOqtyRozWhl7Loww, Renard Y1h2sg7p1f4pG3xQNkL0 (Rock+ 11–12, base tools/beds/rock.m4a),
+Gabbah eZvVH4Fw9PHd2RmA5XnA, Casco Parlante s2wvuS7SwITYg8dqsJdn, Maggie m8F8F2jyrUFZrIlGrm0e.
+
+Regole testi: italiano, goliardico EDT; "EDT" si scrive "E di ti"; niente battute sulla moglie di Angelo; battute su Renard e Linus
+sempre diverse; non inventare fatti reali. Il repo cresce poco (pezzi singoli): se supera ~3 GB chiedere al Gabbah prima di azzerare la storia.
+I file `*.tpl.html` in tools/ sono i modelli puliti. La pagina si rigenera con `python3 tools/make_pages3.py <versione> index.html`.
+
+## App di prova (APK)
+Ogni nuova versione dell'app di prova va pubblicata in `app/RadioEDT-prova.apk` con `app/latest.json` ({"code": versionCode, "name", "apk"}):
+le app di prova installate la scaricano da sole all'apertura. L'APK va firmato sempre con la stessa chiave di debug
+(copia sul Mac in "Radio EDT/app/firma (NON PERDERE)/debug.keystore"), altrimenti l'aggiornamento non si installa.

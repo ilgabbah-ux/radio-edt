@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio EDT</title>
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.">
+<meta property="og:title" content="Radio EDT"><meta property="og:description" content="La radio dell'Enduro Drinking Team"><meta property="og:image" content="https://ilgabbah-ux.github.io/radio-edt/thumb.jpg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: goliardico da garage enduro, rifinito come un'autoradio vera.
+   IDEA: la radio del cruscotto del Terrano, accesa di notte sulla collina con l'antenna.
+   PICTURE: foto AI a tutta larghezza (Fake Domi e Terrano sotto il traliccio) con il frontalino della radio sopra.
+   COLOUR and TYPE: nero notte, giallo Fake Domi #ffd21f, rosso EDT #e0262b; Oswald titoli, Share Tech Mono solo nel display LCD.
+   LAYOUT: foto + logo in alto, frontalino che la sormonta, poi scaletta e richieste in colonna. */
+:root{color-scheme:dark;--bg:light-dark(#f3f0ea,#0b0b0d);--ink:light-dark(#151515,#f1efe9);--mut:light-dark(#5d5a55,#9a968e);--card:light-dark(#fff,#141417);--lcd:#ffd21f;--red:#e0262b;--line:light-dark(#ddd6ca,#26262b)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:30px;margin-bottom:14px}
+.hero{position:relative;overflow:hidden;min-height:clamp(420px,56vw,600px);background:#07070a;color:#fff;isolation:isolate}
+.hero .bg{position:absolute;inset:-4%;background:url(img/hero2.jpg) 70% 50%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;z-index:-2}
+@media(max-width:700px){.hero .bg{background-image:url(img/hero2m.jpg);background-position:60% 40%}}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,1%)}}
+.hero .haze{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 85% 30%,rgba(224,38,43,.28),transparent 70%),linear-gradient(90deg,rgba(7,7,10,.92) 0%,rgba(7,7,10,.55) 38%,rgba(7,7,10,0) 65%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 70%,var(--bg) 100%);animation:glow 3.2s ease-in-out infinite}
+@media(max-width:700px){.hero .haze{background:radial-gradient(70% 40% at 80% 25%,rgba(224,38,43,.3),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 30%,rgba(7,7,10,.75) 62%,var(--bg) 100%)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.82}}
+.top{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:16px max(4vw,14px)}
+.onair{font:700 13px/1 "Share Tech Mono",monospace;letter-spacing:.18em;color:#ff4b4f;border:2px solid #ff4b4f;border-radius:6px;padding:7px 10px 6px;text-shadow:0 0 8px #ff2a2f,0 0 18px #ff2a2f;box-shadow:0 0 10px rgba(255,42,47,.6),inset 0 0 8px rgba(255,42,47,.4);animation:flick 4s infinite}
+@media(min-width:701px){.onair{display:none}}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.live{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:20px;font-size:14px;font-weight:600;white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(224,38,43,.7);animation:pulse 1.6s infinite}
+.live[hidden]{display:none}
+.title{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:0 max(4vw,14px) 92px;margin-top:clamp(20px,7vw,110px)}
+@media(max-width:700px){.title{flex-direction:column;align-items:flex-start;margin-top:clamp(120px,40vw,240px)}}
+.disc{position:relative;flex:none;width:clamp(140px,19vw,240px);aspect-ratio:1}
+.disc .vinyl{position:absolute;inset:0;border-radius:50%;background:url(img/vinile.webp) center/cover;box-shadow:0 0 0 2px rgba(224,38,43,.9),0 0 26px rgba(224,38,43,.6),0 14px 40px rgba(0,0,0,.75);animation:spin 3.6s linear infinite;animation-play-state:paused}
+.disc .sheen{position:absolute;inset:0;border-radius:50%;background:url(img/vinile_riflesso.png) center/cover;pointer-events:none}
+.isOn .disc .vinyl{animation-play-state:running}
+.disc .wave{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,75,79,.7);opacity:0;pointer-events:none}
+.isOn .disc .wave{animation:wave 2.4s ease-out infinite}.isOn .disc .wave:nth-child(2){animation-delay:.8s}.isOn .disc .wave:nth-child(3){animation-delay:1.6s}
+@keyframes wave{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title h1{font-size:clamp(46px,8.5vw,96px);line-height:.95;text-shadow:0 4px 24px rgba(0,0,0,.8)}.title h1 b{color:var(--lcd);text-shadow:0 0 18px rgba(255,214,0,.45),0 4px 24px rgba(0,0,0,.8)}
+.title .freq{display:inline-block;margin-bottom:8px;font:600 13px/1 "Share Tech Mono",monospace;letter-spacing:.2em;color:var(--lcd);background:rgba(0,0,0,.5);padding:6px 10px;border-radius:4px}
+.title p{margin:10px 0 0;font-size:clamp(15px,2vw,19px);max-width:30ch;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+@media(prefers-reduced-motion:reduce){.hero .bg,.hero .haze,.onair,.disc .vinyl,.isOn .disc .wave{animation:none}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.unit{position:relative;z-index:2;margin-top:-56px;background:linear-gradient(180deg,#25252b,#111114);border-radius:22px;padding:clamp(14px,2.6vw,24px);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);color:#f1efe9;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.6vw,28px);align-items:center;border-top:4px solid var(--red)}
+.cover{width:clamp(96px,15vw,168px);aspect-ratio:1;border-radius:12px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.5);background:#222}
+.lcd{background:#1d1a08;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 2px #000,inset 0 0 26px rgba(255,210,31,.12);font-family:"Share Tech Mono",monospace;color:var(--lcd);text-shadow:0 0 8px rgba(255,210,31,.55);overflow:hidden}
+.lcd .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.85;white-space:nowrap}
+.lcd .row span:first-child{overflow:hidden;text-overflow:ellipsis}
+.now{font-size:clamp(20px,3.6vw,32px);line-height:1.15;margin:8px 0 4px;white-space:nowrap;overflow:hidden}
+.now span{display:inline-block}.now.scroll span{animation:marq 9s ease-in-out infinite alternate}
+@keyframes marq{0%,25%{transform:translateX(0)}75%,100%{transform:translateX(var(--d,0px))}}
+.next{font-size:13px;opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar{height:6px;background:rgba(255,210,31,.18);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lcd)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:16px}.eq span{width:4px;background:var(--lcd);height:4px;border-radius:1px}
+.playing .eq span{animation:eq .9s infinite ease-in-out alternate}.eq span:nth-child(2){animation-delay:.2s}.eq span:nth-child(3){animation-delay:.45s}.eq span:nth-child(4){animation-delay:.1s}.eq span:nth-child(5){animation-delay:.6s}
+@keyframes eq{from{height:4px}to{height:16px}}
+@media(prefers-reduced-motion:reduce){.playing .eq span,.now.scroll span,.live i{animation:none}.playing .eq span{height:12px}}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.knob{width:clamp(96px,14vw,136px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#4a4a52,#1a1a1e 70%);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.12),0 0 0 6px #0a0a0c,0 0 0 8px var(--red);display:grid;place-items:center;color:var(--lcd)}
+.knob svg{width:42%;height:42%}.knob:focus-visible{outline:3px solid var(--lcd);outline-offset:6px}
+.vol{display:flex;align-items:center;gap:6px;font-size:13px;color:#9a968e}
+input[type=range]{accent-color:var(--lcd);width:110px;height:44px}
+.hint{font-size:13px;color:var(--mut);margin:10px 4px 0}
+.sec{padding:clamp(26px,4vw,48px) 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{display:flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;padding:6px 14px 6px 6px;min-height:44px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.sched .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;text-align:right}
+.sched .k{font-size:13px;color:var(--mut);white-space:nowrap}
+.sched li.on{background:light-dark(#fff4c2,#2a2408);font-weight:600}.sched li.on .t{color:var(--ink)}
+.sched li.past{opacity:.5}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,36px);align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input[type=text],textarea{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focus-visible{outline:3px solid var(--lcd);outline-offset:2px}
+.send{font:700 16px Inter,sans-serif;min-height:46px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.msgs li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:12px;padding:12px 14px}
+.msgs b{display:block}.msgs small{color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
+@media(max-width:700px){.unit{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between}.req{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.unit{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bg" aria-hidden="true"></div><div class="haze" aria-hidden="true"></div>
+  <div class="top"><span class="live" id="live" hidden><i></i><span id="liveN">1 in ascolto ora</span></span><span class="onair" aria-hidden="true">ON AIR</span></div>
+  <div class="title">
+    <div class="disc" aria-hidden="true"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="vinyl"></div><div class="sheen"></div></div>
+    <div><span class="freq">● IN DIRETTA 24/7</span><h1>Radio <b>EDT</b></h1><p>La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.</p></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="unit" id="unit" aria-label="Lettore Radio EDT">
+    <img class="cover" id="cover" src="img/A.jpg" alt="">
+    <div>
+      <div class="lcd" aria-live="polite">
+        <div class="row"><span id="hourLbl">ORA A</span><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span id="clock">--:--</span></div>
+        <div class="now" id="now"><span id="nowT">Premi play per andare in onda</span></div>
+        <div class="next" id="next">&nbsp;</div>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="knob" id="play" aria-label="Accendi la radio"><svg id="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+    </div>
+  </section>
+  <p class="hint" id="hint">In diretta: tutti sentono lo stesso pezzo nello stesso momento. Dalle 23 alle 6 c'è la Notte Ignorante, a dicembre lo speciale Natale.</p>
+
+  <section class="sec">
+    <h2>Scaletta</h2>
+    <div class="tabs" id="tabs"></div>
+    <ul class="sched" id="list"></ul>
+  </section>
+
+  <section class="sec">
+    <h2>Richieste e dediche</h2>
+    <div class="req">
+      <form id="form">
+        <label>Il tuo nome<input type="text" id="fName" maxlength="40" autocomplete="nickname" required></label>
+        <label>Pezzo richiesto o dedica<textarea id="fMsg" maxlength="280" required placeholder="Es. Frattura Easy per Mirco, che è in mutua"></textarea></label>
+        <button class="send" id="send" type="submit">Manda alla radio</button>
+        <span class="note" id="fNote">Le richieste le legge il Gabbah e finiscono nei prossimi parlati.</span>
+      </form>
+      <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
+    </div>
+  </section>
+  <footer>Radio EDT · musica e voci dell'Enduro Drinking Team · parlati settimana 1</footer>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const S={"A":{"total":3347.2,"parts":[["ora_A_0.mp3",1500.0],["ora_A_1.mp3",1500.0],["ora_A_2.mp3",347.22]],"cues":[[0.0,"Oggi Giro Easy – intro 26","song"],[61.8,"Fango senza Pietà","song"],[302.9,"EDT News con Svetlana","talk"],[375.9,"Kick Up the Dust","song"],[605.2,"Mud Monster","song"],[729.6,"Radio EDT","jingle"],[732.6,"Enduro is not a crime!","song"],[925.3,"Same Blood","song"],[1168.3,"Pubblicità – Sono un endurista semplice","jingle"],[1185.7,"Costa vs Linus","song"],[1364.6,"Radio EDT","jingle"],[1367.4,"The Mud Critter","song"],[1523.9,"L'enduro non è reato","song"],[1658.6,"Ansia da Colonnina","song"],[1873.0,"Il meteo per enduristi con Costa","talk"],[1914.0,"Radio EDT","jingle"],[1918.0,"L'ultimo e poi andiamo!","song"],[2084.3,"Fibra & Corazón","song"],[2266.0,"Leventino 2026","song"],[2617.9,"Euro Zero Inferno","song"],[2825.2,"Suka Suka","song"],[2992.5,"Bosco Veloce – Giro Easy Cap. 2","song"],[3143.9,"Non Voglio Tornare","song"],[3343.1,"Radio EDT","jingle"]]},"B":{"total":3443.9,"parts":[["ora_B_0.mp3",1500.0],["ora_B_1.mp3",1500.0],["ora_B_2.mp3",443.9]],"cues":[[0.0,"Oggi Giro Easy – intro 26 short","song"],[39.2,"Il Re dell'Ignoranza","song"],[266.2,"La telefonata in diretta: Angelo","talk"],[317.5,"Radio EDT","jingle"],[322.0,"Il Bosco dell'Ignoranza","song"],[577.3,"I Re dell'Ignoranza 4x4","song"],[803.4,"Supereroi contro le GEV!","song"],[1035.7,"Pubblicità – Fuck the GEV","jingle"],[1050.4,"Radio EDT","jingle"],[1056.7,"EDT Battle – Sergione vs Renard","song"],[1244.5,"Radio EDT","jingle"],[1247.2,"Gusta Ranch","song"],[1500.7,"Gas a martello – Gusta Ranch Reloaded","song"],[1701.2,"Ti Fa Male La Gamba? – Trial Team 4x4","song"],[1938.0,"Radio EDT","jingle"],[1942.9,"Classifica cadute con il Casco Parlante","talk"],[1987.7,"Mirco vs Miti","song"],[2165.0,"Purcello vs Paletta","song"],[2341.1,"Palettosky","song"],[2530.9,"La Ballata di Paletta","song"],[2739.3,"Giro Easy (Motovigna 2026)","song"],[2903.2,"Angelo Potter SKA","song"],[3077.6,"Angelo Potter","song"],[3268.2,"Angelo","song"],[3439.7,"Radio EDT","jingle"]]},"C":{"total":3473.6,"parts":[["ora_C_0.mp3",1500.0],["ora_C_1.mp3",1500.0],["ora_C_2.mp3",473.63]],"cues":[[0.0,"Giro Easy – intro 26","song"],[66.6,"Radio EDT","jingle"],[72.9,"Prosecco e Spritz","song"],[301.3,"Il meteo per enduristi con Costa","talk"],[342.2,"Le Ragazze dell'EDT","song"],[515.7,"Caldo Africano","song"],[711.1,"Che Calor","song"],[913.5,"Pubblicità – Eau de Trail","jingle"],[930.2,"Radio EDT","jingle"],[935.3,"Angelo vs Gabbah","song"],[1107.1,"Radio EDT","jingle"],[1111.3,"Sardo-disco 2026","song"],[1328.5,"Sardegna, Mare și Haos","song"],[1494.4,"EDT Manele 3","song"],[1775.9,"La telefonata in diretta: Angelo","talk"],[1827.3,"Mirco e Gabbah Fest","song"],[2046.7,"Mirco e Gabbah – Ci siamo!","song"],[2228.5,"Bubi Bubi Dale","song"],[2359.3,"Mami lo Spritz!","song"],[2618.7,"Radio EDT","jingle"],[2624.8,"Brindisi Easy – Giro Easy Cap. 4","song"],[2735.5,"Disgelo Dance","song"],[2919.6,"Ciao Bela (Sensa Dopie)","song"],[3059.6,"Mirco e Gabbah Fest Edition","song"],[3212.0,"EDT Manele 4","song"],[3469.4,"Radio EDT","jingle"]]},"D":{"total":3401.5,"parts":[["ora_D_0.mp3",1500.0],["ora_D_1.mp3",1500.0],["ora_D_2.mp3",401.55]],"cues":[[0.0,"Giro Easy Extended","song"],[110.4,"Palincana","song"],[305.0,"Radio EDT","jingle"],[309.2,"Racconto dal deserto – Marocco","talk"],[352.7,"Frattura Easy!","song"],[555.3,"Da Domani!","song"],[742.5,"Vai Ciccio","song"],[926.5,"Radio EDT","jingle"],[930.7,"Pubblicità – FAN Q LO, Trial Team 4x4","jingle"],[946.4,"Stan del Gabbah (Sad to Mad)","song"],[1084.9,"Radio EDT","jingle"],[1088.1,"Marocco Adventure – Dune Run","song"],[1268.2,"Marocco Adventure – Benzina e Kasbah","song"],[1442.1,"La Solitudine (della T7)","song"],[1662.0,"Camomilla Vibes","song"],[1827.5,"Radio EDT","jingle"],[1834.2,"EDT News con Svetlana","talk"],[1907.2,"Mamma ho detto no!","song"],[2088.4,"Hackerato","song"],[2346.7,"Orto bio!!","song"],[2528.6,"Quanto Costa?","song"],[2670.9,"La Fossa dell'Ippopotamo","song"],[2910.0,"Lulù (Che fastidio)","song"],[3099.9,"Marocco Adventure – Dune Run (B)","song"],[3275.4,"Marocco Adventure – Gas Aperto","song"],[3397.4,"Radio EDT","jingle"]]},"N":{"total":3230.9,"parts":[["ora_N_0.mp3",1500.0],["ora_N_1.mp3",1500.0],["ora_N_2.mp3",230.95]],"cues":[[0.0,"Radio EDT","jingle"],[5.0,"Valkyrie Kick","song"],[182.1,"Hell Can Wait","song"],[384.3,"Ethereal Hammer","song"],[500.6,"Porco Dio!","song"],[667.2,"Radio EDT","jingle"],[669.9,"Speaker Test","song"],[786.9,"Bollo addio! Pieno? Porco Dio!","song"],[934.1,"Costa Gay","song"],[1151.6,"Halloween (Trial Team Night)","song"],[1345.6,"Radio EDT","jingle"],[1348.9,"Gas a martello – Gusta Ranch Reloaded","song"],[1549.4,"Fango senza Pietà","song"],[1788.4,"Mud Monster","song"],[1910.7,"The Mud Critter","song"],[2067.2,"Euro Zero Inferno","song"],[2276.6,"Radio EDT","jingle"],[2279.6,"I Re dell'Ignoranza 4x4","song"],[2505.7,"Supereroi contro le GEV!","song"],[2735.9,"Kick Up the Dust","song"],[2965.2,"Hackerato","song"],[3225.5,"Radio EDT","jingle"]]},"XA":{"total":3546.8,"parts":[["ora_XA_0.mp3",1500.0],["ora_XA_1.mp3",1500.0],["ora_XA_2.mp3",546.85]],"cues":[[0.0,"Oggi Giro Easy – intro 26","song"],[63.9,"Radio EDT","jingle"],[67.9,"Jingle Brap!","song"],[261.4,"Fango senza Pietà","song"],[502.6,"EDT News con Svetlana","talk"],[575.6,"Kick Up the Dust","song"],[804.9,"Mud Monster","song"],[929.2,"Radio EDT","jingle"],[932.2,"Enduro is not a crime!","song"],[1124.9,"Same Blood","song"],[1367.9,"Pubblicità – Sono un endurista semplice","jingle"],[1385.3,"Costa vs Linus","song"],[1564.2,"Radio EDT","jingle"],[1567.1,"The Mud Critter","song"],[1723.6,"L'enduro non è reato","song"],[1858.2,"Ansia da Colonnina","song"],[2072.7,"Il meteo per enduristi con Costa","talk"],[2113.6,"Radio EDT","jingle"],[2117.6,"L'ultimo e poi andiamo!","song"],[2283.9,"Fibra & Corazón","song"],[2465.6,"Leventino 2026","song"],[2817.5,"Euro Zero Inferno","song"],[3024.9,"Suka Suka","song"],[3192.1,"Bosco Veloce – Giro Easy Cap. 2","song"],[3343.5,"Non Voglio Tornare","song"],[3542.7,"Radio EDT","jingle"]]},"XB":{"total":3647.8,"parts":[["ora_XB_0.mp3",1500.0],["ora_XB_1.mp3",1500.0],["ora_XB_2.mp3",647.84]],"cues":[[0.0,"Oggi Giro Easy – intro 26 short","song"],[41.3,"Radio EDT","jingle"],[45.4,"All I Want for Xmas is EDT","song"],[243.2,"Il Re dell'Ignoranza","song"],[470.1,"La telefonata in diretta: Angelo","talk"],[521.4,"Radio EDT","jingle"],[525.9,"Il Bosco dell'Ignoranza","song"],[781.3,"I Re dell'Ignoranza 4x4","song"],[1007.3,"Supereroi contro le GEV!","song"],[1239.6,"Pubblicità – Fuck the GEV","jingle"],[1254.4,"Radio EDT","jingle"],[1260.6,"EDT Battle – Sergione vs Renard","song"],[1448.4,"Radio EDT","jingle"],[1451.2,"Gusta Ranch","song"],[1704.6,"Gas a martello – Gusta Ranch Reloaded","song"],[1905.1,"Ti Fa Male La Gamba? – Trial Team 4x4","song"],[2141.9,"Radio EDT","jingle"],[2146.8,"Classifica cadute con il Casco Parlante","talk"],[2191.6,"Mirco vs Miti","song"],[2368.9,"Purcello vs Paletta","song"],[2545.0,"Palettosky","song"],[2734.8,"La Ballata di Paletta","song"],[2943.2,"Giro Easy (Motovigna 2026)","song"],[3107.2,"Angelo Potter SKA","song"],[3281.6,"Angelo Potter","song"],[3472.2,"Angelo","song"],[3643.7,"Radio EDT","jingle"]]},"XC":{"total":3687.5,"parts":[["ora_XC_0.mp3",1500.0],["ora_XC_1.mp3",1500.0],["ora_XC_2.mp3",687.52]],"cues":[[0.0,"Giro Easy – intro 26","song"],[66.6,"Radio EDT","jingle"],[70.6,"Christmas Madness","song"],[280.5,"Radio EDT","jingle"],[286.8,"Prosecco e Spritz","song"],[515.2,"Il meteo per enduristi con Costa","talk"],[556.1,"Le Ragazze dell'EDT","song"],[729.6,"Caldo Africano","song"],[925.0,"Che Calor","song"],[1127.4,"Pubblicità – Eau de Trail","jingle"],[1144.1,"Radio EDT","jingle"],[1149.2,"Angelo vs Gabbah","song"],[1321.0,"Radio EDT","jingle"],[1325.2,"Sardo-disco 2026","song"],[1542.4,"Sardegna, Mare și Haos","song"],[1708.3,"EDT Manele 3","song"],[1989.8,"La telefonata in diretta: Angelo","talk"],[2041.2,"Mirco e Gabbah Fest","song"],[2260.6,"Mirco e Gabbah – Ci siamo!","song"],[2442.4,"Bubi Bubi Dale","song"],[2573.2,"Mami lo Spritz!","song"],[2832.6,"Radio EDT","jingle"],[2838.7,"Brindisi Easy – Giro Easy Cap. 4","song"],[2949.4,"Disgelo Dance","song"],[3133.5,"Ciao Bela (Sensa Dopie)","song"],[3273.5,"Mirco e Gabbah Fest Edition","song"],[3425.9,"EDT Manele 4","song"],[3683.3,"Radio EDT","jingle"]]},"XD":{"total":3601.2,"parts":[["ora_XD_0.mp3",1500.0],["ora_XD_1.mp3",1500.0],["ora_XD_2.mp3",601.18]],"cues":[[0.0,"Giro Easy Extended","song"],[112.5,"Radio EDT","jingle"],[116.5,"Jingle Brap!","song"],[310.0,"Palincana","song"],[504.6,"Radio EDT","jingle"],[508.9,"Racconto dal deserto – Marocco","talk"],[552.3,"Frattura Easy!","song"],[754.9,"Da Domani!","song"],[942.2,"Vai Ciccio","song"],[1126.2,"Radio EDT","jingle"],[1130.3,"Pubblicità – FAN Q LO, Trial Team 4x4","jingle"],[1146.0,"Stan del Gabbah (Sad to Mad)","song"],[1284.6,"Radio EDT","jingle"],[1287.8,"Marocco Adventure – Dune Run","song"],[1467.8,"Marocco Adventure – Benzina e Kasbah","song"],[1641.7,"La Solitudine (della T7)","song"],[1861.6,"Camomilla Vibes","song"],[2027.1,"Radio EDT","jingle"],[2033.8,"EDT News con Svetlana","talk"],[2106.8,"Mamma ho detto no!","song"],[2288.0,"Hackerato","song"],[2546.3,"Orto bio!!","song"],[2728.3,"Quanto Costa?","song"],[2870.6,"La Fossa dell'Ippopotamo","song"],[3109.6,"Lulù (Che fastidio)","song"],[3299.5,"Marocco Adventure – Dune Run (B)","song"],[3475.0,"Marocco Adventure – Gas Aperto","song"],[3597.0,"Radio EDT","jingle"]]}};
+const SETS={day:['A','B','C','D'],xmas:['XA','XB','XC','XD'],night:['N']};
+const NAMES={A:'Giro Easy',B:'Ignoranza & Battle',C:'Festa',D:'Il GaBbAH & Deserto',N:'Notte Ignorante',XA:'Giro Easy · Natale',XB:'Ignoranza · Natale',XC:'Festa · Natale',XD:'Deserto · Natale'};
+const COVER={A:'A',B:'B',C:'C',D:'D',N:'N',XA:'X',XB:'X',XC:'X',XD:'X'};
+const KIND={song:'Brano',talk:'Parlato',jingle:'Jingle'};
+const EPOCH=Date.UTC(2026,11,1,0,0,0)/1000;
+const $=id=>document.getElementById(id);
+const au=$('au');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const setNow=()=>{const d=new Date(),h=d.getHours();return(h>=23||h<6)?'night':d.getMonth()===11?'xmas':'day'};
+let on=false,setK=setNow(),cur={id:SETS[setK][0],pi:0},view=null,lastCue='';
+function livePos(k){const ids=SETS[k],loop=ids.reduce((a,i)=>a+S[i].total,0);let p=((Date.now()/1000-EPOCH)%loop+loop)%loop;for(const i of ids){if(p<S[i].total)return{id:i,off:p};p-=S[i].total}return{id:ids[0],off:0}}
+function partAt(h,off){let st=0;for(let i=0;i<h.parts.length;i++){const d=h.parts[i][1];if(off<st+d||i===h.parts.length-1)return{pi:i,inner:off-st};st+=d}}
+function hourOff(){const h=S[cur.id];let st=0;for(let i=0;i<cur.pi;i++)st+=h.parts[i][1];return on?st+(au.currentTime||0):livePos(setK).off}
+function cueIdx(h,off){let k=0;for(let i=0;i<h.cues.length;i++)if(h.cues[i][0]<=off)k=i;return k}
+function tune(){setK=setNow();const L=livePos(setK),P=partAt(S[L.id],L.off);cur={id:L.id,pi:P.pi};load(P.inner)}
+function load(t){au.src='a/'+S[cur.id].parts[cur.pi][0];const go=()=>{try{au.currentTime=t}catch(e){}au.play().catch(()=>stop())};au.addEventListener('loadedmetadata',go,{once:true});au.load()}
+function start(){on=true;pres();$('unit').classList.add('playing');$('play').setAttribute('aria-label','Spegni la radio');$('ico').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';tune()}
+function stop(){on=false;pres();au.pause();$('unit').classList.remove('playing');$('play').setAttribute('aria-label','Accendi la radio');$('ico').innerHTML='<path d="M8 5v14l11-7z"/>'}
+au.addEventListener('ended',()=>{if(on)tune()});
+au.addEventListener('error',()=>{if(on){$('nowT').textContent='Segnale perso… riprovo';setTimeout(()=>on&&tune(),3000)}});
+$('play').addEventListener('click',()=>on?stop():start());
+$('vol').addEventListener('input',e=>{au.volume=+e.target.value});
+function renderTabs(){const ids=SETS[setK];$('tabs').innerHTML=ids.map(i=>`<button data-i="${i}" aria-pressed="${i===(view??cur.id)}"><img src="img/${COVER[i]}.jpg" alt="">${esc(NAMES[i])}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;view=i===cur.id?null:i;renderTabs();renderList(true)});
+function renderList(force){const id=view??cur.id,h=S[id];const k=id===cur.id?cueIdx(h,hourOff()):-1;const key=id+k;if(!force&&key===lastCue)return;lastCue=key;
+$('list').innerHTML=h.cues.map((c,i)=>`<li class="${i===k?'on':i<k?'past':''}"><span class="t">${mmss(c[0])}</span><span>${esc(c[1])}</span><span class="k">${KIND[c[2]]}</span></li>`).join('')}
+let artId='';
+function pres(){}
+function tick(){if(on&&setNow()!==setK){tune()}if(!on){setK=setNow();const L=livePos(setK);cur={id:L.id,pi:partAt(S[L.id],L.off).pi}}
+const h=S[cur.id],off=hourOff(),k=cueIdx(h,off),c=h.cues[k],ids=SETS[setK];const nh=S[ids[(ids.indexOf(cur.id)+1)%ids.length]];const n=h.cues[k+1]||nh.cues[0];const end=h.cues[k+1]?h.cues[k+1][0]:h.total;
+$('hourLbl').textContent=NAMES[cur.id].toUpperCase();$('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const title=c[1];if($('nowT').textContent!==title){$('nowT').textContent=title;const w=$('now'),sw=$('nowT').offsetWidth,cw=w.clientWidth;w.classList.remove('scroll');if(sw>cw){w.style.setProperty('--d',(cw-sw)+'px');void w.offsetWidth;w.classList.add('scroll')}}
+$('next').textContent=on?'Dopo: '+n[1]:'In onda ora · premi play per ascoltare';
+$('prog').style.width=Math.min(100,Math.max(0,(off-c[0])/(end-c[0])*100))+'%';
+if(artId!==cur.id){artId=cur.id;$('cover').src='img/'+COVER[cur.id]+'.jpg';view=null;renderTabs();renderList(true)}
+if(on&&'mediaSession' in navigator&&navigator.mediaSession.metadata?.title!==c[1]){const art=new URL('img/'+COVER[cur.id]+'.jpg',location.href).href;navigator.mediaSession.metadata=new MediaMetadata({title:c[1],artist:'Radio EDT',album:NAMES[cur.id],artwork:[{src:art,sizes:'640x640',type:'image/jpeg'}]})}
+renderList(false)}
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(!on)start()});navigator.mediaSession.setActionHandler('pause',()=>stop());navigator.mediaSession.setActionHandler('stop',()=>stop())}catch(e){}}
+renderTabs();renderList(true);setInterval(tick,1000);tick();
+
+/* aggiornamento automatico all'apertura */
+const VER='202612011032';fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){try{if(sessionStorage.getItem('rv')!==v.v){sessionStorage.setItem('rv',v.v);location.reload()}}catch(e){}}}).catch(()=>{});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+"""Radio EDT – genera il palinsesto giornaliero pal/AAAA-MM-GG.json (orari Europe/Rome).
+Uso: python3 palinsesto.py [giorni=14] [--from AAAA-MM-GG] [--tg AAAA-MM-GG:file.m4a:durata] ...
+Ogni ora dura esattamente fino all'ora successiva: l'ultimo pezzo viene tagliato (5° campo = secondi da suonare)."""
+import json, os, sys, random, datetime
+from zoneinfo import ZoneInfo
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TZ=ZoneInfo('Europe/Rome')
+LIB=json.load(open(os.path.join(R,'tools','lib_music.json')))
+VOCI=json.load(open(os.path.join(R,'tools','lib_voci.json')))
+EXTRA=os.path.join(R,'tools','lib_extra.json')   # parlati settimanali/classifica aggiunti dal task: [{id,title,kind,dur,prog}]
+EXTRA=json.load(open(EXTRA)) if os.path.exists(EXTRA) else []
+CLF=os.path.join(R,'tools','classifica.json'); CLF=json.load(open(CLF)) if os.path.exists(CLF) else None
+M={x['id']:x for x in LIB}
+OVR=os.path.join(R,'tools','settimana.json'); OVR=json.load(open(OVR)) if os.path.exists(OVR) else {}
+def V(i,t,k='talk'):
+    if i in OVR: return [OVR[i][0],OVR[i][1],t,k]   # parlato rinnovato della settimana
+    return [i,VOCI[i],t,k]
+def S(i): x=M[i]; return [i,x['dur'],x['title'],x['kind']]
+PROG={
+ 'notte':     {'name':'Notte Ignorante','hosts':'Casco Parlante','sigla':'v-notte-sigla','talk':['v-notte-ascolto']},
+ 'sveglia':   {'name':'Sveglia Easy','hosts':'Costa e Miti','sigla':'v-sveglia-sigla','talk':['v-sveglia-colazione','v-sveglia-check']},
+ 'giro':      {'name':'Giro Easy','hosts':'Linus','sigla':'v-giro-sigla','talk':['v-giro-bollettino','v-giro-consiglio','v-giro-collezione']},
+ 'rock':      {'name':'Rock+','hosts':'Renard','sigla':'v-rock-sigla','talk':['v-rock-volume','v-rock-playlist','v-rock-assolo']},
+ 'pranzo':    {'name':'Pranzo Ignorante','hosts':'Angelo e Gusta','sigla':'v-pranzo-sigla','talk':['v-pranzo-ricetta']},
+ 'opossum':   {'name':"L'Ora degli Opossum",'hosts':'Sergione, Mirco e Miti','sigla':'v-opossum-jingle','talk':['v-opossum-nav','v-opossum-quiz','v-opossum-mutua']},
+ 'aperitivo': {'name':'Aperitivo EDT','hosts':'Svetlana, Katiusha e Irina','sigla':'v-aperitivo-sigla','talk':['v-aperitivo-regola']},
+ 'purcello':  {'name':'Soccorso Purcello','hosts':'Purcello','sigla':'v-purcello-sigla','talk':['v-purcello-chiamata']},
+ 'classifica':{'name':'Classifica EDT','hosts':'Costa e Svetlana','sigla':None,'talk':[]},
+ 'battle':    {'name':'Battle & Festa','hosts':'il Gabbah','sigla':'v-battle-sigla','talk':['v-battle-dedica']},
+}
+TITLES={'v-rock-sigla':'Rock+ – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
+ 'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Giro Easy – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
+ 'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Pranzo Ignorante – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
+ 'v-pranzo-sfogo-erika':'Lo Sfogo di Erika','v-opossum-jingle':'Siamo molto stupidi!','v-opossum-nav':'Opossum: la navigazione','v-opossum-quiz':'Opossum: il quiz',
+ 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Aperitivo EDT – sigla','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Soccorso Purcello – sigla',
+ 'v-purcello-chiamata':'Soccorso Purcello: la chiamata','v-battle-sigla':'Battle & Festa – sigla','v-battle-dedica':'La dedica del Gabbah','v-edt-news':'EDT News',
+ 'v-maggie-1':'Le Barzellette di Maggie','v-maggie-2':'Le Barzellette di Maggie','v-maggie-3':'Le Barzellette di Maggie'}
+def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'rock' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'purcello' if h<21 else 'battle'
+NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speaker-test','s-valkyrie-kick','s-notturna',
+ 's-same-blood','s-kick-up-the-dust','s-mud-monster','s-the-mud-critter','s-stan-del-gabbah-sad-to-mad','s-hell-can-wait','s-ethereal-hammer'}  # hardcore/hardstyle: solo notte
+XMAS={'s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness'}
+INTRO={'s-oggi-giro-easy-intro-26','s-giro-easy-extended'}
+POOL={
+ 'notte':['s-same-blood','s-stan-del-gabbah-sad-to-mad','s-burn-it-down','s-notturna','s-edt-assietta-rock','s-marocco-adventure-hook-sabbia','s-valkyrie-kick','s-hell-can-wait','s-ethereal-hammer','s-porco-dio','s-speaker-test','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-fango-senza-pieta','s-mud-monster','s-the-mud-critter','s-euro-zero-inferno','s-i-re-dell-ignoranza-4x4','s-supereroi-contro-le-gev','s-kick-up-the-dust','s-hackerato','s-marocco-adventure-dune-run','s-marocco-adventure-gas-aperto','s-la-solitudine-della-t7','s-camomilla-vibes'],
+ 'sveglia':['s-edt-assietta-rock-ii','s-marocco-adventure-sabbia-rock','s-fango-senza-pieta','s-kick-up-the-dust','s-enduro-is-not-a-crime','s-l-enduro-non-e-reato','s-l-ultimo-e-poi-andiamo','s-bosco-veloce-giro-easy-cap-2','s-giro-easy-motovigna-2026','s-vai-ciccio','s-da-domani','s-palincana','s-same-blood','s-non-voglio-tornare'],
+ 'giro':['s-edt-assietta-rock-iii','s-edt-assietta-rock','s-marocco-adventure-sabbia-rock','s-marocco-adventure-hook-sabbia','s-4x4-festa-rock','s-frattura-easy','s-ti-fa-male-la-gamba-trial-team-4x4','s-costa-vs-linus','s-giro-easy-motovigna-2026','s-bosco-veloce-giro-easy-cap-2','s-l-ultimo-e-poi-andiamo','s-ansia-da-colonnina','s-la-fossa-dell-ippopotamo'],
+ 'rock':['s-edt-assietta-rock','s-edt-assietta-rock-ii','s-edt-assietta-rock-iii','s-burn-it-down','s-4x4-festa-rock','s-4x4-festa-rock-ii','s-marocco-adventure-hook-sabbia','s-marocco-adventure-sabbia-rock','s-vergogna-off','s-sergione-day-3','s-fango-senza-pieta','s-euro-zero-inferno','s-hackerato','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-supereroi-contro-le-gev','s-i-re-dell-ignoranza-4x4'],
+ 'pranzo':['s-gusta-ranch','s-gas-a-martello-gusta-ranch-reloaded','s-angelo-potter-ska','s-angelo-potter','s-angelo','s-orto-bio','s-quanto-costa','s-i-re-dell-ignoranza-4x4'],
+ 'opossum':['s-vergogna-off','s-sergione-day-3','s-mirco-vs-miti','s-mirco-e-gabbah-ci-siamo','s-mirco-e-gabbah-fest','s-lulu-che-fastidio','s-mamma-ho-detto-no','s-hackerato','s-il-bosco-dell-ignoranza'],
+ 'aperitivo':['s-4x4-festa-rock-ii','s-prosecco-e-spritz','s-caldo-africano','s-che-calor','s-sardo-disco-2026','s-sardegna-mare-i-haos','s-edt-manele-3','s-bubi-bubi-dale','s-mami-lo-spritz','s-brindisi-easy-giro-easy-cap-4','s-ciao-bela-sensa-dopie','s-fibra-coraz-n','s-suka-suka'],
+ 'purcello':['s-vergogna-off','s-burn-it-down','s-edt-assietta-rock-ii','s-purcello-vs-paletta','s-palettosky','s-la-ballata-di-paletta','s-ti-fa-male-la-gamba-trial-team-4x4','s-frattura-easy','s-l-enduro-non-e-reato','s-supereroi-contro-le-gev'],
+ 'battle':['s-sergione-day-3','s-burn-it-down','s-edt-assietta-rock-iii','s-4x4-festa-rock-ii','s-4x4-festa-rock','s-edt-battle-sergione-vs-renard','s-costa-vs-linus','s-mirco-vs-miti','s-purcello-vs-paletta','s-angelo-vs-gabbah','s-edt-manele-4','s-disgelo-dance','s-stan-del-gabbah-sad-to-mad','s-leventino-2026','s-i-re-dell-ignoranza-4x4'],
+}
+for _k in POOL:
+    if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
+SONGS=[x['id'] for x in LIB if x['kind']=='song']
+GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|XMAS|INTRO]
+JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id']]
+PUBS=[x['id'] for x in LIB if x['kind']=='pub']
+def make_day(d, tg=None, recent=None):
+    rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
+    start=datetime.datetime(d.year,d.month,d.day,tzinfo=TZ); nxt=start+datetime.timedelta(days=1)
+    hours=[]; t=start; tc={}; lasth={}
+    school=d.weekday()<5; xmas=(d.month==12)
+    while t<nxt:
+        h=t.astimezone(TZ).hour; t2=(t.astimezone(datetime.timezone.utc)+datetime.timedelta(hours=1)).astimezone(TZ)
+        L=(t2-t).total_seconds(); p=prog_of(h); P=PROG[p]
+        clf = CLF and d.weekday()>=5 and h==10 and d.isoformat()>=CLF['from']
+        if clf: p='classifica'; P=PROG[p]
+        items=[V(f'v-ora-{h:02d}',f'Segnale orario – ore {h}','ora')]+([list(x) for x in CLF['items']] if clf else ([V(P['sigla'],TITLES[P['sigla']],'sigla')] if P['sigla'] else []))
+        spec=[]  # (secondi target, item)
+        talks=[x for x in P['talk'] if tc.get(x,0)<2 and lasth.get(x,-9)<h-1]; rnd.shuffle(talks)
+        for k,tt in enumerate(talks[:2]):
+            tc[tt]=tc.get(tt,0)+1; lasth[tt]=h; spec.append((780+k*1500+rnd.randint(-60,60), V(tt,TITLES[tt])))
+        if h==8 and school or (h==8 and not school): pass
+        if h in (8,13,18): spec.append((40,V('v-edt-news','EDT News')))
+        if school and h==7: spec+= [(900,V('v-maggie-1',TITLES['v-maggie-1'])),(2700,V('v-maggie-2',TITLES['v-maggie-2']))]
+        if school and h==8: spec.append((300,V('v-maggie-3',TITLES['v-maggie-3'])))
+        if h==8: spec.append((3420,V('v-sveglia-passaggio',TITLES['v-sveglia-passaggio'])))
+        if h==13: spec.append((1800,V('v-pranzo-sfogo-erika',TITLES['v-pranzo-sfogo-erika'])))
+        for e in EXTRA:
+            if e.get('prog')==p and e.get('hour',h)==h and e.get('days',[d.weekday()]).count(d.weekday()):
+                spec.append((e.get('at',2100),[e['id'],e['dur'],e['title'],e.get('kind','talk')]))
+        if tg and h in tg: spec.append((1800,tg[h]))
+        spec.sort(key=lambda x:x[0])
+        pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']
+        if p=='rock': gen=pool[:]   # Rock+: solo rock
+        pos=sum(i[1] for i in items); ns=0; pubdone=False; xdone=False
+        while pos<L:
+            if spec and spec[0][0]<=pos+60:
+                it=spec.pop(0)[1]; items.append(it); pos+=it[1]; continue
+            if ns and ns%2==0 and rnd.random()<0.8:
+                if not pubdone and 1200<pos<2800 and PUBS and rnd.random()<0.6: it=S(rnd.choice(PUBS)); pubdone=True
+                else: it=S(rnd.choice(JING))
+                items.append(it); pos+=it[1]
+            src=pool if rnd.random()<0.6 else gen
+            if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<0.35: src=list(XMAS)
+            c=[s for s in src if s not in recent[-40:]] or [s for s in gen if s not in recent[-20:]] or [s for s in gen if s not in recent[-14:]] or gen
+            sid=rnd.choice(c); xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=it[1]; ns+=1
+        # taglio: l'ultimo pezzo finisce esattamente allo scoccare dell'ora
+        if L-(pos-items[-1][1])<40 and items[-1][3]=='song':   # l'ultimo brano partirebbe per pochi secondi: lo sostituisco con jingle/pubblicità
+            pos-=items.pop()[1]
+            while pos<L:
+                it=S(rnd.choice(PUBS if L-pos>12 else JING)); items.append(it); pos+=it[1]
+        over=pos-L; last=items[-1]
+        if over>0.01: items[-1]=last+[round(last[1]-over,2)]
+        hours.append({'h':h,'t':int(t.timestamp()*1000),'len':int(L),'prog':p,'items':items})
+        t=t2
+    return {'date':d.isoformat(),'hours':hours}
+if __name__=='__main__':
+    a=sys.argv[1:]; n=14; frm=datetime.datetime.now(TZ).date(); tgs={}
+    i=0
+    while i<len(a):
+        if a[i]=='--from': frm=datetime.date.fromisoformat(a[i+1]); i+=2
+        elif a[i]=='--tg':
+            ds,hh,f,du=a[i+1].split(':'); tgs.setdefault(ds,{})[int(hh)]=[f,float(du),'Il TG del Gabbah','tg']; i+=2
+        else: n=int(a[i]); i+=1
+    out=os.path.join(R,'pal'); os.makedirs(out,exist_ok=True); recent=[]
+    for k in range(n):
+        d=frm+datetime.timedelta(days=k); day=make_day(d,tgs.get(d.isoformat()),recent)
+        json.dump(day,open(os.path.join(out,d.isoformat()+'.json'),'w'),ensure_ascii=False,separators=(',',':'))
+    COV=sorted(f[:-4] for f in os.listdir(os.path.join(R,'img','song')) if f.endswith('.jpg')) if os.path.isdir(os.path.join(R,'img','song')) else []
+    json.dump({'programs':PROG,'covers':COV,'from':frm.isoformat(),'days':n},open(os.path.join(out,'programmi.json'),'w'),ensure_ascii=False)
+    print('ok',frm,n)

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio EDT</title>
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.">
+<meta property="og:title" content="Radio EDT"><meta property="og:description" content="La radio dell'Enduro Drinking Team"><meta property="og:image" content="https://ilgabbah-ux.github.io/radio-edt/thumb.jpg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: goliardico da garage enduro, rifinito come un'autoradio vera.
+   IDEA: la radio del cruscotto del Terrano, accesa di notte sulla collina con l'antenna.
+   PICTURE: foto AI a tutta larghezza (Fake Domi e Terrano sotto il traliccio) con il frontalino della radio sopra.
+   COLOUR and TYPE: nero notte, giallo Fake Domi #ffd21f, rosso EDT #e0262b; Oswald titoli, Share Tech Mono solo nel display LCD.
+   LAYOUT: foto + logo in alto, frontalino che la sormonta, poi scaletta e richieste in colonna. */
+:root{color-scheme:dark;--bg:light-dark(#f3f0ea,#0b0b0d);--ink:light-dark(#151515,#f1efe9);--mut:light-dark(#5d5a55,#9a968e);--card:light-dark(#fff,#141417);--lcd:#ffd21f;--red:#e0262b;--line:light-dark(#ddd6ca,#26262b)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:30px;margin-bottom:14px}
+.hero{position:relative;overflow:hidden;min-height:clamp(420px,56vw,600px);background:#07070a;color:#fff;isolation:isolate}
+.hero .bg{position:absolute;inset:-4%;background:url(img/hero2.jpg) 70% 50%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;z-index:-2}
+@media(max-width:700px){.hero .bg{background-image:url(img/hero2m.jpg);background-position:60% 40%}}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,1%)}}
+.hero .haze{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 85% 30%,rgba(224,38,43,.28),transparent 70%),linear-gradient(90deg,rgba(7,7,10,.92) 0%,rgba(7,7,10,.55) 38%,rgba(7,7,10,0) 65%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 70%,var(--bg) 100%);animation:glow 3.2s ease-in-out infinite}
+@media(max-width:700px){.hero .haze{background:radial-gradient(70% 40% at 80% 25%,rgba(224,38,43,.3),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 30%,rgba(7,7,10,.75) 62%,var(--bg) 100%)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.82}}
+.top{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:16px max(4vw,14px)}
+.onair{font:700 13px/1 "Share Tech Mono",monospace;letter-spacing:.18em;color:#ff4b4f;border:2px solid #ff4b4f;border-radius:6px;padding:7px 10px 6px;text-shadow:0 0 8px #ff2a2f,0 0 18px #ff2a2f;box-shadow:0 0 10px rgba(255,42,47,.6),inset 0 0 8px rgba(255,42,47,.4);animation:flick 4s infinite}
+@media(min-width:701px){.onair{display:none}}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.live{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:20px;font-size:14px;font-weight:600;white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(224,38,43,.7);animation:pulse 1.6s infinite}
+.live[hidden]{display:none}
+.title{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:0 max(4vw,14px) 92px;margin-top:clamp(20px,7vw,110px)}
+@media(max-width:700px){.title{flex-direction:column;align-items:flex-start;margin-top:clamp(120px,40vw,240px)}}
+.disc{position:relative;flex:none;width:clamp(140px,19vw,240px);aspect-ratio:1}
+.disc .vinyl{position:absolute;inset:0;border-radius:50%;background:url(img/vinile.webp) center/cover;box-shadow:0 0 0 2px rgba(224,38,43,.9),0 0 26px rgba(224,38,43,.6),0 14px 40px rgba(0,0,0,.75);animation:spin 3.6s linear infinite;animation-play-state:paused}
+.disc .sheen{position:absolute;inset:0;border-radius:50%;background:url(img/vinile_riflesso.png) center/cover;pointer-events:none}
+.isOn .disc .vinyl{animation-play-state:running}
+.disc .wave{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,75,79,.7);opacity:0;pointer-events:none}
+.isOn .disc .wave{animation:wave 2.4s ease-out infinite}.isOn .disc .wave:nth-child(2){animation-delay:.8s}.isOn .disc .wave:nth-child(3){animation-delay:1.6s}
+@keyframes wave{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title h1{font-size:clamp(46px,8.5vw,96px);line-height:.95;text-shadow:0 4px 24px rgba(0,0,0,.8)}.title h1 b{color:var(--lcd);text-shadow:0 0 18px rgba(255,214,0,.45),0 4px 24px rgba(0,0,0,.8)}
+.title .freq{display:inline-block;margin-bottom:8px;font:600 13px/1 "Share Tech Mono",monospace;letter-spacing:.2em;color:var(--lcd);background:rgba(0,0,0,.5);padding:6px 10px;border-radius:4px}
+.title p{margin:10px 0 0;font-size:clamp(15px,2vw,19px);max-width:30ch;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+@media(prefers-reduced-motion:reduce){.hero .bg,.hero .haze,.onair,.disc .vinyl,.isOn .disc .wave{animation:none}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.unit{position:relative;z-index:2;margin-top:-56px;background:linear-gradient(180deg,#25252b,#111114);border-radius:22px;padding:clamp(14px,2.6vw,24px);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);color:#f1efe9;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.6vw,28px);align-items:center;border-top:4px solid var(--red)}
+.cover{width:clamp(96px,15vw,168px);aspect-ratio:1;border-radius:12px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.5);background:#222}
+.lcd{background:#1d1a08;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 2px #000,inset 0 0 26px rgba(255,210,31,.12);font-family:"Share Tech Mono",monospace;color:var(--lcd);text-shadow:0 0 8px rgba(255,210,31,.55);overflow:hidden}
+.lcd .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.85;white-space:nowrap}
+.lcd .row span:first-child{overflow:hidden;text-overflow:ellipsis}
+.now{font-size:clamp(20px,3.6vw,32px);line-height:1.15;margin:8px 0 4px;white-space:nowrap;overflow:hidden}
+.now span{display:inline-block}.now.scroll span{animation:marq 9s ease-in-out infinite alternate}
+@keyframes marq{0%,25%{transform:translateX(0)}75%,100%{transform:translateX(var(--d,0px))}}
+.next{font-size:13px;opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar{height:6px;background:rgba(255,210,31,.18);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lcd)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:16px}.eq span{width:4px;background:var(--lcd);height:4px;border-radius:1px}
+.playing .eq span{animation:eq .9s infinite ease-in-out alternate}.eq span:nth-child(2){animation-delay:.2s}.eq span:nth-child(3){animation-delay:.45s}.eq span:nth-child(4){animation-delay:.1s}.eq span:nth-child(5){animation-delay:.6s}
+@keyframes eq{from{height:4px}to{height:16px}}
+@media(prefers-reduced-motion:reduce){.playing .eq span,.now.scroll span,.live i{animation:none}.playing .eq span{height:12px}}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.knob{width:clamp(96px,14vw,136px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#4a4a52,#1a1a1e 70%);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.12),0 0 0 6px #0a0a0c,0 0 0 8px var(--red);display:grid;place-items:center;color:var(--lcd)}
+.knob svg{width:42%;height:42%}.knob:focus-visible{outline:3px solid var(--lcd);outline-offset:6px}
+.vol{display:flex;align-items:center;gap:6px;font-size:13px;color:#9a968e}
+input[type=range]{accent-color:var(--lcd);width:110px;height:44px}
+.hint{font-size:13px;color:var(--mut);margin:10px 4px 0}
+.sec{padding:clamp(26px,4vw,48px) 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{display:flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;padding:6px 14px 6px 6px;min-height:44px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.sched .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;text-align:right}
+.sched .k{font-size:13px;color:var(--mut);white-space:nowrap}
+.sched li.on{background:light-dark(#fff4c2,#2a2408);font-weight:600}.sched li.on .t{color:var(--ink)}
+.sched li.past{opacity:.5}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,36px);align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input[type=text],textarea{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focus-visible{outline:3px solid var(--lcd);outline-offset:2px}
+.send{font:700 16px Inter,sans-serif;min-height:46px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.msgs li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:12px;padding:12px 14px}
+.msgs b{display:block}.msgs small{color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
+@media(max-width:700px){.unit{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between}.req{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.unit{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+
+.carBtn{display:inline-flex;align-items:center;gap:8px;font:700 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #3a3a42;background:#1b1b20;color:#f1efe9;cursor:pointer}
+.carBtn:focus-visible,.car button:focus-visible{outline:3px solid var(--lcd);outline-offset:3px}
+#buf{display:block;margin-top:4px;color:var(--lcd);font-size:13px}
+.car{position:fixed;inset:0;z-index:50;background:#000;color:#f1efe9;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(16px,env(safe-area-inset-top)) max(18px,4vw) max(18px,env(safe-area-inset-bottom))}
+.car[hidden]{display:none}
+.car .cTop{display:flex;justify-content:space-between;align-items:center;font-family:"Share Tech Mono",monospace;color:var(--lcd);font-size:clamp(22px,5vw,40px)}
+.car .cMid{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:0}
+.car .cHour{font:700 clamp(16px,3.4vw,24px) Oswald,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.car .cNow{font:700 clamp(34px,8vw,80px)/1.02 Oswald,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.car .cNext{font-size:clamp(16px,3.4vw,26px);color:#b9b5ad}
+.car .cBar{height:8px;background:#222;border-radius:4px;overflow:hidden}.car .cBar i{display:block;height:100%;width:0;background:var(--lcd)}
+.car .cBtns{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:14px;align-items:stretch;margin-top:16px}
+.car button{border:0;border-radius:22px;background:#1b1b20;color:#f1efe9;font:700 clamp(22px,5vw,40px) Inter,sans-serif;min-height:clamp(88px,22vh,180px);cursor:pointer}
+.car #cPlay{background:var(--red);display:grid;place-items:center}.car #cPlay svg{width:clamp(56px,12vw,110px);height:auto}
+.car .cVol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.car .cVol small{font-size:14px;color:#9a968e;font-weight:600}
+.car #cExit{min-height:52px;font-size:17px;padding:0 18px;border-radius:26px;background:#1b1b20}
+@media (orientation:landscape) and (max-height:520px){.car{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}.car .cTop{grid-column:1/-1}.car .cBtns{margin:0;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.car #cPlay{grid-column:1/-1;grid-row:1}.car #cDn,.car #cUp{grid-row:2}.car button{min-height:0}.car .cNow{font-size:clamp(28px,6vw,48px);-webkit-line-clamp:2}}
+body.carMode{overflow:hidden}
+.carBtn{white-space:nowrap}@media(max-width:480px){.vol{display:none}}
+.sched li .k{white-space:nowrap}</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bg" aria-hidden="true"></div><div class="haze" aria-hidden="true"></div>
+  <div class="top"><span class="live" id="live" hidden><i></i><span id="liveN">1 in ascolto ora</span></span><span class="onair" aria-hidden="true">ON AIR</span></div>
+  <div class="title">
+    <div class="disc" aria-hidden="true"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="vinyl"></div><div class="sheen"></div></div>
+    <div><span class="freq">● IN DIRETTA 24/7</span><h1>Radio <b>EDT</b></h1><p>La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.</p></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="unit" id="unit" aria-label="Lettore Radio EDT">
+    <img class="cover" id="cover" src="img/prog/sveglia.jpg" alt="">
+    <div>
+      <div class="lcd" aria-live="polite">
+        <div class="row"><span id="hourLbl">RADIO EDT</span><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span id="clock">--:--</span></div>
+        <div class="now" id="now"><span id="nowT">Premi play per andare in onda</span></div>
+        <div class="next" id="next">&nbsp;</div>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="knob" id="play" aria-label="Accendi la radio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="carBtn" id="carBtn" type="button">🚗 Modalità auto</button>
+      <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+    </div>
+  </section>
+  <p class="hint" id="hint">Diretta agganciata all’orologio, con un palinsesto vero: programmi, conduttori, segnale orario e TG del Gabbah alle 7:30, 12:30 e 19:30.<span id="buf"></span></p>
+
+  <section class="sec">
+    <h2>Scaletta</h2>
+    <div class="tabs" id="tabs"></div>
+    <ul class="sched" id="list"></ul>
+  </section>
+
+  <section class="sec">
+    <h2>Richieste e dediche</h2>
+    <div class="req">
+      <form id="form">
+        <label>Il tuo nome<input type="text" id="fName" maxlength="40" autocomplete="nickname" required></label>
+        <label>Pezzo richiesto o dedica<textarea id="fMsg" maxlength="280" required placeholder="Es. Frattura Easy per Mirco, che è in mutua"></textarea></label>
+        <button class="send" id="send" type="submit">Manda alla radio</button>
+        <span class="note" id="fNote">Le richieste le legge il Gabbah e finiscono nei prossimi parlati.</span>
+      </form>
+      <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
+    </div>
+  </section>
+  <div class="car" id="car" hidden role="dialog" aria-label="Modalità auto">
+  <div class="cTop"><span id="cClock">--:--</span><button id="cExit">Esci</button></div>
+  <div class="cMid"><div class="cHour" id="cHour"></div><div class="cNow" id="cNow"></div><div class="cNext" id="cNext"></div><div class="cBar"><i id="cProg"></i></div></div>
+  <div class="cBtns"><button id="cDn" class="cVol" aria-label="Abbassa volume">−<small>VOLUME</small></button><button id="cPlay" aria-label="Accendi la radio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button id="cUp" class="cVol" aria-label="Alza volume">+<small id="cVolN">10</small></button></div>
+</div>
+  <footer>Radio EDT · musica e voci dell'Enduro Drinking Team · palinsesto v3</footer>
+</main>
+<script>
+{
+let presFn=()=>{};function pres(){presFn()}
+/* ===== Radio EDT v3: palinsesto del giorno a pezzi singoli, agganciato all'orologio (Europe/Rome) ===== */
+const KIND={song:'Brano',talk:'Parlato',jingle:'Jingle',pub:'Pubblicità',ora:'Segnale orario',sigla:'Sigla',tg:'TG'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const romeDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date(ms));
+const hhmm=ms=>new Date(ms).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+/* giorni caricati -> elenco piatto di pezzi con inizio assoluto */
+const DAYS=new Map();let TL=[];
+async function loadDay(d){if(DAYS.has(d))return DAYS.get(d);
+ for(let k=0;k<=28;k+=7){const f=addDays(d,-k);try{const r=await fetch('pal/'+f+'.json',{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();
+  if(k){/* manca il giorno: riuso lo stesso giorno della settimana prima, spostando gli orari */const sh=(new Date(d+'T12:00:00Z')-new Date(f+'T12:00:00Z'));j.hours.forEach(h=>h.t+=sh)}
+  DAYS.set(d,j);rebuild();return j}catch(e){}}
+ return null}
+function rebuild(){const a=[];for(const d of [...DAYS.keys()].sort())for(const H of DAYS.get(d).hours){let t=H.t;H.items.forEach((it,i)=>{const len=(it.length>4?it[4]:it[1])*1000,en=i===H.items.length-1?H.t+H.len*1000:t+len;a.push({id:it[0],dur:it[1],title:it[2],kind:it[3],cut:it.length>4?it[4]:null,st:t,en,prog:H.prog,h:H.h,ht:H.t});t=en})}TL=a}
+function idxAt(ms){let lo=0,hi=TL.length-1;if(!TL.length||ms<TL[0].st||ms>=TL[hi].en)return -1;while(lo<hi){const m=(lo+hi+1)>>1;if(TL[m].st<=ms)lo=m;else hi=m-1}return lo}
+async function ensure(ms){const d=romeDate(ms);await loadDay(d);if(ms>TL[TL.length-1]?.en-3*3600e3)loadDay(addDays(d,1));}
+const urlOf=it=>it.id.includes('/')?it.id:'lib/'+it.id+'.m4a';
+let PROGS={},COVERS=new Set();fetch('pal/programmi.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{PROGS=j.programs||{};COVERS=new Set(j.covers||[]);artP='';tick()}).catch(()=>{});
+const coverOf=c=>COVERS.has(c.id)?'img/song/'+c.id+'.jpg':'img/prog/'+c.prog+'.jpg';
+const progName=p=>(PROGS[p]&&PROGS[p].name)||p;const progHosts=p=>(PROGS[p]&&PROGS[p].hosts)||'';
+/* scorta per le gallerie: i prossimi pezzi scaricati in memoria */
+const blobs=new Map();
+function want(url){if(blobs.has(url))return blobs.get(url).p;const e={url:null,ok:false};
+ e.p=(async()=>{for(let tries=0;tries<30&&on;tries++){try{const r=await fetch(url);if(!r.ok)throw 0;const b=await r.blob();e.url=URL.createObjectURL(b);e.ok=true;showBuf();return e.url}catch(_){await new Promise(r=>setTimeout(r,8000))}}blobs.delete(url);return null})();
+ blobs.set(url,e);return e.p}
+function prune(keep){for(const[u,e]of blobs)if(!keep.includes(u)){if(e.url)URL.revokeObjectURL(e.url);blobs.delete(u)}}
+const srcOf=it=>{const e=blobs.get(urlOf(it));return e&&e.ok?e.url:urlOf(it)};
+const P=[new Audio(),new Audio()];P.forEach(a=>{a.preload='auto'});
+let lastP='',busy=false,A=0,on=false,ci=-1,vol=1,lastKey='',artP='',retry=null,selH=null;
+const act=()=>P[A],sb=()=>P[1-A];
+function arm(){const n=TL[ci+1];if(!n)return;const b=sb();b.pause();b.src=srcOf(n);b.load();
+ const keep=[urlOf(TL[ci]),urlOf(n)];const n2=TL[ci+2];if(n2)keep.push(urlOf(n2));keep.forEach(u=>want(u));prune(keep)}
+async function tune(){clearTimeout(retry);retry=null;busy=true;const now=Date.now();await ensure(now);ci=idxAt(now);if(ci<0){busy=false;fail();return}
+ const it=TL[ci],a=act();a.src=srcOf(it);a.volume=vol;const me=ci;
+ const go=()=>{try{a.currentTime=Math.max(0,(Date.now()-it.st)/1000)}catch(e){}a.play().then(()=>{busy=false;arm()}).catch(err=>{busy=false;if(err&&err.name==='NotAllowedError'){stop();armGesture()}else fail()})};
+ a.addEventListener('loadedmetadata',go,{once:true});a.load();setTimeout(()=>{if(on&&busy&&ci===me){busy=false;fail()}},20000)}
+function fail(){if(!on)return;$('nowT').textContent='Segnale perso… riprovo';retry=setTimeout(()=>{retry=null;on&&tune()},5000)}
+function advance(){if(!on)return;const nIt=TL[ci+1];if(!nIt){tune();return}ci++;const b=sb(),a=act();A=1-A;a.pause();b.volume=vol;
+ const drift=(Date.now()-nIt.st)/1000;if(drift>3){try{b.currentTime=drift}catch(_){}}
+ busy=true;b.play().then(()=>{busy=false;arm();ensure(Date.now())}).catch(()=>tune())}
+P.forEach(a=>{a.addEventListener('ended',e=>{if(e.target===act())advance()});a.addEventListener('error',e=>{if(e.target===act()&&on){/* pezzo mancante: salto */setTimeout(advance,500)}});
+ a.addEventListener('timeupdate',e=>{const it=TL[ci];if(e.target===act()&&on&&it&&it.cut!=null&&a.currentTime>=it.cut-0.05)advance()})});
+function prime(){P.forEach(a=>{if(a.paused&&!a.src){a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';a.volume=0;a.play().then(()=>{a.pause();a.volume=vol}).catch(()=>{})}})}
+function ui(){document.body.classList.toggle('isOn',on);$('unit').classList.toggle('playing',on);const lbl=on?'Spegni la radio':'Accendi la radio',ico=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+ for(const k of ['play','cPlay']){const b=$(k);if(b){b.setAttribute('aria-label',lbl);b.querySelector('svg').innerHTML=ico}}}
+function start(){if(on)return;on=true;prime();ui();pres();tune()}
+function stop(){on=false;busy=false;clearTimeout(retry);retry=null;P.forEach(a=>a.pause());prune([]);ui();pres();showBuf()}
+function setVol(v){vol=Math.min(1,Math.max(0,v));P.forEach(a=>a.volume=vol);$('vol').value=vol;if($('cVolN'))$('cVolN').textContent=Math.round(vol*10)}
+$('play').addEventListener('click',()=>on?stop():start());
+$('vol').addEventListener('input',e=>setVol(+e.target.value));
+function showBuf(){const b=$('buf');if(!b)return;if(!on){b.textContent='';return}const n=TL[ci+1];const ok=n&&blobs.get(urlOf(n))?.ok;b.textContent=ok?'● scorta per le gallerie pronta':'○ sto preparando la scorta per le gallerie…'}
+/* scaletta: le fasce del giorno come schede, sotto i pezzi dell'ora scelta */
+function dayHours(){const d=romeDate(Date.now());const j=DAYS.get(d);return j?j.hours:[]}
+function renderTabs(curProg){const hs=dayHours();const seen=[];hs.forEach(H=>{if(!seen.find(s=>s.p===H.prog&&s.last===H.h-1)){seen.push({p:H.prog,t:H.t,h:H.h,last:H.h})}else seen.find(s=>s.p===H.prog&&s.last===H.h-1).last=H.h});
+ $('tabs').innerHTML=seen.map(s=>`<button data-t="${s.t}" aria-pressed="${selH===null?(s.p===curProg&&Date.now()>=s.t&&Date.now()<s.t+(s.last-s.h+1)*3600e3):selH===s.t}"><img src="img/prog/${s.p}.jpg" alt="">${String(s.h).padStart(2,'0')}–${String((s.last+1)%24).padStart(2,'0')} ${esc(progName(s.p))}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;selH=selH===t?null:t;lastKey='';renderAll(true)});
+function renderList(force){const now=Date.now(),i=idxAt(now),cur=TL[i];const ht=selH??(cur?cur.ht:null);if(ht===null)return;const key=ht+':'+i;if(!force&&key===lastKey)return;lastKey=key;
+ const rows=TL.map((x,k)=>[x,k]).filter(([x])=>x.ht===ht);
+ $('list').innerHTML=rows.map(([x,k])=>`<li class="${k===i?'on':k<i?'past':''}"><span class="t">${hhmm(x.st)}</span><span>${esc(x.title)}</span><span class="k">${KIND[x.kind]||''}</span></li>`).join('')}
+function renderAll(force){const i=idxAt(Date.now());renderTabs(TL[i]?.prog);renderList(force)}
+function marquee(w,s,t){if(s.textContent===t)return;s.textContent=t;const sw=s.offsetWidth,cw=w.clientWidth;w.classList.remove('scroll');if(sw>cw){w.style.setProperty('--d',(cw-sw)+'px');void w.offsetWidth;w.classList.add('scroll')}}
+function tick(){const now=Date.now();if(!TL.length||idxAt(now)<0){ensure(now).then(()=>{if(TL.length&&idxAt(Date.now())>=0)tick()});return}
+ const i=on&&ci>=0?ci:idxAt(now),c=TL[i],n=TL[i+1];const clock=hhmm(now);
+ const lbl=progName(c.prog).toUpperCase();$('hourLbl').textContent=lbl;$('clock').textContent=clock;
+ marquee($('now'),$('nowT'),c.title);const nx=on?(n?'Dopo: '+n.title:''):'In onda ora su '+progName(c.prog)+(progHosts(c.prog)?' con '+progHosts(c.prog):'')+(gArmed?' · clicca ovunque per accendere':' · premi play');$('next').textContent=nx;
+ const pr=Math.min(100,Math.max(0,(now-c.st)/(c.en-c.st)*100))+'%';$('prog').style.width=pr;
+ if($('car')&&!$('car').hidden){$('cClock').textContent=clock;$('cHour').textContent=progName(c.prog);$('cNow').textContent=c.title;$('cNext').textContent=nx;$('cProg').style.width=pr}
+ const art=coverOf(c);if(artP!==art){artP=art;$('cover').src=art}if(lastP!==c.prog){lastP=c.prog;selH=null;renderAll(true)}
+ if(on&&'mediaSession' in navigator&&navigator.mediaSession.metadata?.title!==c.title){const art=new URL(coverOf(c),location.href).href;navigator.mediaSession.metadata=new MediaMetadata({title:c.title,artist:'Radio EDT · '+progName(c.prog),album:progHosts(c.prog),artwork:[{src:art,sizes:'640x640',type:'image/jpeg'}]})}
+ if(on&&!busy&&act().paused&&!act().ended&&!retry)fail();
+ showBuf();renderList(false)}
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',start);navigator.mediaSession.setActionHandler('pause',stop);navigator.mediaSession.setActionHandler('stop',stop)}catch(e){}}
+let lock=null;
+async function wake(){try{if('wakeLock' in navigator&&!$('car').hidden&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function carOpen(){$('car').hidden=false;document.body.classList.add('carMode');wake();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}tick()}
+function carClose(){$('car').hidden=true;document.body.classList.remove('carMode');try{lock&&lock.release()}catch(e){}lock=null;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+document.addEventListener('visibilitychange',wake);
+$('carBtn').addEventListener('click',carOpen);$('cExit').addEventListener('click',carClose);
+$('cPlay').addEventListener('click',()=>on?stop():start());
+$('cDn').addEventListener('click',()=>setVol(vol-0.1));$('cUp').addEventListener('click',()=>setVol(vol+0.1));
+window.__radio={P,get A(){return A},get ci(){return ci},TL:()=>TL,blobs};
+/* parte da sola: se il browser blocca l'audio, basta un clic o un tasto qualsiasi */
+let gArmed=false;function armGesture(){if(gArmed)return;gArmed=true;$('next').textContent='Clicca ovunque per accendere la radio';
+ const g=ev=>{if(ev.target&&ev.target.closest&&ev.target.closest('#play,#cPlay,#vol'))return;document.removeEventListener('pointerdown',g,true);document.removeEventListener('keydown',g,true);gArmed=false;if(!on)start()};
+ document.addEventListener('pointerdown',g,true);document.addEventListener('keydown',g,true)}
+/* copertine e programmi aggiornati ogni 10 minuti anche con la finestra sempre aperta */
+setInterval(()=>{fetch('pal/programmi.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{PROGS=j.programs||{};COVERS=new Set(j.covers||[])}).catch(()=>{})},600000);
+setVol(1);ui();setInterval(tick,1000);ensure(Date.now()).then(()=>{tick();start()});
+
+/* ascoltatori e richieste via Firebase (versione pubblica) */
+const FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app';
+let myId='';try{myId=localStorage.getItem('edtId')||'';if(!myId){myId='l'+Math.random().toString(36).slice(2,12);localStorage.setItem('edtId',myId)}}catch(e){myId='l'+Math.random().toString(36).slice(2,12)}
+const fbx=(p,o)=>fetch(FB+p,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+presFn=()=>{const u='/presence/'+myId+'.json';(on?fbx(u,{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'}})}):fbx(u,{method:'DELETE'})).then(count).catch(()=>{})};
+function count(){fbx('/presence.json').then(d=>{const lim=Date.now()-150000;const n=Object.values(d||{}).filter(v=>v&&v.t>lim).length;
+ if(!n){$('live').hidden=true;return}$('liveN').textContent=n===1?'1 persona in ascolto':n+' persone in ascolto';$('live').hidden=false}).catch(()=>{})}
+setInterval(()=>{if(on)presFn();else count()},60000);count();
+const list=$('msgs'),form=$('form'),send=$('send'),note=$('fNote');
+try{const n=localStorage.getItem('edtName');if(n)$('fName').value=n}catch(e){}
+function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=30').then(d=>{const a=Object.values(d||{}).sort((x,y)=>(y.ts||0)-(x.ts||0));
+ if(!a.length){list.innerHTML='<li class="note">Ancora nessuna richiesta: sii il primo.</li>';return}
+ list.innerHTML=a.map(v=>{const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small></li>`}).join('')})
+ .catch(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ora, riprova tra poco.</li>'})}
+loadReq();setInterval(loadReq,60000);
+form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').value.trim().slice(0,40),msg=$('fMsg').value.trim().slice(0,280);if(!name||!msg)return;send.disabled=true;
+ try{localStorage.setItem('edtName',name)}catch(e){}
+ fbx('/richieste.json',{method:'POST',body:JSON.stringify({name,msg,ts:{'.sv':'timestamp'}})}).then(()=>{$('fMsg').value='';note.textContent='Mandata! Grazie.';loadReq()})
+ .catch(()=>{note.textContent='Non sono riuscito a mandarla, riprova.'}).finally(()=>{send.disabled=false})});
+
+/* banner "Installa l'app" per chi apre il sito da Android */
+try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.getItem('appBannerX')){const d=document.createElement('div');d.id='appBanner';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #e0262b;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);color:#fff;font:600 14px system-ui';d.innerHTML='<img src="app/icona.png" style="width:40px;height:40px;border-radius:10px"><span style="flex:1">Radio EDT anche in macchina: installa l’app</span><a href="app/" style="background:#e0262b;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none">Installa</a><button aria-label="Chiudi" style="background:none;border:0;color:#999;font-size:20px">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('appBannerX','1')}catch(e){}};document.body.appendChild(d)}}catch(e){}
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const VER='202612021124';let newV=null;
+function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
+function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
+chkV();setInterval(chkV,300000);setInterval(tryReload,15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkV()});window.addEventListener('focus',chkV);
+}
+</script>
+</body>
+</html>

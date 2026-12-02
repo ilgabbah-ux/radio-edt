@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio EDT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: goliardico da garage enduro, rifinito come un'autoradio vera.
+   IDEA: la radio del cruscotto del Terrano, accesa di notte sulla collina con l'antenna.
+   PICTURE: foto AI a tutta larghezza (Fake Domi e Terrano sotto il traliccio) con il frontalino della radio sopra.
+   COLOUR and TYPE: nero notte, giallo Fake Domi #ffd21f, rosso EDT #e0262b; Oswald titoli, Share Tech Mono solo nel display LCD.
+   LAYOUT: foto + logo in alto, frontalino che la sormonta, poi scaletta e richieste in colonna. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#0b0b0d);--ink:light-dark(#151515,#f1efe9);--mut:light-dark(#5d5a55,#9a968e);--card:light-dark(#fff,#141417);--lcd:#ffd21f;--red:#e0262b;--line:light-dark(#ddd6ca,#26262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:30px;margin-bottom:14px}
+.hero{position:relative;min-height:clamp(300px,52vw,520px);background:#0b0b0d url(img/hero.jpg) center 62%/cover no-repeat;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.2) 65%,var(--bg) 100%)}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px max(4vw,14px)}
+.top img{width:clamp(84px,12vw,130px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.live{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:20px;font-size:14px;font-weight:600;white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(224,38,43,.7);animation:pulse 1.6s infinite}
+.live[hidden]{display:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,38,43,0)}100%{box-shadow:0 0 0 0 rgba(224,38,43,0)}}
+.title{position:relative;z-index:1;padding:0 max(4vw,14px);margin-top:clamp(10px,6vw,90px)}
+.title h1{font-size:clamp(40px,8vw,84px);text-shadow:0 4px 24px rgba(0,0,0,.7)}.title h1 b{color:var(--lcd)}
+.title{padding-bottom:84px}.title p{margin:6px 0 0;font-size:clamp(15px,2vw,18px);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.unit{position:relative;z-index:2;margin-top:-56px;background:linear-gradient(180deg,#25252b,#111114);border-radius:22px;padding:clamp(14px,2.6vw,24px);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);color:#f1efe9;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.6vw,28px);align-items:center;border-top:4px solid var(--red)}
+.cover{width:clamp(96px,15vw,168px);aspect-ratio:1;border-radius:12px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.5);background:#222}
+.lcd{background:#1d1a08;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 2px #000,inset 0 0 26px rgba(255,210,31,.12);font-family:"Share Tech Mono",monospace;color:var(--lcd);text-shadow:0 0 8px rgba(255,210,31,.55);overflow:hidden}
+.lcd .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.85;white-space:nowrap}
+.lcd .row span:first-child{overflow:hidden;text-overflow:ellipsis}
+.now{font-size:clamp(20px,3.6vw,32px);line-height:1.15;margin:8px 0 4px;white-space:nowrap;overflow:hidden}
+.now span{display:inline-block}.now.scroll span{animation:marq 9s ease-in-out infinite alternate}
+@keyframes marq{0%,25%{transform:translateX(0)}75%,100%{transform:translateX(var(--d,0px))}}
+.next{font-size:13px;opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar{height:6px;background:rgba(255,210,31,.18);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lcd)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:16px}.eq span{width:4px;background:var(--lcd);height:4px;border-radius:1px}
+.playing .eq span{animation:eq .9s infinite ease-in-out alternate}.eq span:nth-child(2){animation-delay:.2s}.eq span:nth-child(3){animation-delay:.45s}.eq span:nth-child(4){animation-delay:.1s}.eq span:nth-child(5){animation-delay:.6s}
+@keyframes eq{from{height:4px}to{height:16px}}
+@media(prefers-reduced-motion:reduce){.playing .eq span,.now.scroll span,.live i{animation:none}.playing .eq span{height:12px}}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.knob{width:clamp(96px,14vw,136px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#4a4a52,#1a1a1e 70%);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.12),0 0 0 6px #0a0a0c,0 0 0 8px var(--red);display:grid;place-items:center;color:var(--lcd)}
+.knob svg{width:42%;height:42%}.knob:focus-visible{outline:3px solid var(--lcd);outline-offset:6px}
+.vol{display:flex;align-items:center;gap:6px;font-size:13px;color:#9a968e}
+input[type=range]{accent-color:var(--lcd);width:110px;height:44px}
+.hint{font-size:13px;color:var(--mut);margin:10px 4px 0}
+.sec{padding:clamp(26px,4vw,48px) 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{display:flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;padding:6px 14px 6px 6px;min-height:44px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.sched .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;text-align:right}
+.sched .k{font-size:13px;color:var(--mut);white-space:nowrap}
+.sched li.on{background:light-dark(#fff4c2,#2a2408);font-weight:600}.sched li.on .t{color:var(--ink)}
+.sched li.past{opacity:.5}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,36px);align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input[type=text],textarea{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focus-visible{outline:3px solid var(--lcd);outline-offset:2px}
+.send{font:700 16px Inter,sans-serif;min-height:46px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.msgs li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:12px;padding:12px 14px}
+.msgs b{display:block}.msgs small{color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
+@media(max-width:700px){.unit{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between}.req{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.unit{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><img src="img/logo.png" alt="Enduro Drinking Team"><span class="live" id="live" hidden><i></i><span id="liveN">1 in ascolto ora</span></span></div>
+  <div class="title"><h1>Radio <b>EDT</b></h1><p>La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.</p></div>
+</header>
+<main class="wrap">
+  <section class="unit" id="unit" aria-label="Lettore Radio EDT">
+    <img class="cover" id="cover" src="img/A.jpg" alt="">
+    <div>
+      <div class="lcd" aria-live="polite">
+        <div class="row"><span id="hourLbl">ORA A</span><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span id="clock">--:--</span></div>
+        <div class="now" id="now"><span id="nowT">Premi play per andare in onda</span></div>
+        <div class="next" id="next">&nbsp;</div>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="knob" id="play" aria-label="Accendi la radio"><svg id="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+    </div>
+  </section>
+  <p class="hint" id="hint">In diretta: tutti sentono lo stesso pezzo nello stesso momento. Dalle 23 alle 6 c'è la Notte Ignorante, a dicembre lo speciale Natale.</p>
+
+  <section class="sec">
+    <h2>Scaletta</h2>
+    <div class="tabs" id="tabs"></div>
+    <ul class="sched" id="list"></ul>
+  </section>
+
+  <section class="sec">
+    <h2>Richieste e dediche</h2>
+    <div class="req">
+      <form id="form">
+        <label>Il tuo nome<input type="text" id="fName" maxlength="40" autocomplete="nickname" required></label>
+        <label>Pezzo richiesto o dedica<textarea id="fMsg" maxlength="280" required placeholder="Es. Frattura Easy per Mirco, che è in mutua"></textarea></label>
+        <button class="send" id="send" type="submit">Manda alla radio</button>
+        <span class="note" id="fNote">Le richieste le legge il Gabbah e finiscono nei prossimi parlati.</span>
+      </form>
+      <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
+    </div>
+  </section>
+  <footer>Radio EDT · musica e voci dell'Enduro Drinking Team · parlati settimana 1</footer>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const S=__SCHED__;
+const SETS={day:['A','B','C','D'],xmas:['XA','XB','XC','XD'],night:['N']};
+const NAMES={A:'Giro Easy',B:'Ignoranza & Battle',C:'Festa',D:'Il GaBbAH & Deserto',N:'Notte Ignorante',XA:'Giro Easy · Natale',XB:'Ignoranza · Natale',XC:'Festa · Natale',XD:'Deserto · Natale'};
+const COVER={A:'A',B:'B',C:'C',D:'D',N:'N',XA:'X',XB:'X',XC:'X',XD:'X'};
+const KIND={song:'Brano',talk:'Parlato',jingle:'Jingle'};
+const EPOCH=Date.UTC(2026,11,1,0,0,0)/1000;
+const $=id=>document.getElementById(id);
+const au=$('au');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const setNow=()=>{const d=new Date(),h=d.getHours();return(h>=23||h<6)?'night':d.getMonth()===11?'xmas':'day'};
+let on=false,setK=setNow(),cur={id:SETS[setK][0],pi:0},view=null,lastCue='';
+function livePos(k){const ids=SETS[k],loop=ids.reduce((a,i)=>a+S[i].total,0);let p=((Date.now()/1000-EPOCH)%loop+loop)%loop;for(const i of ids){if(p<S[i].total)return{id:i,off:p};p-=S[i].total}return{id:ids[0],off:0}}
+function partAt(h,off){let st=0;for(let i=0;i<h.parts.length;i++){const d=h.parts[i][1];if(off<st+d||i===h.parts.length-1)return{pi:i,inner:off-st};st+=d}}
+function hourOff(){const h=S[cur.id];let st=0;for(let i=0;i<cur.pi;i++)st+=h.parts[i][1];return on?st+(au.currentTime||0):livePos(setK).off}
+function cueIdx(h,off){let k=0;for(let i=0;i<h.cues.length;i++)if(h.cues[i][0]<=off)k=i;return k}
+function tune(){setK=setNow();const L=livePos(setK),P=partAt(S[L.id],L.off);cur={id:L.id,pi:P.pi};load(P.inner)}
+function load(t){au.src='a/'+S[cur.id].parts[cur.pi][0];const go=()=>{try{au.currentTime=t}catch(e){}au.play().catch(()=>stop())};au.addEventListener('loadedmetadata',go,{once:true});au.load()}
+function start(){on=true;pres();$('unit').classList.add('playing');$('play').setAttribute('aria-label','Spegni la radio');$('ico').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';tune()}
+function stop(){on=false;pres();au.pause();$('unit').classList.remove('playing');$('play').setAttribute('aria-label','Accendi la radio');$('ico').innerHTML='<path d="M8 5v14l11-7z"/>'}
+au.addEventListener('ended',()=>{if(on)tune()});
+au.addEventListener('error',()=>{if(on){$('nowT').textContent='Segnale perso… riprovo';setTimeout(()=>on&&tune(),3000)}});
+$('play').addEventListener('click',()=>on?stop():start());
+$('vol').addEventListener('input',e=>{au.volume=+e.target.value});
+function renderTabs(){const ids=SETS[setK];$('tabs').innerHTML=ids.map(i=>`<button data-i="${i}" aria-pressed="${i===(view??cur.id)}"><img src="img/${COVER[i]}.jpg" alt="">${esc(NAMES[i])}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;view=i===cur.id?null:i;renderTabs();renderList(true)});
+function renderList(force){const id=view??cur.id,h=S[id];const k=id===cur.id?cueIdx(h,hourOff()):-1;const key=id+k;if(!force&&key===lastCue)return;lastCue=key;
+$('list').innerHTML=h.cues.map((c,i)=>`<li class="${i===k?'on':i<k?'past':''}"><span class="t">${mmss(c[0])}</span><span>${esc(c[1])}</span><span class="k">${KIND[c[2]]}</span></li>`).join('')}
+let artId='';
+let room=null;function pres(){if(room)room.presence({playing:on}).catch(()=>{})}
+function tick(){if(on&&setNow()!==setK){tune()}if(!on){setK=setNow();const L=livePos(setK);cur={id:L.id,pi:partAt(S[L.id],L.off).pi}}
+const h=S[cur.id],off=hourOff(),k=cueIdx(h,off),c=h.cues[k],ids=SETS[setK];const nh=S[ids[(ids.indexOf(cur.id)+1)%ids.length]];const n=h.cues[k+1]||nh.cues[0];const end=h.cues[k+1]?h.cues[k+1][0]:h.total;
+$('hourLbl').textContent=NAMES[cur.id].toUpperCase();$('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const title=c[1];if($('nowT').textContent!==title){$('nowT').textContent=title;const w=$('now'),sw=$('nowT').offsetWidth,cw=w.clientWidth;w.classList.remove('scroll');if(sw>cw){w.style.setProperty('--d',(cw-sw)+'px');void w.offsetWidth;w.classList.add('scroll')}}
+$('next').textContent=on?'Dopo: '+n[1]:'In onda ora · premi play per ascoltare';
+$('prog').style.width=Math.min(100,Math.max(0,(off-c[0])/(end-c[0])*100))+'%';
+if(artId!==cur.id){artId=cur.id;$('cover').src='img/'+COVER[cur.id]+'.jpg';view=null;renderTabs();renderList(true)}
+if(on&&'mediaSession' in navigator&&navigator.mediaSession.metadata?.title!==c[1]){const art=new URL('img/'+COVER[cur.id]+'.jpg',location.href).href;navigator.mediaSession.metadata=new MediaMetadata({title:c[1],artist:'Radio EDT',album:NAMES[cur.id],artwork:[{src:art,sizes:'640x640',type:'image/jpeg'}]})}
+renderList(false)}
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(!on)start()});navigator.mediaSession.setActionHandler('pause',()=>stop());navigator.mediaSession.setActionHandler('stop',()=>stop())}catch(e){}}
+renderTabs();renderList(true);setInterval(tick,1000);tick();
+
+/* ascoltatori: persone diverse (non finestre) che hanno premuto play */
+(async()=>{try{room=await claude.use('room');if(!room)return;pres();const show=ps=>{const ids=new Set();for(const p of ps||[]){if(p.kind!=='viewer'||!p.presence||p.presence.playing!==true)continue;ids.add(p.by||p.peer)}const n=ids.size;if(!n){$('live').hidden=true;return}$('liveN').textContent=n===1?'1 persona in ascolto':n+' persone in ascolto';$('live').hidden=false};room.onPeers(ch=>show(ch&&ch.peers))}catch(e){}})();
+
+/* richieste */
+(async()=>{const list=$('msgs'),form=$('form'),send=$('send'),note=$('fNote');
+try{const n=localStorage.getItem('edtName');if(n)$('fName').value=n}catch(e){}
+let db=null;try{db=await claude.use('db')}catch(e){}
+if(!db){list.innerHTML='<li class="note">Le richieste funzionano quando la radio è aperta su Claude con il tuo account.</li>';send.disabled=true;return}
+const col=db.collection('richieste');
+const timer=setTimeout(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ancora, riprova tra poco.</li>'},10000);
+col.orderBy('ts','desc').limit(30).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(timer);
+if(s.empty){list.innerHTML='<li class="note">Ancora nessuna richiesta: sii il primo.</li>';return}
+list.innerHTML=s.docs.map(d=>{const v=d.data()||{};const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small></li>`}).join('')},
+()=>{clearTimeout(timer);list.innerHTML='<li class="note">Le richieste non sono disponibili ora.</li>'});
+form.addEventListener('submit',async e=>{e.preventDefault();const name=$('fName').value.trim(),msg=$('fMsg').value.trim();if(!name||!msg)return;send.disabled=true;
+try{localStorage.setItem('edtName',name)}catch(e){}
+try{await col.add({name:name.slice(0,40),msg:msg.slice(0,280),ts:Date.now()});$('fMsg').value='';note.textContent='Mandata! Grazie.'}catch(err){note.textContent=err&&err.code==='invalid_argument'?'Non hai il permesso di scrivere: chiedi al Gabbah di darti accesso come Contributor.':'Non sono riuscito a mandarla, riprova.'}
+send.disabled=false})})();
+}
+</script>
+</body>
+</html>

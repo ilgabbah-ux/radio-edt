@@ -2,7 +2,7 @@
 Uso: python3 tools/settimana.py SLOT voce1.mp3 [voce2.mp3 ...]
 SLOT = uno di: v-maggie-1 v-maggie-2 v-maggie-3 v-edt-news v-sveglia-colazione v-sveglia-check v-giro-bollettino v-giro-consiglio
  v-giro-collezione v-pranzo-ricetta v-pranzo-sfogo-erika v-opossum-nav v-opossum-quiz v-opossum-mutua v-aperitivo-regola
- v-purcello-chiamata v-battle-dedica v-notte-ascolto
+ v-purcello-chiamata v-battle-dedica v-notte-ascolto v-rock-volume v-rock-playlist v-rock-assolo
 Monta il parlato con la base del programma in lib/w/<slot>-<data>.m4a e lo registra in tools/settimana.json.
 Dopo aver rinnovato gli slot: python3 tools/palinsesto.py 14 --from <domani>."""
 import sys,os,json,subprocess,datetime

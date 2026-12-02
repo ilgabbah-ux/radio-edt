@@ -14,7 +14,7 @@ Il TG del Gabbah è giornaliero: vedi `tools/TG.md`.
    `python3 tools/split.py voce.mp3 N prefisso_` (N = numero di battute). Poi
    `python3 tools/classifica.py monta intro n5 n4 n3 n2 n1 chiusura` (i 7 mp3 in quest'ordine).
 3. PARLATI DELLA SETTIMANA rinnovati (stesse fasce, testi nuovi): almeno v-maggie-1, v-maggie-2, v-maggie-3 (barzellette per bambini,
-   pulite, 2 a clip), v-edt-news (Svetlana), e 4 a scelta fra gli altri slot (elenco in tools/settimana.py), voce del conduttore giusto.
+   pulite, 2 a clip), v-edt-news (Svetlana), almeno 1 di Rock+ con Renard (v-rock-volume, v-rock-playlist o v-rock-assolo: battute rock/officina/moto, mai le solite su Renard), e 4 a scelta fra gli altri slot (elenco in tools/settimana.py), voce del conduttore giusto.
    Per ognuno: `python3 tools/settimana.py SLOT voce1.mp3 [voce2.mp3 ...]` (se il parlato è un dialogo, una generazione per voce e i file in fila).
 4. `python3 tools/palinsesto.py 14 --from <domani>` (NON rigenerare oggi: ha già TG e parlati del giorno).
 5. Commit normale e `git push origin main`.
@@ -26,7 +26,7 @@ Svetlana h9lZ6idL2GeKKarend4L, Katiusha 6Q6pz5rSDEoPiYWAGxZb, Irina pg6wvUIFOFVw
 Gabbah eZvVH4Fw9PHd2RmA5XnA, Casco Parlante s2wvuS7SwITYg8dqsJdn, Maggie m8F8F2jyrUFZrIlGrm0e.
 
 Regole testi: italiano, goliardico EDT; "EDT" si scrive "E di ti"; niente battute sulla moglie di Angelo; battute su Renard e Linus
-sempre diverse; non inventare fatti reali. Il repo cresce poco (pezzi singoli): se supera ~3 GB chiedere al Gabbah prima di azzerare la storia.
+sempre diverse; non inventare fatti reali. Il repo cresce poco (pezzi singoli): GitHub consiglia di stare sotto 1 GB: se `git count-objects -vH` supera ~800 MB avvisa il Gabbah (il 2/12/2026 la storia è stata azzerata a 180 MB).
 I file `*.tpl.html` in tools/ sono i modelli puliti. La pagina si rigenera con `python3 tools/make_pages3.py <versione> index.html`.
 
 ## App di prova (APK)

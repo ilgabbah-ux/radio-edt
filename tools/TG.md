@@ -26,6 +26,6 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
    GET https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app/richieste.json?orderBy=%22ts%22&startAt=<ms di 24h fa>
    (ogni richiesta: name, msg, ts). Se ce ne sono: Svetlana (h9lZ6idL2GeKKarend4L) le legge in un unico parlato (max 5, salta insulti,
    volgarità pesanti, dati personali, numeri di telefono, nomi di persone esterne all'EDT prese in giro) →
-   `python3 tools/clip.py AAAA-MM-GG 17 30 "Le dediche di oggi" voce.mp3`. Se non ce ne sono, niente.
+   `python3 tools/clip.py AAAA-MM-GG 17 30 "Le dediche di oggi" voce.mp3`. Se non ce ne sono, niente. Prima scarta le dediche che non passano il filtro: `from ok_dedica import ok` (tools/ok_dedica.py: niente link, lettere a caso, insulti).
 9. Commit normale di tg (m4a e txt), giorno e pal, `git push origin main`.
 10. Se le notizie non si trovano o qualcosa va storto: NON pubblicare un TG vecchio. Il palinsesto va avanti con la musica.

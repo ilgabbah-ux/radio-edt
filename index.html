@@ -97,6 +97,7 @@ input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focu
 footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
 @media(max-width:700px){.unit{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between}.req{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.unit{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+.sup{display:grid;grid-template-columns:1fr 1fr;gap:12px}.supB{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;text-decoration:none;color:#fff;font:700 17px Inter,sans-serif}.supB small{font-weight:400;font-size:13px;opacity:.85}.beer{background:linear-gradient(135deg,#f5a623,#d9822b)}.shop{background:linear-gradient(135deg,#2b2b33,#1b1b20);border:1px solid #3a3a42}@media(max-width:600px){.sup{grid-template-columns:1fr}}
 
 .carBtn{display:inline-flex;align-items:center;gap:8px;font:700 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #3a3a42;background:#1b1b20;color:#f1efe9;cursor:pointer}
 .carBtn:focus-visible,.car button:focus-visible{outline:3px solid var(--lcd);outline-offset:3px}
@@ -164,6 +165,13 @@ body.carMode{overflow:hidden}
         <span class="note" id="fNote">Le dediche le legge Svetlana in onda alle 17:30 del giorno dopo, le richieste entrano nei prossimi parlati.</span>
       </form>
       <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2>Sostieni la radio</h2>
+    <div class="sup">
+      <a class="supB beer" href="https://paypal.me/ilgabbah/5EUR" target="_blank" rel="noopener">🍺 Offri una birra all'EDT<small>5 € con PayPal · tieni la radio accesa</small></a>
+      <a class="supB shop" href="https://endurodrinkingteam.com/#shop" target="_blank" rel="noopener">👕 Shop EDT<small>Maglie, felpe e adesivi del team</small></a>
     </div>
   </section>
   <div class="car" id="car" hidden role="dialog" aria-label="Modalità auto">
@@ -290,7 +298,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').valu
 try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.getItem('appBannerX')){const d=document.createElement('div');d.id='appBanner';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #e0262b;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);color:#fff;font:600 14px system-ui';d.innerHTML='<img src="app/icona.png" style="width:40px;height:40px;border-radius:10px"><span style="flex:1">Radio EDT anche in macchina: installa l’app</span><a href="app/" style="background:#e0262b;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none">Installa</a><button aria-label="Chiudi" style="background:none;border:0;color:#999;font-size:20px">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('appBannerX','1')}catch(e){}};document.body.appendChild(d)}}catch(e){}
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612021250';let newV=null;
+const VER='202612021316';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

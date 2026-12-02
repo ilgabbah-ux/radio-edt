@@ -97,6 +97,7 @@ input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focu
 footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
 @media(max-width:700px){.unit{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between}.req{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.unit{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
+.sup{display:grid;grid-template-columns:1fr 1fr;gap:12px}.supB{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;text-decoration:none;color:#fff;font:700 17px Inter,sans-serif}.supB small{font-weight:400;font-size:13px;opacity:.85}.beer{background:linear-gradient(135deg,#f5a623,#d9822b)}.shop{background:linear-gradient(135deg,#2b2b33,#1b1b20);border:1px solid #3a3a42}@media(max-width:600px){.sup{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -142,6 +143,13 @@ footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
         <span class="note" id="fNote">Le dediche le legge Svetlana in onda alle 17:30 del giorno dopo, le richieste entrano nei prossimi parlati.</span>
       </form>
       <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2>Sostieni la radio</h2>
+    <div class="sup">
+      <a class="supB beer" href="https://paypal.me/ilgabbah/5EUR" target="_blank" rel="noopener">🍺 Offri una birra all'EDT<small>5 € con PayPal · tieni la radio accesa</small></a>
+      <a class="supB shop" href="https://endurodrinkingteam.com/#shop" target="_blank" rel="noopener">👕 Shop EDT<small>Maglie, felpe e adesivi del team</small></a>
     </div>
   </section>
   <footer>Radio EDT · musica e voci dell'Enduro Drinking Team · parlati settimana 1</footer>

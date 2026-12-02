@@ -1,4 +1,4 @@
-"""TG del Gabbah: monta il TG del giorno e lo inserisce nel palinsesto alle 7:30, 12:30 e 19:30.
+"""TG del Gabbah: monta il TG del giorno e lo inserisce nel palinsesto alle 7:30, 12:30, 16:30 e 19:30.
 Uso: python3 tools/tg.py AAAA-MM-GG voce_notizie.mp3
  - voce_notizie.mp3: la lettura delle notizie (voce ILGABBAH), senza sigle.
 Scrive tg/AAAA-MM-GG.m4a e aggiorna pal/AAAA-MM-GG.json (solo le ore 7, 12 e 19, che a quell'ora non sono ancora iniziate)."""
@@ -17,7 +17,7 @@ subprocess.run(['ffmpeg','-v','error','-y','-i',tmp,'-i',T+'/tg_bed.m4a','-filte
 L=round(dur(out),2); tgi=['tg/'+d+'.m4a',L,'Il TG del Gabbah','tg']
 p=os.path.join(R,'pal',d+'.json'); day=json.load(open(p))
 for H in day['hours']:
-    if H['h'] not in (7,12,19): continue
+    if H["h"] not in (7,12,16,19): continue
     its=[i for i in H['items'] if i[3]!='tg']; its=[i[:4] for i in its]   # tolgo un TG vecchio e i tagli
     pos=0; k=0
     while k<len(its) and pos+its[k][1]<=1790: pos+=its[k][1]; k+=1

@@ -1,6 +1,6 @@
 # Radio EDT – TG del Gabbah (ogni mattina)
 
-Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30 e 19:30 (stesso file).
+Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:30 e 19:30 (stesso file).
 
 1. Clona il repo `ilgabbah-ux/radio-edt` (add_repo, accesso push) e lavora nella copia.
 2. Cerca le notizie VERE di oggi (data di oggi, fuso Europe/Rome) con WebSearch (modalità extended se i risultati sono vecchi):

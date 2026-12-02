@@ -33,7 +33,7 @@ def build(src_path,out_path,variant_js):
     s=s.replace('</style>',CSS+'.sched li .k{white-space:nowrap}</style>',1)
     s=re.sub(r'<button class="knob" id="play"[^>]*><svg id="ico"','<button class="knob" id="play" aria-label="Accendi la radio"><svg',s)
     s=s.replace('<label class="vol">','<button class="carBtn" id="carBtn" type="button">🚗 Modalità auto</button>\n      <label class="vol">',1)
-    s=re.sub(r'(<p class="hint" id="hint">)(.*?)(</p>)',lambda m:m.group(1)+'Diretta agganciata all’orologio, con un palinsesto vero: programmi, conduttori, segnale orario e TG del Gabbah alle 7:30, 12:30 e 19:30.<span id="buf"></span>'+m.group(3),s,flags=re.S)
+    s=re.sub(r'(<p class="hint" id="hint">)(.*?)(</p>)',lambda m:m.group(1)+'Diretta agganciata all’orologio, con un palinsesto vero: programmi, conduttori, segnale orario e TG del Gabbah alle 7:30, 12:30, 16:30 e 19:30.<span id="buf"></span>'+m.group(3),s,flags=re.S)
     s=re.sub(r'<audio id="au"[^>]*></audio>\n?','',s)
     s=s.replace('<footer>',CAR+'  <footer>',1)
     s=s.replace('src="img/A.jpg"','src="img/prog/sveglia.jpg"').replace('>ORA A<','>RADIO EDT<')

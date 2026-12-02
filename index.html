@@ -289,7 +289,11 @@ function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=30').then(d
  if(!a.length){list.innerHTML='<li class="note">Ancora nessuna richiesta: sii il primo.</li>';return}
  list.innerHTML=a.map(v=>{const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small></li>`}).join('')})
  .catch(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ora, riprova tra poco.</li>'})}
-loadReq();setInterval(loadReq,60000);
+let lastDed=0;const ban=document.createElement('div');ban.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9999;max-width:min(560px,92vw);background:#e0262bf2;color:#fff;padding:12px 18px;border-radius:14px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px #0008;transition:transform .35s;cursor:pointer';ban.onclick=()=>ban.style.transform='translate(-50%,-140%)';document.body.appendChild(ban);
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showDed(d){ban.innerHTML='📩 <b>Nuova dedica da '+esc(String(d.name).slice(0,40))+'</b><br>'+esc(String(d.msg).slice(0,160));ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
+function checkNew(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=5').then(d=>{const a=Object.values(d||{}).filter(x=>x&&x.ts).sort((x,y)=>x.ts-y.ts);if(!a.length)return;const nw=lastDed?a.filter(x=>x.ts>lastDed):[];lastDed=Math.max(lastDed,a[a.length-1].ts);nw.forEach((x,i)=>setTimeout(()=>showDed(x),i*9000));if(nw.length)loadReq()}).catch(()=>{})}
+loadReq();setInterval(loadReq,60000);checkNew();setInterval(checkNew,20000);
 form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').value.trim().slice(0,40),msg=$('fMsg').value.trim().slice(0,280);if(!name||!msg)return;send.disabled=true;
  try{localStorage.setItem('edtName',name)}catch(e){}
  fbx('/richieste.json',{method:'POST',body:JSON.stringify({name,msg,ts:{'.sv':'timestamp'}})}).then(()=>{$('fMsg').value='';note.textContent='Mandata! Grazie.';loadReq()})
@@ -299,7 +303,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').valu
 try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.getItem('appBannerX')){const d=document.createElement('div');d.id='appBanner';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #e0262b;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);color:#fff;font:600 14px system-ui';d.innerHTML='<img src="app/icona.png" style="width:40px;height:40px;border-radius:10px"><span style="flex:1">Radio EDT anche in macchina: installa l’app</span><a href="app/" style="background:#e0262b;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none">Installa</a><button aria-label="Chiudi" style="background:none;border:0;color:#999;font-size:20px">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('appBannerX','1')}catch(e){}};document.body.appendChild(d)}}catch(e){}
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612021851';let newV=null;
+const VER='202612021910';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

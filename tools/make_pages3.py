@@ -20,7 +20,7 @@ CSS='''
 .car #cExit{min-height:52px;font-size:17px;padding:0 18px;border-radius:26px;background:#1b1b20}
 @media (orientation:landscape) and (max-height:520px){.car{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}.car .cTop{grid-column:1/-1}.car .cBtns{margin:0;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.car #cPlay{grid-column:1/-1;grid-row:1}.car #cDn,.car #cUp{grid-row:2}.car button{min-height:0}.car .cNow{font-size:clamp(28px,6vw,48px);-webkit-line-clamp:2}}
 body.carMode{overflow:hidden}
-.carBtn{white-space:nowrap}@media(max-width:480px){.vol{display:none}}
+.carBtn{white-space:nowrap}.ctl{flex-wrap:wrap}.dedBtn{background:#e2553f;border-color:#e2553f;color:#fff;text-decoration:none;justify-content:center}@media(max-width:700px){.dedBtn{flex:1 1 100%;order:9}}html{scroll-behavior:smooth}@media(max-width:480px){.vol{display:none}}
 '''
 CAR='''<div class="car" id="car" hidden role="dialog" aria-label="Modalità auto">
   <div class="cTop"><span id="cClock">--:--</span><button id="cExit">Esci</button></div>
@@ -32,7 +32,7 @@ def build(src_path,out_path,variant_js):
     s=open(src_path).read()
     s=s.replace('</style>',CSS+'.sched li .k{white-space:nowrap}</style>',1)
     s=re.sub(r'<button class="knob" id="play"[^>]*><svg id="ico"','<button class="knob" id="play" aria-label="Accendi la radio"><svg',s)
-    s=s.replace('<label class="vol">','<button class="carBtn" id="carBtn" type="button">🚗 Modalità auto</button>\n      <label class="vol">',1)
+    s=s.replace('<label class="vol">','<button class="carBtn" id="carBtn" type="button">🚗 Modalità auto</button>\n      <a class="carBtn dedBtn" href="#form" onclick="setTimeout(()=>document.getElementById(\'fMsg\').focus(),500)">🎙 Manda una dedica</a>\n      <label class="vol">',1)
     s=re.sub(r'(<p class="hint" id="hint">)(.*?)(</p>)',lambda m:m.group(1)+'Diretta agganciata all’orologio, con un palinsesto vero: programmi, conduttori, segnale orario e TG del Gabbah alle 7:30, 12:30, 16:30 e 19:30.<span id="buf"></span>'+m.group(3),s,flags=re.S)
     s=re.sub(r'<audio id="au"[^>]*></audio>\n?','',s)
     s=s.replace('<footer>',CAR+'  <footer>',1)

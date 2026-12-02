@@ -36,3 +36,4 @@ le app di prova installate la scaricano da sole all'apertura. L'APK va firmato s
 
 - Spot pubblicitari fissi in tools/lib_extra.json (non toglierli): Visionottica Testa (v-spot-visionottica, Svetlana/Katiusha/Irina) alle ~8:50, 13:50, 18:50 tutti i giorni.
 - Ascoltatori: `python3 tools/ascolti.py 7` (dati anonimi Firebase /ascolti) → riporta nel riepilogo della domenica ascoltatori al giorno e programmi più seguiti.
+- Dopo ogni `make_pages3.py` controlla la sintassi prima del push: `python3 -c "import re;open('/tmp/all.js','w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',open('index.html').read(),re.S)))" && node --check /tmp/all.js` (un errore blocca tutta la radio sul sito).

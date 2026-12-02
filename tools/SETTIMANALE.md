@@ -33,3 +33,5 @@ I file `*.tpl.html` in tools/ sono i modelli puliti. La pagina si rigenera con `
 Ogni nuova versione dell'app di prova va pubblicata in `app/RadioEDT-prova.apk` con `app/latest.json` ({"code": versionCode, "name", "apk"}):
 le app di prova installate la scaricano da sole all'apertura. L'APK va firmato sempre con la stessa chiave di debug
 (copia sul Mac in "Radio EDT/app/firma (NON PERDERE)/debug.keystore"), altrimenti l'aggiornamento non si installa.
+
+- Spot pubblicitari fissi in tools/lib_extra.json (non toglierli): Visionottica Testa (v-spot-visionottica, Svetlana/Katiusha/Irina) alle ~8:50, 13:50, 18:50 tutti i giorni.

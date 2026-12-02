@@ -53,5 +53,32 @@
    5,
    6
   ]
+ },
+ {
+  "id": "v-spot-visionottica",
+  "title": "Spot – Visionottica Testa",
+  "kind": "talk",
+  "dur": 30.93,
+  "prog": "sveglia",
+  "hour": 8,
+  "at": 3000
+ },
+ {
+  "id": "v-spot-visionottica",
+  "title": "Spot – Visionottica Testa",
+  "kind": "talk",
+  "dur": 30.93,
+  "prog": "pranzo",
+  "hour": 13,
+  "at": 3000
+ },
+ {
+  "id": "v-spot-visionottica",
+  "title": "Spot – Visionottica Testa",
+  "kind": "talk",
+  "dur": 30.93,
+  "prog": "aperitivo",
+  "hour": 18,
+  "at": 3000
  }
 ]

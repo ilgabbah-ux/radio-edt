@@ -87,3 +87,10 @@ let gArmed=false;function armGesture(){if(gArmed)return;gArmed=true;$('next').te
 /* copertine e programmi aggiornati ogni 10 minuti anche con la finestra sempre aperta */
 setInterval(()=>{fetch('pal/programmi.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{PROGS=j.programs||{};COVERS=new Set(j.covers||[])}).catch(()=>{})},600000);
 setVol(1);ui();setInterval(tick,1000);ensure(Date.now()).then(()=>{tick();start()});
+
+/* ogni 10 minuti rilegge il palinsesto: le aggiunte dell'ultimo momento (TG, dediche) arrivano anche a chi ascolta già */
+async function refreshDays(){let ch=false;const cur=TL[ci];
+ for(const d of [...DAYS.keys()]){try{const r=await fetch('pal/'+d+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(JSON.stringify(j)!==JSON.stringify(DAYS.get(d))){DAYS.set(d,j);ch=true}}catch(e){}}
+ if(!ch)return;rebuild();if(!cur)return;const k=TL.findIndex(x=>x.st===cur.st&&x.id===cur.id);
+ if(k>=0){ci=k;if(on&&!busy)arm()}else if(on)tune()}
+setInterval(refreshDays,600000);

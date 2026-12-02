@@ -35,3 +35,4 @@ le app di prova installate la scaricano da sole all'apertura. L'APK va firmato s
 (copia sul Mac in "Radio EDT/app/firma (NON PERDERE)/debug.keystore"), altrimenti l'aggiornamento non si installa.
 
 - Spot pubblicitari fissi in tools/lib_extra.json (non toglierli): Visionottica Testa (v-spot-visionottica, Svetlana/Katiusha/Irina) alle ~8:50, 13:50, 18:50 tutti i giorni.
+- Ascoltatori: `python3 tools/ascolti.py 7` (dati anonimi Firebase /ascolti) → riporta nel riepilogo della domenica ascoltatori al giorno e programmi più seguiti.

@@ -278,7 +278,8 @@ setVol(1);ui();setInterval(tick,1000);ensure(Date.now()).then(()=>{tick();start(
 const FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app';
 let myId='';try{myId=localStorage.getItem('edtId')||'';if(!myId){myId='l'+Math.random().toString(36).slice(2,12);localStorage.setItem('edtId',myId)}}catch(e){myId='l'+Math.random().toString(36).slice(2,12)}
 const fbx=(p,o)=>fetch(FB+p,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-presFn=()=>{const u='/presence/'+myId+'.json';(on?fbx(u,{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'}})}):fbx(u,{method:'DELETE'})).then(count).catch(()=>{})};
+const stamp=()=>{try{const f=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).format(new Date());fetch(FB+'/ascolti/'+f.slice(0,10)+'/'+myId+'/h'+f.slice(11,13)+'.json',{method:'PUT',body:'"w"'}).catch(()=>{})}catch(e){}};
+presFn=()=>{const u='/presence/'+myId+'.json';if(on)stamp();(on?fbx(u,{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'}})}):fbx(u,{method:'DELETE'})).then(count).catch(()=>{})};
 function count(){fbx('/presence.json').then(d=>{const lim=Date.now()-150000;const n=Object.values(d||{}).filter(v=>v&&v.t>lim).length;
  if(!n){$('live').hidden=true;return}$('liveN').textContent=n===1?'1 persona in ascolto':n+' persone in ascolto';$('live').hidden=false}).catch(()=>{})}
 setInterval(()=>{if(on)presFn();else count()},60000);count();
@@ -298,7 +299,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').valu
 try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.getItem('appBannerX')){const d=document.createElement('div');d.id='appBanner';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #e0262b;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);color:#fff;font:600 14px system-ui';d.innerHTML='<img src="app/icona.png" style="width:40px;height:40px;border-radius:10px"><span style="flex:1">Radio EDT anche in macchina: installa l’app</span><a href="app/" style="background:#e0262b;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none">Installa</a><button aria-label="Chiudi" style="background:none;border:0;color:#999;font-size:20px">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('appBannerX','1')}catch(e){}};document.body.appendChild(d)}}catch(e){}
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612021316';let newV=null;
+const VER='202612021851';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

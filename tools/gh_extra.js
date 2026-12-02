@@ -2,7 +2,8 @@
 const FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app';
 let myId='';try{myId=localStorage.getItem('edtId')||'';if(!myId){myId='l'+Math.random().toString(36).slice(2,12);localStorage.setItem('edtId',myId)}}catch(e){myId='l'+Math.random().toString(36).slice(2,12)}
 const fbx=(p,o)=>fetch(FB+p,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-presFn=()=>{const u='/presence/'+myId+'.json';(on?fbx(u,{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'}})}):fbx(u,{method:'DELETE'})).then(count).catch(()=>{})};
+const stamp=()=>{try{const f=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).format(new Date());fetch(FB+'/ascolti/'+f.slice(0,10)+'/'+myId+'/h'+f.slice(11,13)+'.json',{method:'PUT',body:'"w"'}).catch(()=>{})}catch(e){}};
+presFn=()=>{const u='/presence/'+myId+'.json';if(on)stamp();(on?fbx(u,{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'}})}):fbx(u,{method:'DELETE'})).then(count).catch(()=>{})};
 function count(){fbx('/presence.json').then(d=>{const lim=Date.now()-150000;const n=Object.values(d||{}).filter(v=>v&&v.t>lim).length;
  if(!n){$('live').hidden=true;return}$('liveN').textContent=n===1?'1 persona in ascolto':n+' persone in ascolto';$('live').hidden=false}).catch(()=>{})}
 setInterval(()=>{if(on)presFn();else count()},60000);count();

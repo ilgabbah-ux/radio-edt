@@ -17,6 +17,7 @@ for k in range(N, 0, -1):
         data = json.load(urllib.request.urlopen(f'{FB}/ascolti/{d}.json', timeout=20)) or {}
     except Exception as e:
         print(d, 'errore', e); continue
+    data = {k: v for k, v in data.items() if not k.startswith('ztest')}
     web = sum(1 for v in data.values() if 'w' in v.values()); app = sum(1 for v in data.values() if 'a' in v.values())
     print(f'{d}: {len(data)} ascoltatori (sito {web}, app {app})')
     for lid, hours in data.items():

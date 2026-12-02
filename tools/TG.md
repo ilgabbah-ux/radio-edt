@@ -15,7 +15,7 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
    Separa le notizie con "[pause]" dopo la notizia e prima del commento.
 4. Genera la voce con ElevenLabs (creative_generate_speech, model_id eleven_v4, voice_id eZvVH4Fw9PHd2RmA5XnA, generations_count 1),
    scarica l'mp3 (creative_get_generations → full_res_url) in /tmp/tg_news.mp3.
-5. `python3 tools/tg.py AAAA-MM-GG /tmp/tg_news.mp3` (monta sigla + notizie + chiusura con la base e lo inserisce nel palinsesto di oggi).
+5. Salva il testo del TG in `tg/AAAA-MM-GG.txt` (serve per il clip social settimanale). Poi `python3 tools/tg.py AAAA-MM-GG /tmp/tg_news.mp3` (monta sigla + notizie + chiusura con la base e lo inserisce nel palinsesto di oggi).
 6. (il commit lo fai alla fine, al punto 9)
 7. PARLATI NUOVI DEL GIORNO (dopo il TG, stessa sessione). Scrivi 3 battute nuove e diverse da quelle dei giorni prima
    (guarda `giorno/*/titoli.txt` degli ultimi 7 giorni per non ripeterti), per 3 programmi diversi di OGGI che non sono ancora iniziati
@@ -27,5 +27,5 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
    (ogni richiesta: name, msg, ts). Se ce ne sono: Svetlana (h9lZ6idL2GeKKarend4L) le legge in un unico parlato (max 5, salta insulti,
    volgarità pesanti, dati personali, numeri di telefono, nomi di persone esterne all'EDT prese in giro) →
    `python3 tools/clip.py AAAA-MM-GG 17 30 "Le dediche di oggi" voce.mp3`. Se non ce ne sono, niente.
-9. Commit normale di tg, giorno e pal, `git push origin main`.
+9. Commit normale di tg (m4a e txt), giorno e pal, `git push origin main`.
 10. Se le notizie non si trovano o qualcosa va storto: NON pubblicare un TG vecchio. Il palinsesto va avanti con la musica.

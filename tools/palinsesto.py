@@ -16,18 +16,18 @@ def V(i,t,k='talk'):
     return [i,VOCI[i],t,k]
 def S(i): x=M[i]; return [i,x['dur'],x['title'],x['kind']]
 PROG={
- 'notte':     {'name':'Notte Ignorante','hosts':'Casco Parlante','sigla':'v-notte-sigla','talk':['v-notte-ascolto']},
+ 'notte':     {'name':'Notte Ignorante','hosts':'Casco Parlante','sigla':'v-notte-sigla','talk':['v-notte-ascolto','v-notte-fango']},
  'sveglia':   {'name':'Sveglia Easy','hosts':'Costa e Miti','sigla':'v-sveglia-sigla','talk':['v-sveglia-colazione','v-sveglia-check']},
  'giro':      {'name':'Giro Easy','hosts':'Linus','sigla':'v-giro-sigla','talk':['v-giro-bollettino','v-giro-consiglio','v-giro-collezione']},
  'rock':      {'name':'Rock+','hosts':'Renard','sigla':'v-rock-sigla','talk':['v-rock-volume','v-rock-playlist','v-rock-assolo']},
  'pranzo':    {'name':'Pranzo Ignorante','hosts':'Angelo e Gusta','sigla':'v-pranzo-sigla','talk':['v-pranzo-ricetta']},
- 'opossum':   {'name':"L'Ora degli Opossum",'hosts':'Sergione, Mirco e Miti','sigla':'v-opossum-jingle','talk':['v-opossum-nav','v-opossum-quiz','v-opossum-mutua']},
+ 'opossum':   {'name':"L'Ora degli Opossum",'hosts':'Sergione, Mirco e Miti','sigla':'v-opossum-jingle','talk':['v-opossum-nav','v-opossum-quiz','v-opossum-mutua','v-opossum-riunione']},
  'aperitivo': {'name':'Aperitivo EDT','hosts':'Svetlana, Katiusha e Irina','sigla':'v-aperitivo-sigla','talk':['v-aperitivo-regola']},
  'purcello':  {'name':'Soccorso Purcello','hosts':'Purcello','sigla':'v-purcello-sigla','talk':['v-purcello-chiamata']},
  'classifica':{'name':'Classifica EDT','hosts':'Costa e Svetlana','sigla':None,'talk':[]},
  'battle':    {'name':'Battle & Festa','hosts':'il Gabbah','sigla':'v-battle-sigla','talk':['v-battle-dedica']},
 }
-TITLES={'v-rock-sigla':'Rock+ – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
+TITLES={'v-opossum-riunione':'Opossum: la riunione','v-notte-fango':'Il Casco Parlante: il fango non dorme','v-rock-sigla':'Rock+ – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
  'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Giro Easy – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
  'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Pranzo Ignorante – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
  'v-pranzo-sfogo-erika':'Lo Sfogo di Erika','v-opossum-jingle':'Siamo molto stupidi!','v-opossum-nav':'Opossum: la navigazione','v-opossum-quiz':'Opossum: il quiz',

@@ -1,0 +1,57 @@
+[
+ {
+  "id": "v-promo-dediche",
+  "title": "Svetlana: mandate le dediche",
+  "kind": "talk",
+  "dur": 25.67,
+  "prog": "giro",
+  "hour": 10,
+  "at": 1500
+ },
+ {
+  "id": "v-promo-dediche",
+  "title": "Svetlana: mandate le dediche",
+  "kind": "talk",
+  "dur": 25.67,
+  "prog": "opossum",
+  "hour": 15,
+  "at": 2400
+ },
+ {
+  "id": "v-promo-dediche",
+  "title": "Svetlana: mandate le dediche",
+  "kind": "talk",
+  "dur": 25.67,
+  "prog": "battle",
+  "hour": 21,
+  "at": 1500
+ },
+ {
+  "id": "v-promo-classifica",
+  "title": "Costa: votate la Classifica EDT",
+  "kind": "talk",
+  "dur": 19.83,
+  "prog": "pranzo",
+  "hour": 12,
+  "at": 2400,
+  "days": [
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "v-promo-classifica",
+  "title": "Costa: votate la Classifica EDT",
+  "kind": "talk",
+  "dur": 19.83,
+  "prog": "aperitivo",
+  "hour": 18,
+  "at": 900,
+  "days": [
+   4,
+   5,
+   6
+  ]
+ }
+]

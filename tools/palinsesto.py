@@ -40,15 +40,15 @@ NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speak
 XMAS={'s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness'}
 INTRO={'s-oggi-giro-easy-intro-26','s-giro-easy-extended'}
 POOL={
- 'notte':['s-same-blood','s-stan-del-gabbah-sad-to-mad','s-burn-it-down','s-notturna','s-edt-assietta-rock','s-marocco-adventure-hook-sabbia','s-valkyrie-kick','s-hell-can-wait','s-ethereal-hammer','s-porco-dio','s-speaker-test','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-fango-senza-pieta','s-mud-monster','s-the-mud-critter','s-euro-zero-inferno','s-i-re-dell-ignoranza-4x4','s-supereroi-contro-le-gev','s-kick-up-the-dust','s-hackerato','s-marocco-adventure-dune-run','s-marocco-adventure-gas-aperto','s-la-solitudine-della-t7','s-camomilla-vibes'],
- 'sveglia':['s-edt-assietta-rock-ii','s-marocco-adventure-sabbia-rock','s-fango-senza-pieta','s-kick-up-the-dust','s-enduro-is-not-a-crime','s-l-enduro-non-e-reato','s-l-ultimo-e-poi-andiamo','s-bosco-veloce-giro-easy-cap-2','s-giro-easy-motovigna-2026','s-vai-ciccio','s-da-domani','s-palincana','s-same-blood','s-non-voglio-tornare'],
- 'giro':['s-edt-assietta-rock-iii','s-edt-assietta-rock','s-marocco-adventure-sabbia-rock','s-marocco-adventure-hook-sabbia','s-4x4-festa-rock','s-frattura-easy','s-ti-fa-male-la-gamba-trial-team-4x4','s-costa-vs-linus','s-giro-easy-motovigna-2026','s-bosco-veloce-giro-easy-cap-2','s-l-ultimo-e-poi-andiamo','s-ansia-da-colonnina','s-la-fossa-dell-ippopotamo'],
+ 'notte':['s-same-blood','s-stan-del-gabbah-sad-to-mad','s-notturna','s-edt-assietta-rock','s-marocco-adventure-hook-sabbia','s-valkyrie-kick','s-hell-can-wait','s-ethereal-hammer','s-porco-dio','s-speaker-test','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-fango-senza-pieta','s-mud-monster','s-the-mud-critter','s-euro-zero-inferno','s-i-re-dell-ignoranza-4x4','s-supereroi-contro-le-gev','s-kick-up-the-dust','s-hackerato','s-marocco-adventure-dune-run','s-marocco-adventure-gas-aperto','s-la-solitudine-della-t7','s-camomilla-vibes'],
+ 'sveglia':['s-marocco-adventure-sabbia-rock','s-fango-senza-pieta','s-kick-up-the-dust','s-enduro-is-not-a-crime','s-l-enduro-non-e-reato','s-l-ultimo-e-poi-andiamo','s-bosco-veloce-giro-easy-cap-2','s-giro-easy-motovigna-2026','s-vai-ciccio','s-da-domani','s-palincana','s-same-blood','s-non-voglio-tornare'],
+ 'giro':['s-edt-assietta-rock-iii','s-frattura-easy','s-ti-fa-male-la-gamba-trial-team-4x4','s-costa-vs-linus','s-giro-easy-motovigna-2026','s-bosco-veloce-giro-easy-cap-2','s-l-ultimo-e-poi-andiamo','s-ansia-da-colonnina','s-la-fossa-dell-ippopotamo'],
  'rock':['s-edt-assietta-rock','s-edt-assietta-rock-ii','s-edt-assietta-rock-iii','s-burn-it-down','s-4x4-festa-rock','s-4x4-festa-rock-ii','s-marocco-adventure-hook-sabbia','s-marocco-adventure-sabbia-rock','s-vergogna-off','s-sergione-day-3','s-fango-senza-pieta','s-euro-zero-inferno','s-hackerato','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-supereroi-contro-le-gev','s-i-re-dell-ignoranza-4x4'],
  'pranzo':['s-gusta-ranch','s-gas-a-martello-gusta-ranch-reloaded','s-angelo-potter-ska','s-angelo-potter','s-angelo','s-orto-bio','s-quanto-costa','s-i-re-dell-ignoranza-4x4'],
- 'opossum':['s-vergogna-off','s-sergione-day-3','s-mirco-vs-miti','s-mirco-e-gabbah-ci-siamo','s-mirco-e-gabbah-fest','s-lulu-che-fastidio','s-mamma-ho-detto-no','s-hackerato','s-il-bosco-dell-ignoranza'],
+ 'opossum':['s-sergione-day-3','s-mirco-vs-miti','s-mirco-e-gabbah-ci-siamo','s-mirco-e-gabbah-fest','s-lulu-che-fastidio','s-mamma-ho-detto-no','s-hackerato','s-il-bosco-dell-ignoranza'],
  'aperitivo':['s-4x4-festa-rock-ii','s-prosecco-e-spritz','s-caldo-africano','s-che-calor','s-sardo-disco-2026','s-sardegna-mare-i-haos','s-edt-manele-3','s-bubi-bubi-dale','s-mami-lo-spritz','s-brindisi-easy-giro-easy-cap-4','s-ciao-bela-sensa-dopie','s-fibra-coraz-n','s-suka-suka'],
- 'purcello':['s-vergogna-off','s-burn-it-down','s-edt-assietta-rock-ii','s-purcello-vs-paletta','s-palettosky','s-la-ballata-di-paletta','s-ti-fa-male-la-gamba-trial-team-4x4','s-frattura-easy','s-l-enduro-non-e-reato','s-supereroi-contro-le-gev'],
- 'battle':['s-sergione-day-3','s-burn-it-down','s-edt-assietta-rock-iii','s-4x4-festa-rock-ii','s-4x4-festa-rock','s-edt-battle-sergione-vs-renard','s-costa-vs-linus','s-mirco-vs-miti','s-purcello-vs-paletta','s-angelo-vs-gabbah','s-edt-manele-4','s-disgelo-dance','s-stan-del-gabbah-sad-to-mad','s-leventino-2026','s-i-re-dell-ignoranza-4x4'],
+ 'purcello':['s-vergogna-off','s-edt-assietta-rock-ii','s-purcello-vs-paletta','s-palettosky','s-la-ballata-di-paletta','s-ti-fa-male-la-gamba-trial-team-4x4','s-frattura-easy','s-l-enduro-non-e-reato','s-supereroi-contro-le-gev'],
+ 'battle':['s-burn-it-down','s-4x4-festa-rock','s-edt-battle-sergione-vs-renard','s-costa-vs-linus','s-mirco-vs-miti','s-purcello-vs-paletta','s-angelo-vs-gabbah','s-edt-manele-4','s-disgelo-dance','s-stan-del-gabbah-sad-to-mad','s-leventino-2026','s-i-re-dell-ignoranza-4x4'],
 }
 for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
@@ -59,7 +59,7 @@ PUBS=[x['id'] for x in LIB if x['kind']=='pub']
 def make_day(d, tg=None, recent=None):
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
     start=datetime.datetime(d.year,d.month,d.day,tzinfo=TZ); nxt=start+datetime.timedelta(days=1)
-    hours=[]; t=start; tc={}; lasth={}
+    hours=[]; t=start; tc={}; lasth={}; dc={}   # dc: quante volte è già passato ogni brano oggi (max 6)
     school=d.weekday()<5; xmas=(d.month==12)
     while t<nxt:
         h=t.astimezone(TZ).hour; t2=(t.astimezone(datetime.timezone.utc)+datetime.timedelta(hours=1)).astimezone(TZ)
@@ -88,14 +88,14 @@ def make_day(d, tg=None, recent=None):
         while pos<L:
             if spec and spec[0][0]<=pos+60:
                 it=spec.pop(0)[1]; items.append(it); pos+=it[1]; continue
-            if ns and ns%2==0 and rnd.random()<0.8:
+            if ns and ns%3==0 and rnd.random()<0.85:
                 if not pubdone and 1200<pos<2800 and PUBS and rnd.random()<0.6: it=S(rnd.choice(PUBS)); pubdone=True
                 else: it=S(rnd.choice(JING))
                 items.append(it); pos+=it[1]
             src=pool if rnd.random()<0.6 else gen
             if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<0.35: src=list(XMAS)
-            c=[s for s in src if s not in recent[-40:]] or [s for s in gen if s not in recent[-20:]] or [s for s in gen if s not in recent[-14:]] or gen
-            sid=rnd.choice(c); xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=it[1]; ns+=1
+            c=[s for s in src if s not in recent[-40:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-20:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-14:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-14:]] or gen
+            sid=rnd.choice(c); dc[sid]=dc.get(sid,0)+1; xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=it[1]; ns+=1
         # taglio: l'ultimo pezzo finisce esattamente allo scoccare dell'ora
         if L-(pos-items[-1][1])<40 and items[-1][3]=='song':   # l'ultimo brano partirebbe per pochi secondi: lo sostituisco con jingle/pubblicità
             pos-=items.pop()[1]

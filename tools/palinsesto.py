@@ -221,3 +221,4 @@ if __name__=='__main__':
     TGD=os.path.join(R,'img','song','tg'); COV+=sorted('tg/'+f[:-4] for f in os.listdir(TGD) if f.endswith('.m4a.jpg')) if os.path.isdir(TGD) else []   # copertina del TG
     json.dump({'programs':PROG,'covers':COV,'from':frm.isoformat(),'days':n},open(os.path.join(out,'programmi.json'),'w'),ensure_ascii=False)
     print('ok',frm,n)
+    import importlib.util as _u, os as _o; _s=_u.spec_from_file_location('copertine', _o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'copertine.py')); _m=_u.module_from_spec(_s); _s.loader.exec_module(_m); _m.run()   # copertine dedicate

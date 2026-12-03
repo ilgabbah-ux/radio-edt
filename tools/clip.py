@@ -43,3 +43,4 @@ Hd['items']=res
 json.dump(day,open(p,'w'),ensure_ascii=False,separators=(',',':'))
 open(os.path.join(R,'giorno',d,'titoli.txt'),'a').write(f'{H:02d}:{M:02d} {title}\n')
 print('ok',rel,L,'s alle',H,':',M)
+import importlib.util as _u, os as _o; _s=_u.spec_from_file_location('copertine', _o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'copertine.py')); _m=_u.module_from_spec(_s); _s.loader.exec_module(_m); _m.run()   # copertine dedicate

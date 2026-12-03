@@ -40,3 +40,4 @@ pj=os.path.join(R,'pal','programmi.json'); pr=json.load(open(pj))
 pr['covers']=sorted(c for c in pr.get('covers',[]) if not c.startswith('tg/'))+sorted('tg/'+os.path.basename(f)[:-4] for f in glob.glob(os.path.join(cd,'*.m4a.jpg')))
 json.dump(pr,open(pj,'w'),ensure_ascii=False)
 print('TG',out,L,'s inserito in',p)
+import importlib.util as _u, os as _o; _s=_u.spec_from_file_location('copertine', _o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'copertine.py')); _m=_u.module_from_spec(_s); _s.loader.exec_module(_m); _m.run()   # copertine dedicate

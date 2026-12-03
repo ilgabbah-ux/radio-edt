@@ -32,8 +32,8 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
 
 /* reazioni 🔥🍺😂🤘 (come nell'app): finiscono nella Classifica EDT e volano a tutti quelli in ascolto */
 {const seen=new Set();let since=Date.now()-5000,lastR=0;
- const fly=e=>{const L=$('rlayer');if(!L)return;const i=document.createElement('i');i.textContent=e;i.style.left=(10+Math.random()*80)+'%';i.style.setProperty('--dx',((Math.random()-.5)*60)+'px');L.appendChild(i);setTimeout(()=>i.remove(),2700)};
- document.querySelectorAll('#reacts button').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);if(Date.now()-lastR<1500)return;lastR=Date.now();
+ const fly=e=>{const L=$('rlayer');if(!L)return;const i=document.createElement('i');i.textContent=e;i.style.left=(10+Math.random()*80)+'%';i.style.setProperty('--dx',((Math.random()-.5)*120)+'px');L.appendChild(i);setTimeout(()=>i.remove(),3100)};
+ document.querySelectorAll('#reacts button').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),400);if(Date.now()-lastR<1500)return;lastR=Date.now();
   fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(r=>r&&seen.add(r.name)).catch(()=>{})});
  const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
  setInterval(()=>{if(!document.hidden)poll()},8000);}

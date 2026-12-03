@@ -15,9 +15,10 @@
 .reacts span{color:#cfc6b8;font-size:14px;margin-right:4px}
 .reacts button{font-size:26px;line-height:1;background:#1d1d22;border:1px solid #3a3a44;border-radius:999px;padding:9px 14px;cursor:pointer;transition:transform .12s}
 .reacts button:hover{transform:scale(1.12)}.reacts button:active{transform:scale(.92)}
-.rlayer{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none}
-.rlayer i{position:absolute;bottom:0;font-style:normal;font-size:34px;animation:rfly 2.6s ease-out forwards}
-@keyframes rfly{to{transform:translate(var(--dx),-220px) scale(1.4);opacity:0}}
+.rlayer{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none;z-index:50}
+.rlayer i{position:absolute;bottom:20px;font-style:normal;font-size:54px;filter:drop-shadow(0 4px 10px #000a);animation:rfly 3s ease-out forwards}
+@keyframes rfly{0%{transform:translate(0,0) scale(.6);opacity:0}12%{transform:translate(0,-30px) scale(1.2);opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),-420px) scale(1.6);opacity:0}}
+.reacts button.sent{background:#e8922a;border-color:#e8922a}
 /* VOICE: goliardico da garage enduro, rifinito come un'autoradio vera.
    IDEA: la radio del cruscotto del Terrano, accesa di notte sulla collina con l'antenna.
    PICTURE: foto AI a tutta larghezza (Fake Domi e Terrano sotto il traliccio) con il frontalino della radio sopra.

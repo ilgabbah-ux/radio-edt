@@ -1,0 +1,12 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Videoclip</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p,iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}</style></head>
+<body><div id="p"></div><script>
+/* videoclip per l'app: l'app chiama sync(id, secondi, chiave) ogni secondo */
+let P=null,R=false,cur=null,done=null,q=null;
+const tell=k=>{try{Vc.ended(k)}catch(_){}};
+function onYouTubeIframeAPIReady(){P=new YT.Player('p',{width:'100%',height:'100%',playerVars:{mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0},events:{onReady:()=>{R=true;P.mute();if(q)sync(...q)},onStateChange:e=>{if(e.data===0){done=cur;tell(cur)}},onError:()=>{done=cur;tell(cur)}}})}
+function sync(id,el,key){if(!R){q=[id,el,key];return}if(key===done)return;
+ if(cur!==key){cur=key;P.mute();P.loadVideoById({videoId:id,startSeconds:Math.max(0,el)});return}
+ const st=P.getPlayerState();if(st===0)return;if(st!==1&&st!==3)P.playVideo();if(Math.abs(P.getCurrentTime()-el)>1.5)P.seekTo(Math.max(0,el),true)}
+function stop(){q=null;cur=null;if(R)try{P.stopVideo()}catch(_){}}
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>

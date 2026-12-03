@@ -1228,5 +1228,14 @@
   "src": "Christmas Madness 2 - v3.mp3",
   "xmas": true,
   "xf": 0.65
+ },
+ {
+  "id": "s-christmas-madness-2-irish",
+  "title": "Christmas Madness 2 – Irish Version",
+  "kind": "song",
+  "dur": 153.6,
+  "src": "Christmas Madness 2 - Irish.mp3",
+  "xmas": true,
+  "xf": 0.9
  }
 ]

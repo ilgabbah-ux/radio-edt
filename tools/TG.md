@@ -38,3 +38,6 @@ Voce Maggie m8F8F2jyrUFZrIlGrm0e (eleven_v4, generations_count 1). Poi, per ognu
 `python3 tools/clip.py AAAA-MM-GG 7 45 "Le Barzellette di Maggie" b2.mp3 --al-posto-di v-maggie-2`
 `python3 tools/clip.py AAAA-MM-GG 8 5 "Le Barzellette di Maggie" b3.mp3 --al-posto-di v-maggie-3`
 (fai prima le barzellette e poi gli altri parlati: devono essere pronte entro le 7:10).
+
+## Pronuncia
+Nei testi per la voce scrivi sempre "E di ti" (mai EDT) e "gev" in minuscolo (mai GEV, altrimenti la legge lettera per lettera; in inglese, es. "Fuck the GEV", scrivi "Fuck the jev").

@@ -1246,5 +1246,14 @@
   "src": "MIRCO E GABBAH FEST EDITION (1).mp3",
   "xmas": false,
   "xf": 2.25
+ },
+ {
+  "id": "s-il-re-dell-ignoranza",
+  "title": "Il Re dell'Ignoranza",
+  "kind": "song",
+  "dur": 227.32,
+  "src": "_Il Re dell_Ignoranza_.mp3",
+  "xmas": false,
+  "xf": 1.75
  }
 ]

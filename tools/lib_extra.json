@@ -244,7 +244,7 @@
   "id": "v-annuncio-giro",
   "title": "Tra poco: Prima Marcia",
   "kind": "talk",
-  "dur": 7.0,
+  "dur": 8.1,
   "prog": "sveglia",
   "hour": 8,
   "at": 3300
@@ -266,7 +266,7 @@
   "id": "v-annuncio-rock",
   "title": "Tra poco: Officina Rock",
   "kind": "talk",
-  "dur": 6.5,
+  "dur": 8.5,
   "prog": "giro",
   "hour": 10,
   "at": 3300
@@ -275,7 +275,7 @@
   "id": "v-annuncio-pranzo",
   "title": "Tra poco: Trattoria Gusta Ranch",
   "kind": "talk",
-  "dur": 6.8,
+  "dur": 9.2,
   "prog": "rock",
   "hour": 11,
   "at": 3300
@@ -293,7 +293,7 @@
   "id": "v-annuncio-aperitivo",
   "title": "Tra poco: Donne & Spritz",
   "kind": "talk",
-  "dur": 7.8,
+  "dur": 9.8,
   "prog": "opossum",
   "hour": 16,
   "at": 3300
@@ -302,7 +302,7 @@
   "id": "v-annuncio-purcello",
   "title": "Tra poco: Pronto Purcello",
   "kind": "talk",
-  "dur": 7.6,
+  "dur": 8.9,
   "prog": "aperitivo",
   "hour": 18,
   "at": 3300
@@ -311,7 +311,7 @@
   "id": "v-annuncio-battle",
   "title": "Tra poco: Gabbah Night",
   "kind": "talk",
-  "dur": 6.8,
+  "dur": 8.2,
   "prog": "purcello",
   "hour": 20,
   "at": 3300
@@ -329,7 +329,7 @@
   "id": "v-annuncio-rock",
   "title": "Tra poco: Officina Rock",
   "kind": "talk",
-  "dur": 6.5,
+  "dur": 8.5,
   "prog": "classifica",
   "hour": 10,
   "at": 3300,

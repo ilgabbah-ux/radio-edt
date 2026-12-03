@@ -33,7 +33,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
 /* reazioni 🔥🍺😂🤘 (come nell'app): finiscono nella Classifica EDT e volano a tutti quelli in ascolto */
 {const seen=new Set();let since=Date.now()-5000,lastR=0;
  const fly=e=>{const L=$('rlayer');if(!L)return;const i=document.createElement('i');i.textContent=e;i.style.left=(10+Math.random()*80)+'%';i.style.setProperty('--dx',((Math.random()-.5)*120)+'px');L.appendChild(i);setTimeout(()=>i.remove(),3100)};
- document.querySelectorAll('#reacts button').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),400);if(Date.now()-lastR<1500)return;lastR=Date.now();
+ document.querySelectorAll('#reacts button[data-e]').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),400);if(Date.now()-lastR<1500)return;lastR=Date.now();
   fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(r=>r&&seen.add(r.name)).catch(()=>{})});
  const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
  setInterval(()=>{if(!document.hidden)poll()},8000);}
@@ -62,3 +62,27 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
   intro.currentTime=0;intro.onended=go;intro.onerror=go;intro.play().catch(go);setTimeout(()=>{pl.pause();done()},25000)};
  const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);q.push(v)}playNext()}).catch(()=>{});
  setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
+
+/* Riascolta: ultimo TG, Classifica del weekend, ultimi vocali (la diretta si zittisce mentre riascolti) */
+{const box=$('rias');if(box){const pl=new Audio();let cur=null,queue=[];
+ const day=o=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date(Date.now()-o*864e5));
+ const stop=()=>{pl.pause();queue=[];if(cur)cur.textContent='▶';cur=null;if(window.edtDuck)edtDuck(1)};
+ const next=()=>{if(!queue.length){stop();return}pl.src=queue.shift();pl.play().catch(stop)};
+ pl.onended=next;pl.onerror=next;
+ const row=(t,s,files)=>{const d=document.createElement('div');d.className='ri';d.innerHTML='<button aria-label="Ascolta">▶</button><div><b>'+escD(t)+'</b><small>'+escD(s)+'</small></div>';
+  const b=d.querySelector('button');b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.textContent='⏸';if(window.edtDuck)edtDuck(0);queue=files.slice();next()};box.appendChild(d)};
+ (async()=>{box.innerHTML='';
+  for(let o=0;o<3;o++){const d=day(o);const r=await fetch('tg/'+d+'.m4a',{method:'HEAD'}).catch(()=>null);if(r&&r.ok){row('Il TG del Gabbah',o?'del '+d.slice(8)+'/'+d.slice(5,7):'di oggi',['tg/'+d+'.m4a']);break}}
+  const c=await fetch('tools/classifica.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
+  if(c&&c.items)row('La Classifica EDT','del weekend · dal 5° al 1°',c.items.map(i=>String(i[0]).startsWith('lib/')?i[0]:'lib/'+i[0]+'.m4a'));
+  const v=await fbx('/vocali.json?orderBy=%22ts%22&limitToLast=6').catch(()=>null);
+  Object.values(v||{}).filter(x=>x&&x.a&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})).sort((a,b)=>b.ts-a.ts).slice(0,5)
+   .forEach(x=>row('🎙 Vocale di '+String(x.n).slice(0,30),new Date(x.ts).toLocaleString('it-IT',{weekday:'short',hour:'2-digit',minute:'2-digit'}),['data:'+x.m+';base64,'+x.a]));
+  if(!box.children.length)box.innerHTML='<p class="note">Ancora niente da riascoltare.</p>'})()}}
+
+/* Condividi: copertina del pezzo in onda + testo con il link (WhatsApp) */
+{const sb=$('shareB');if(sb)sb.onclick=async()=>{const t=($('nowT').textContent||'').trim();const url=location.origin+location.pathname;
+ const txt='🎧 Sto ascoltando «'+t+'» su Radio EDT, la radio dell\'Enduro Drinking Team! Ascoltala qui: '+url;
+ try{const blob=await fetch($('cover').src).then(r=>r.blob());const f=new File([blob],'radio-edt.jpg',{type:blob.type||'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}}

@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 .reacts{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.rias{display:grid;gap:10px}.rias .ri{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.rias .ri b{display:block}.rias .ri small{color:var(--mut)}.rias .ri div{flex:1;min-width:0}.rias button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid #e0262b;background:#1d1d22;color:#ffd21f;font-size:18px;cursor:pointer}
 .send.voc{background:#1d1d22;border:2px solid #e0262b;color:#fff}
 .reacts .rnote{flex-basis:100%;text-align:center;color:#9a968e;font-size:12px}
 .reacts span{color:#cfc6b8;font-size:14px;margin-right:4px}
@@ -157,7 +158,7 @@ body.carMode{overflow:hidden}
       <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
     </div>
   </section>
-  <div class="reacts" id="reacts" aria-label="Reazioni al pezzo in onda"><span>Ti piace il pezzo?</span><button data-e="🔥">🔥</button><button data-e="🍺">🍺</button><button data-e="😂">😂</button><button data-e="🤘">🤘</button><div class="rlayer" id="rlayer" aria-hidden="true"></div><small class="rnote">I tuoi voti fanno la Classifica EDT del weekend</small></div>
+  <div class="reacts" id="reacts" aria-label="Reazioni al pezzo in onda"><span>Ti piace il pezzo?</span><button data-e="🔥">🔥</button><button data-e="🍺">🍺</button><button data-e="😂">😂</button><button data-e="🤘">🤘</button><button id="shareB" title="Condividi su WhatsApp" aria-label="Condividi">📤</button><div class="rlayer" id="rlayer" aria-hidden="true"></div><small class="rnote">I tuoi voti fanno la Classifica EDT del weekend</small></div>
   <p class="hint" id="hint">Diretta agganciata all’orologio, con un palinsesto vero: programmi, conduttori, segnale orario e TG del Gabbah alle 7:30, 12:30, 16:30 e 19:30.<span id="buf"></span></p>
 
   <section class="sec">
@@ -172,6 +173,11 @@ body.carMode{overflow:hidden}
     <h2>Scaletta</h2>
     <div class="tabs" id="tabs"></div>
     <ul class="sched" id="list"></ul>
+  </section>
+
+  <section class="sec" id="riascolta">
+    <h2>Riascolta</h2>
+    <div class="rias" id="rias"><p class="note">Caricamento…</p></div>
   </section>
 
   <section class="sec">
@@ -332,7 +338,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
 /* reazioni 🔥🍺😂🤘 (come nell'app): finiscono nella Classifica EDT e volano a tutti quelli in ascolto */
 {const seen=new Set();let since=Date.now()-5000,lastR=0;
  const fly=e=>{const L=$('rlayer');if(!L)return;const i=document.createElement('i');i.textContent=e;i.style.left=(10+Math.random()*80)+'%';i.style.setProperty('--dx',((Math.random()-.5)*120)+'px');L.appendChild(i);setTimeout(()=>i.remove(),3100)};
- document.querySelectorAll('#reacts button').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),400);if(Date.now()-lastR<1500)return;lastR=Date.now();
+ document.querySelectorAll('#reacts button[data-e]').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),400);if(Date.now()-lastR<1500)return;lastR=Date.now();
   fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(r=>r&&seen.add(r.name)).catch(()=>{})});
  const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
  setInterval(()=>{if(!document.hidden)poll()},8000);}
@@ -362,8 +368,32 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);q.push(v)}playNext()}).catch(()=>{});
  setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
 
+/* Riascolta: ultimo TG, Classifica del weekend, ultimi vocali (la diretta si zittisce mentre riascolti) */
+{const box=$('rias');if(box){const pl=new Audio();let cur=null,queue=[];
+ const day=o=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date(Date.now()-o*864e5));
+ const stop=()=>{pl.pause();queue=[];if(cur)cur.textContent='▶';cur=null;if(window.edtDuck)edtDuck(1)};
+ const next=()=>{if(!queue.length){stop();return}pl.src=queue.shift();pl.play().catch(stop)};
+ pl.onended=next;pl.onerror=next;
+ const row=(t,s,files)=>{const d=document.createElement('div');d.className='ri';d.innerHTML='<button aria-label="Ascolta">▶</button><div><b>'+escD(t)+'</b><small>'+escD(s)+'</small></div>';
+  const b=d.querySelector('button');b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.textContent='⏸';if(window.edtDuck)edtDuck(0);queue=files.slice();next()};box.appendChild(d)};
+ (async()=>{box.innerHTML='';
+  for(let o=0;o<3;o++){const d=day(o);const r=await fetch('tg/'+d+'.m4a',{method:'HEAD'}).catch(()=>null);if(r&&r.ok){row('Il TG del Gabbah',o?'del '+d.slice(8)+'/'+d.slice(5,7):'di oggi',['tg/'+d+'.m4a']);break}}
+  const c=await fetch('tools/classifica.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
+  if(c&&c.items)row('La Classifica EDT','del weekend · dal 5° al 1°',c.items.map(i=>String(i[0]).startsWith('lib/')?i[0]:'lib/'+i[0]+'.m4a'));
+  const v=await fbx('/vocali.json?orderBy=%22ts%22&limitToLast=6').catch(()=>null);
+  Object.values(v||{}).filter(x=>x&&x.a&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})).sort((a,b)=>b.ts-a.ts).slice(0,5)
+   .forEach(x=>row('🎙 Vocale di '+String(x.n).slice(0,30),new Date(x.ts).toLocaleString('it-IT',{weekday:'short',hour:'2-digit',minute:'2-digit'}),['data:'+x.m+';base64,'+x.a]));
+  if(!box.children.length)box.innerHTML='<p class="note">Ancora niente da riascoltare.</p>'})()}}
+
+/* Condividi: copertina del pezzo in onda + testo con il link (WhatsApp) */
+{const sb=$('shareB');if(sb)sb.onclick=async()=>{const t=($('nowT').textContent||'').trim();const url=location.origin+location.pathname;
+ const txt='🎧 Sto ascoltando «'+t+'» su Radio EDT, la radio dell\'Enduro Drinking Team! Ascoltala qui: '+url;
+ try{const blob=await fetch($('cover').src).then(r=>r.blob());const f=new File([blob],'radio-edt.jpg',{type:blob.type||'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}}
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612031143';let newV=null;
+const VER='202612031225';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

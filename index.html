@@ -229,7 +229,7 @@ function idxAt(ms){let lo=0,hi=TL.length-1;if(!TL.length||ms<TL[0].st||ms>=TL[hi
 async function ensure(ms){const d=romeDate(ms);await loadDay(d);if(ms>TL[TL.length-1]?.en-3*3600e3)loadDay(addDays(d,1));}
 const urlOf=it=>it.id.includes('/')?it.id:'lib/'+it.id+'.m4a';
 let PROGS={},COVERS=new Set();fetch('pal/programmi.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{PROGS=j.programs||{};COVERS=new Set(j.covers||[]);artP='';tick()}).catch(()=>{});
-const coverOf=c=>COVERS.has(c.id)?'img/song/'+c.id+'.jpg':'img/prog/'+c.prog+'.jpg';
+const coverOf=c=>c.kind==='tg'?'img/prog/tg.jpg':COVERS.has(c.id)?'img/song/'+c.id+'.jpg':'img/prog/'+c.prog+'.jpg';
 const progName=p=>(PROGS[p]&&PROGS[p].name)||p;const progHosts=p=>(PROGS[p]&&PROGS[p].hosts)||'';
 /* scorta per le gallerie: i prossimi pezzi scaricati in memoria */
 const blobs=new Map();
@@ -408,7 +408,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612031415';let newV=null;
+const VER='202612031645';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

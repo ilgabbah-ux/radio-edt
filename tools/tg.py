@@ -31,4 +31,12 @@ for H in day['hours']:
     if acc<H['len']-0.05: res[-1]=res[-1][:4]   # (non dovrebbe succedere: le ore sono piene)
     H['items']=res
 json.dump(day,open(p,'w'),ensure_ascii=False,separators=(',',':'))
+# copertina del TG (img/prog/tg.jpg) per sito, app e Android Auto: copia come img/song/tg/<data>.m4a.jpg e aggiunge l'id alle copertine
+import shutil, glob
+cd=os.path.join(R,'img','song','tg'); os.makedirs(cd,exist_ok=True)
+shutil.copyfile(os.path.join(R,'img','prog','tg.jpg'),os.path.join(cd,d+'.m4a.jpg'))
+for f in sorted(glob.glob(os.path.join(cd,'*.m4a.jpg')))[:-3]: os.remove(f)   # tengo solo gli ultimi 3 giorni
+pj=os.path.join(R,'pal','programmi.json'); pr=json.load(open(pj))
+pr['covers']=sorted(c for c in pr.get('covers',[]) if not c.startswith('tg/'))+sorted('tg/'+os.path.basename(f)[:-4] for f in glob.glob(os.path.join(cd,'*.m4a.jpg')))
+json.dump(pr,open(pj,'w'),ensure_ascii=False)
 print('TG',out,L,'s inserito in',p)

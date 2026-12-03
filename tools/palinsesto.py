@@ -150,5 +150,6 @@ if __name__=='__main__':
         d=frm+datetime.timedelta(days=k); day=make_day(d,tgs.get(d.isoformat()),recent)
         json.dump(day,open(os.path.join(out,d.isoformat()+'.json'),'w'),ensure_ascii=False,separators=(',',':'))
     COV=sorted(f[:-4] for f in os.listdir(os.path.join(R,'img','song')) if f.endswith('.jpg')) if os.path.isdir(os.path.join(R,'img','song')) else []
+    TGD=os.path.join(R,'img','song','tg'); COV+=sorted('tg/'+f[:-4] for f in os.listdir(TGD) if f.endswith('.m4a.jpg')) if os.path.isdir(TGD) else []   # copertina del TG
     json.dump({'programs':PROG,'covers':COV,'from':frm.isoformat(),'days':n},open(os.path.join(out,'programmi.json'),'w'),ensure_ascii=False)
     print('ok',frm,n)

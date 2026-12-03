@@ -16,7 +16,7 @@ Il TG del Gabbah è giornaliero: vedi `tools/TG.md`.
 3. PARLATI DELLA SETTIMANA rinnovati (stesse fasce, testi nuovi): almeno v-maggie-1, v-maggie-2, v-maggie-3 (barzellette per bambini,
    pulite, 2 a clip), v-edt-news (Svetlana), almeno 1 di Rock+ con Renard (v-rock-volume, v-rock-playlist o v-rock-assolo: battute rock/officina/moto, mai le solite su Renard), e 4 a scelta fra gli altri slot (elenco in tools/settimana.py), voce del conduttore giusto.
    Per ognuno: `python3 tools/settimana.py SLOT voce1.mp3 [voce2.mp3 ...]` (se il parlato è un dialogo, una generazione per voce e i file in fila).
-4. `python3 tools/palinsesto.py 14 --from <domani>` (NON rigenerare oggi: ha già TG e parlati del giorno).
+4. `python3 tools/palinsesto.py 14 --from <domani>` (NON rigenerare oggi: ha già TG e parlati del giorno), poi `python3 tools/pulizia.py`.
 5. Commit normale e `git push origin main`.
 6. Riassumi in poche righe la classifica e i parlati nuovi.
 
@@ -38,3 +38,9 @@ le app di prova installate la scaricano da sole all'apertura. L'APK va firmato s
 - Ascoltatori: `python3 tools/ascolti.py 7` (dati anonimi Firebase /ascolti) → riporta nel riepilogo della domenica ascoltatori al giorno e programmi più seguiti.
 - Dopo ogni `make_pages3.py` controlla la sintassi prima del push: `python3 -c "import re;open('/tmp/all.js','w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',open('index.html').read(),re.S)))" && node --check /tmp/all.js` (un errore blocca tutta la radio sul sito).
 - Visionottica: 4 spot a rotazione (v-spot-visionottica, -2 navigatore Costa/Svetlana, -3 occhiali da sole Katiusha, -4 lavagna del bar Gabbah/Irina) con indirizzo Corso Telesio 90, Torino; la rotazione è in lib_extra.json (campo rot).
+
+## Ricambio di metà settimana (mercoledì sera)
+Solo il punto 3 (parlati), con 6 slot diversi da quelli rifatti domenica (guarda `git log` di lib/v-*), poi punto 4 e commit. Niente classifica.
+
+## Pulizia
+`python3 tools/pulizia.py` toglie TG audio, clip del giorno e palinsesti con più di 14 giorni e i file lib/w non più usati (i testi tg/*.txt restano).

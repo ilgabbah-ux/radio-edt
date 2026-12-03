@@ -29,3 +29,11 @@ form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').valu
 
 /* banner "Installa l'app" per chi apre il sito da Android */
 try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.getItem('appBannerX')){const d=document.createElement('div');d.id='appBanner';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #e0262b;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);color:#fff;font:600 14px system-ui';d.innerHTML='<img src="app/icona.png" style="width:40px;height:40px;border-radius:10px"><span style="flex:1">Radio EDT anche in macchina: installa l’app</span><a href="app/" style="background:#e0262b;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none">Installa</a><button aria-label="Chiudi" style="background:none;border:0;color:#999;font-size:20px">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('appBannerX','1')}catch(e){}};document.body.appendChild(d)}}catch(e){}
+
+/* reazioni 🔥🍺😂🤘 (come nell'app): finiscono nella Classifica EDT e volano a tutti quelli in ascolto */
+{const seen=new Set();let since=Date.now()-5000,lastR=0;
+ const fly=e=>{const L=$('rlayer');if(!L)return;const i=document.createElement('i');i.textContent=e;i.style.left=(10+Math.random()*80)+'%';i.style.setProperty('--dx',((Math.random()-.5)*60)+'px');L.appendChild(i);setTimeout(()=>i.remove(),2700)};
+ document.querySelectorAll('#reacts button').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);if(Date.now()-lastR<1500)return;lastR=Date.now();
+  fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(r=>r&&seen.add(r.name)).catch(()=>{})});
+ const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
+ setInterval(()=>{if(!document.hidden)poll()},8000);}

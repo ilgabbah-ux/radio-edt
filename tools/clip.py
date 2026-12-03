@@ -16,7 +16,7 @@ BEDS={'notte':'Matrix Enduro - Tensione','sveglia':'S5 Sunset A','giro':'S5 Vill
 p=os.path.join(R,'pal',d+'.json'); day=json.load(open(p)); Hd=[h for h in day['hours'] if h['h']==H][0]
 bed=os.path.join(R,'tools','beds',Hd['prog']+'.m4a')
 if not os.path.exists(bed): bed=os.path.join(R,'tools','beds','tg_bed.m4a')
-norm='loudnorm=I=-15:TP=-1.5:LRA=11'
+norm='loudnorm=I=-14.5:TP=-1.5:LRA=11'
 ins=[];fc=''
 for i,v in enumerate(voices):
     ins+=['-i',v]; fc+=f'[{i}:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=0.35[s{i}];'

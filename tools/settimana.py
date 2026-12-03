@@ -11,7 +11,7 @@ def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries',
 slot=sys.argv[1]; voices=sys.argv[2:]
 prog={'maggie':'sveglia','edt':'opossum'}.get(slot.split('-')[1],slot.split('-')[1])
 bed=os.path.join(R,'tools','beds',prog+'.m4a')
-norm='loudnorm=I=-15:TP=-1.5:LRA=11'; ins=[];fc=''
+norm='loudnorm=I=-14.5:TP=-1.5:LRA=11'; ins=[];fc=''
 for i,v in enumerate(voices): ins+=['-i',v]; fc+=f'[{i}:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=0.35[s{i}];'
 fc+=''.join(f'[s{i}]' for i in range(len(voices)))+f'concat=n={len(voices)}:v=0:a=1,{norm},aresample=44100[o]'
 tmp='/tmp/set_voice.wav'; subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',fc,'-map','[o]',tmp],check=True)

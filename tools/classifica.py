@@ -37,7 +37,7 @@ else:
     voices=sys.argv[2:]; top=json.load(open(os.path.join(R,'tools','classifica_top.json')))
     assert len(voices)==7, 'servono 7 file: intro, n5, n4, n3, n2, n1, chiusura'
     d=datetime.date.today().isoformat(); os.makedirs(os.path.join(R,'lib','w'),exist_ok=True)
-    bed=os.path.join(R,'tools','beds','battle.m4a'); norm='loudnorm=I=-15:TP=-1.5:LRA=11'
+    bed=os.path.join(R,'tools','beds','battle.m4a'); norm='loudnorm=I=-14.5:TP=-1.5:LRA=11'
     clips=[]
     for k,v in enumerate(voices):
         rel=f'lib/w/classifica-{d}-{k}.m4a'; tmp=f'/tmp/clf{k}.wav'

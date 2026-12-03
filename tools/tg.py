@@ -7,7 +7,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
 d, voice = sys.argv[1], sys.argv[2]
 T=os.path.join(R,'tools','beds'); out=os.path.join(R,'tg',d+'.m4a'); tmp='/tmp/tg_'+d+'.wav'
-norm='loudnorm=I=-15:TP=-1.5:LRA=11'
+norm='loudnorm=I=-14.5:TP=-1.5:LRA=11'
 # sigla d'apertura + notizie + sigla di chiusura, con la base sotto
 subprocess.run(['ffmpeg','-v','error','-y','-i',T+'/tg_in.wav','-i',voice,'-i',T+'/tg_out.wav','-filter_complex',
  '[0:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=0.6[a];[1:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=0.6[b];[2:a]aresample=44100,aformat=channel_layouts=stereo[c];[a][b][c]concat=n=3:v=0:a=1,'+norm+',aresample=44100',tmp],check=True)

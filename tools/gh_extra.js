@@ -86,3 +86,12 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  try{const blob=await fetch($('cover').src).then(r=>r.blob());const f=new File([blob],'radio-edt.jpg',{type:blob.type||'image/jpeg'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}}
+
+// ---- Appena passati: gli ultimi brani andati in onda ----
+(function(){const ul=document.getElementById('past');if(!ul)return;let last='';
+ function hm(ms){return new Date(ms).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'})}
+ function draw(){try{const R=window.__radio;if(!R)return;const TL=R.TL();const now=Date.now();
+  const past=TL.filter(x=>x.kind==='song'&&x.en<=now).slice(-8).reverse();const k=past.map(x=>x.st).join();if(k===last)return;last=k;
+  if(!past.length){ul.innerHTML='<li class="note">Ancora niente: accendi la radio.</li>';return}
+  ul.innerHTML=past.map(x=>'<li><time>'+hm(x.st)+'</time><img loading="lazy" alt="" src="img/song/'+x.id+'.jpg" onerror="this.style.visibility=\'hidden\'"><span>'+x.title.replace(/</g,'&lt;')+'</span></li>').join('')}catch(e){}}
+ draw();setInterval(draw,20000)})();

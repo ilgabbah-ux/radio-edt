@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 .reacts{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.past{list-style:none;margin:0;padding:0;display:grid;gap:6px}.past li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.past time{font-family:"Share Tech Mono",monospace;color:#ffd21f;min-width:44px}.past span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.past img{width:36px;height:36px;border-radius:6px;object-fit:cover}
 .rias{display:grid;gap:10px}.rias .ri{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.rias .ri b{display:block}.rias .ri small{color:var(--mut)}.rias .ri div{flex:1;min-width:0}.rias button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid #e0262b;background:#1d1d22;color:#ffd21f;font-size:18px;cursor:pointer}
 .send.voc{background:#1d1d22;border:2px solid #e0262b;color:#fff}
 .reacts .rnote{flex-basis:100%;text-align:center;color:#9a968e;font-size:12px}
@@ -151,6 +152,11 @@ footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
     <h2>Scaletta</h2>
     <div class="tabs" id="tabs"></div>
     <ul class="sched" id="list"></ul>
+  </section>
+
+  <section class="sec" id="passati">
+    <h2>Appena passati</h2>
+    <ul class="past" id="past"><li class="note">Caricamento…</li></ul>
   </section>
 
   <section class="sec" id="riascolta">

@@ -29,3 +29,12 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
    `python3 tools/clip.py AAAA-MM-GG 17 30 "Le dediche di oggi" voce.mp3`. Se non ce ne sono, niente. Prima scarta le dediche che non passano il filtro: `from ok_dedica import ok` (tools/ok_dedica.py: niente link, lettere a caso, insulti).
 9. Commit normale di tg (m4a e txt), giorno e pal, `git push origin main`.
 10. Se le notizie non si trovano o qualcosa va storto: NON pubblicare un TG vecchio. Il palinsesto va avanti con la musica.
+
+
+## Barzellette di Maggie (solo giorni di scuola, lun–ven non festivi)
+Ogni mattina 3 barzellette NUOVE per bambini (pulite, brevi, 15–25 s l'una), mai ripetute: prima leggi `tools/maggie_usate.txt` e scegline di diverse, poi aggiungi una riga per ognuna (data + battuta finale).
+Voce Maggie m8F8F2jyrUFZrIlGrm0e (eleven_v4, generations_count 1). Poi, per ognuna:
+`python3 tools/clip.py AAAA-MM-GG 7 15 "Le Barzellette di Maggie" b1.mp3 --al-posto-di v-maggie-1`
+`python3 tools/clip.py AAAA-MM-GG 7 45 "Le Barzellette di Maggie" b2.mp3 --al-posto-di v-maggie-2`
+`python3 tools/clip.py AAAA-MM-GG 8 5 "Le Barzellette di Maggie" b3.mp3 --al-posto-di v-maggie-3`
+(fai prima le barzellette e poi gli altri parlati: devono essere pronte entro le 7:10).

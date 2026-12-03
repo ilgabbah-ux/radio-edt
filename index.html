@@ -311,8 +311,8 @@ const vcMode=()=>{try{return localStorage.getItem('vcMode')||'wifi'}catch(e){ret
 try{$('vcMode').value=vcMode()}catch(e){}
 $('vcMode').addEventListener('change',e=>{try{localStorage.setItem('vcMode',e.target.value)}catch(_){}vcSync()});
 function vcNet(){const m=vcMode();if(m==='mai')return false;if(m==='sempre')return true;const c=navigator.connection;if(!c)return true;if(c.saveData)return false;if(c.type)return c.type==='wifi'||c.type==='ethernet';return !/(^|-)([23]g)$/.test(c.effectiveType||'')}
-function ytLoad(){if(window.YT&&window.YT.Player||$('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('vplayer',{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0},events:{onReady:()=>{ytReady=true;try{yt.mute()}catch(e){}vcSync()},onStateChange:e=>{if(e.data===0){vcDone=vcCur;vcHide()}},onError:()=>{vcDone=vcCur;vcHide()}}})};
+function ytLoad(){if(window.YT&&window.YT.Player){ytInit();return}if($('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+function ytInit(){if(yt)return;yt=new YT.Player('vplayer',{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0},events:{onReady:()=>{ytReady=true;try{yt.mute()}catch(e){}vcSync()},onStateChange:e=>{if(e.data===0){vcDone=vcCur;vcHide()}},onError:()=>{vcDone=vcCur;vcHide()}}})}window.onYouTubeIframeAPIReady=ytInit;
 function vcHide(){$('vbox').hidden=true;if(document.fullscreenElement===$('vbox'))document.exitFullscreen?.().catch(()=>{});if(ytReady&&vcCur)try{yt.stopVideo()}catch(e){}vcCur=null}
 function vcSync(){const c=on&&ci>=0?TL[ci]:TL[idxAt(Date.now())],v=c&&VC[c.id];const key=v?c.st+':'+v.yt:null;
  if(!v||!vcNet()||document.hidden||key===vcDone){if(vcCur||!$('vbox').hidden)vcHide();return}
@@ -430,7 +430,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612032200';let newV=null;
+const VER='202612032205';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

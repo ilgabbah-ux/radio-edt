@@ -1219,5 +1219,14 @@
   "src": "Panettonata Fango Hook.mp3",
   "xmas": true,
   "xf": 0.95
+ },
+ {
+  "id": "s-christmas-madness-2",
+  "title": "Christmas Madness 2",
+  "kind": "song",
+  "dur": 152.4,
+  "src": "Christmas Madness 2 - v3.mp3",
+  "xmas": true,
+  "xf": 0.65
  }
 ]

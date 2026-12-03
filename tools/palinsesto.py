@@ -46,7 +46,7 @@ TITLES={'v-opossum-riunione':'Opossum: la riunione','v-notte-fango':'Il Casco Pa
 def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'rock' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'purcello' if h<21 else 'battle'
 NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speaker-test','s-valkyrie-kick','s-notturna',
  's-same-blood','s-kick-up-the-dust','s-mud-monster','s-the-mud-critter','s-stan-del-gabbah-sad-to-mad','s-hell-can-wait','s-ethereal-hammer'}  # hardcore/hardstyle: solo notte
-XMAS={'s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness'}
+XMAS=['s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness','s-panettonata-fango']
 INTRO={'s-oggi-giro-easy-intro-26','s-giro-easy-extended'}
 POOL={
  'notte':['s-same-blood','s-stan-del-gabbah-sad-to-mad','s-notturna','s-edt-assietta-rock','s-marocco-adventure-hook-sabbia','s-valkyrie-kick','s-hell-can-wait','s-ethereal-hammer','s-porco-dio','s-speaker-test','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-fango-senza-pieta','s-mud-monster','s-the-mud-critter','s-euro-zero-inferno','s-i-re-dell-ignoranza-4x4','s-supereroi-contro-le-gev','s-kick-up-the-dust','s-hackerato','s-marocco-adventure-dune-run','s-marocco-adventure-gas-aperto','s-la-solitudine-della-t7','s-camomilla-vibes'],
@@ -66,10 +66,13 @@ NIGHT_ONLY={s for s in NIGHT_ONLY if not s.startswith(TOLTI)}
 for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
 SONGS=[x['id'] for x in LIB if x['kind']=='song']
-GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|XMAS|INTRO]
+GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|set(XMAS)|INTRO]
 JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id'] and not x['id'].startswith('j-pub-')]
 SLOG=[x['id'] for x in LIB if x['id'].startswith('j-slogan-')]   # slogan della radio: inizio di ogni ora + metà dei jingle
 PUBS=[x['id'] for x in LIB if x['kind']=='pub']
+JOLLY=['v-giro-consiglio','v-giro-bollettino','v-giro-collezione','v-opossum-quiz','v-opossum-nav','v-opossum-mutua','v-opossum-riunione','v-purcello-chiamata','v-aperitivo-regola','v-pranzo-ricetta','v-battle-dedica','v-rock-playlist','v-rock-volume','v-pranzo-sfogo-erika','v-promo-dediche']
+JOLLY=[x for x in JOLLY if x in VOCI]
+XJ=[x['id'] for x in LIB if 'natale' in x['id'] and x['kind']=='jingle']   # jingle di Natale (solo a dicembre)
 def make_day(d, tg=None, recent=None):
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
     start=datetime.datetime(d.year,d.month,d.day,tzinfo=TZ); nxt=start+datetime.timedelta(days=1)
@@ -98,6 +101,9 @@ def make_day(d, tg=None, recent=None):
                     r=e['rot'][(d.toordinal()+e.get('rotk',0))%len(e['rot'])]; it=[r[0],r[1],r[2],e.get('kind','talk')]; spec.append((e.get('at',2100),BLOCCO(rnd,it) if r[0].startswith('v-spot') else it))
                 else: spec.append((e.get('at',2100),[e['id'],e['dur'],e['title'],e.get('kind','talk')]))
         if tg and h in tg: spec.append((1800,tg[h]))
+        if 7<=h<=22 and p not in ('rock','classifica') and not any(2100<=x[0]<=2900 for x in spec):   # un parlato in più verso :40
+            jc=[x for x in JOLLY if x not in P['talk'] and tc.get(x,0)<2 and lasth.get(x,-9)<h-3]
+            if jc: jj=rnd.choice(jc); tc[jj]=tc.get(jj,0)+1; lasth[jj]=h; spec.append((2400+rnd.randint(-90,90),V(jj,TITLES.get(jj,'Radio EDT'))))
         if PUBS and rnd.random()<0.6 and not any(x[0]==1200 for x in spec): spec.append((1200,BLOCCO(rnd,S(rnd.choice(PUBS)))))   # pubblicità alle :20
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']
@@ -110,19 +116,22 @@ def make_day(d, tg=None, recent=None):
                 ns=1   # dopo un parlato o un blocco niente jingle subito
                 continue
             if ns and ns%3==0 and rnd.random()<0.85:
-                it=S(rnd.choice(SLOG if SLOG and rnd.random()<0.5 else JING))
+                it=S(rnd.choice(XJ if xmas and XJ and p!='notte' and rnd.random()<0.25 else SLOG if SLOG and rnd.random()<0.5 else JING))
                 items.append(it); pos+=PL(it)
             src=pool if rnd.random()<0.6 else gen
-            if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<0.35: src=list(XMAS)
-            mx=lambda s: 6 if s in NOVITA else 5
-            c=[s for s in src if s not in recent[-40:] and dc.get(s,0)<mx(s)] or [s for s in gen if s not in recent[-20:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-14:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-14:]] or gen
-            sid=rnd.choices(c,weights=[3 if s in NOVITA else 1 for s in c])[0]; dc[sid]=dc.get(sid,0)+1; xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=PL(it); ns+=1
+            if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<(0.75 if d.day>=15 else 0.55): src=list(XMAS)
+            mx=lambda s: 6 if s in NOVITA or s in XMAS else 5   # tetto giornaliero per brano: tutto il catalogo gira
+            c=[s for s in src if s not in recent[-40:] and dc.get(s,0)<mx(s)] or [s for s in gen if s not in recent[-30:] and dc.get(s,0)<mx(s)] or [s for s in GEN_DAY+(POOL['notte'] if p=='notte' else []) if s not in recent[-12:] and dc.get(s,0)<mx(s)] or [s for s in GEN_DAY if s not in recent[-6:] and dc.get(s,0)<mx(s)] or [s for s in gen if s not in recent[-14:]] or gen
+            ld=lambda s: (len(recent)-1-recent[::-1].index(s)) if s in recent else -999   # brani non sentiti da più tempo pesano di più
+            sid=rnd.choices(c,weights=[(3 if s in NOVITA else 1)/(1+dc.get(s,0))**2*(1+min(len(recent)-ld(s),300)/100) for s in c])[0]; dc[sid]=dc.get(sid,0)+1; xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=PL(it); ns+=1
         # taglio: l'ultimo pezzo finisce esattamente allo scoccare dell'ora
         if L-(pos-PL(items[-1]))<40 and items[-1][3]=='song':   # l'ultimo brano partirebbe per pochi secondi: lo sostituisco con jingle/pubblicità
             pos-=PL(items.pop())
             it=S(rnd.choice(SLOG or JING)) if L-pos<=9 else S(rnd.choice(JING))   # un solo jingle a chiudere l'ora (sfuma al segnale orario)
             items.append(it); pos+=PL(it)
-            if pos<L: it=S(rnd.choice([x for x in gen if x not in recent[-40:]] or gen)); items.append(it); pos+=PL(it)
+            if pos<L:
+                fc=[x for x in gen if x not in recent[-40:] and dc.get(x,0)<4] or [x for x in gen if x not in recent[-40:]] or gen
+                sid=rnd.choices(fc,weights=[1/(1+dc.get(x,0))**2 for x in fc])[0]; dc[sid]=dc.get(sid,0)+1; recent.append(sid); it=S(sid); items.append(it); pos+=PL(it)
         over=pos-L; last=items[-1]
         if over>0.01: items[-1]=last[:4]+[round(PL(last)-over,2)]
         hours.append({'h':h,'t':int(t.timestamp()*1000),'len':int(L),'prog':p,'items':items})

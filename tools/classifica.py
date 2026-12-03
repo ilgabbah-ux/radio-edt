@@ -24,10 +24,10 @@ if sys.argv[1]=='conta':
             if a<=ts<b:
                 if it[3]=='song': votes.setdefault(it[0],{'n':0,'e':{}}); votes[it[0]]['n']+=1; votes[it[0]]['e'][v.get('e')]=votes[it[0]]['e'].get(v.get('e'),0)+1
                 break
-    top=sorted(votes.items(),key=lambda x:-x[1]['n'])[:5]
+    top=sorted(((k,v) for k,v in votes.items() if not k.startswith('s-marocco-adventure')),key=lambda x:-x[1]['n'])[:5]
     # se i voti non bastano, completo con brani a caso (dichiarato nell'annuncio: "scelti dalla redazione")
     rnd=random.Random(datetime.date.today().isoformat())
-    pool=[k for k,x in LIB.items() if x['kind']=='song' and k not in dict(top) and not k.startswith(('s-oggi','s-giro-easy-intro','s-porco','s-bollo','s-costa-gay','s-speaker'))]
+    pool=[k for k,x in LIB.items() if x['kind']=='song' and k not in dict(top) and not k.startswith(('s-oggi','s-giro-easy-intro','s-porco','s-bollo','s-costa-gay','s-speaker','s-marocco-adventure'))]
     while len(top)<5:
         k=rnd.choice(pool); pool.remove(k); top.append((k,{'n':0,'e':{}}))
     out=[{'id':k,'title':LIB[k]['title'],'voti':x['n'],'emoji':x['e']} for k,x in top]

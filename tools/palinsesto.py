@@ -50,6 +50,10 @@ POOL={
  'purcello':['s-vergogna-off','s-edt-assietta-rock-ii','s-purcello-vs-paletta','s-palettosky','s-la-ballata-di-paletta','s-ti-fa-male-la-gamba-trial-team-4x4','s-frattura-easy','s-l-enduro-non-e-reato','s-supereroi-contro-le-gev'],
  'battle':['s-burn-it-down','s-4x4-festa-rock','s-edt-battle-sergione-vs-renard','s-costa-vs-linus','s-mirco-vs-miti','s-purcello-vs-paletta','s-angelo-vs-gabbah','s-edt-manele-4','s-disgelo-dance','s-stan-del-gabbah-sad-to-mad','s-leventino-2026','s-i-re-dell-ignoranza-4x4'],
 }
+TOLTI=('s-marocco-adventure',)   # brani tolti dal palinsesto (restano in lib/)
+LIB=[x for x in LIB if not x['id'].startswith(TOLTI)]
+for _k in POOL: POOL[_k]=[s for s in POOL[_k] if not s.startswith(TOLTI)]
+NIGHT_ONLY={s for s in NIGHT_ONLY if not s.startswith(TOLTI)}
 for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
 SONGS=[x['id'] for x in LIB if x['kind']=='song']

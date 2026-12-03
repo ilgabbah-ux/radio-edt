@@ -19,7 +19,7 @@ def S(i):
     if x['kind']=='song' and x.get('xf',0)>=0.2: it.append(round(x['dur']-x['xf'],2))   # dissolvenza: il pezzo dopo parte sulla coda (sfumata) del brano
     return it
 PL=lambda it: it[4] if len(it)>4 else it[1]
-NOVITA={'s-christmas-madness-2','s-christmas-madness-2-irish','s-campa-giu','s-mutua-ma-in-moto','s-certificato-medico','s-febbre-a-quaranta','s-spinta-divina','s-the-saviour','s-salvatore-da-dietro','s-turbo-purcello','s-pieno-e-via','s-riserva-accesa','s-sveglia-e-di-ti','s-gas-aperto','s-stadium-hook','s-rock-2-life'}   # brani nuovi: girano di più per 3-4 settimane, poi togli da qui
+NOVITA={'s-christmas-madness-2','s-christmas-madness-2-irish','s-turbo-purcello','s-salvatore-da-dietro','s-the-saviour','s-spinta-divina','s-febbre-a-quaranta','s-certificato-medico'}   # brani nuovi: girano di più per 3-4 settimane, poi togli da qui
 def BLOCCO(rnd,spot):   # blocco pubblicità come in radio: jingle di apertura, spot, jingle di chiusura
     J=[x for x in ('j-pub-in','j-pub-out') if x in M]
     a=S('j-pub-in') if 'j-pub-in' in J else S(rnd.choice(JING)); b=S('j-pub-out') if 'j-pub-out' in J else S(rnd.choice(SLOG or JING))
@@ -73,6 +73,17 @@ PUBS=[x['id'] for x in LIB if x['kind']=='pub']
 JOLLY=['v-giro-consiglio','v-giro-bollettino','v-giro-collezione','v-purcello-chiamata','v-aperitivo-regola','v-pranzo-ricetta','v-battle-dedica','v-rock-playlist','v-rock-volume','v-pranzo-sfogo-erika','v-promo-dediche']
 JOLLY=[x for x in JOLLY if x in VOCI]
 XJ=[x['id'] for x in LIB if 'natale' in x['id'] and x['kind']=='jingle']   # jingle di Natale (solo a dicembre)
+import re as _re
+LASTT={}   # brano -> ultimo istante (epoch) in cui è andato in onda: memoria tra le ore e tra i giorni
+def FAM(s):   # "famiglia" di un brano: versioni dello stesso pezzo (II, III, Irish, ska, Edition...)
+    return 's-marocco-adventure' if s.startswith('s-marocco-adventure') else _re.sub(r'(-2-irish|-iii|-ii|-2|-3|-4|-ska|-edition)$','',s)
+_F={}
+for _s in SONGS: _F.setdefault(FAM(_s),[]).append(_s)
+FAMM={_s:[x for x in _F[FAM(_s)] if x!=_s] for _s in SONGS}   # le altre versioni dello stesso brano
+HOME={}
+for _k,_v in POOL.items():
+    for _s in _v: HOME.setdefault(_s,set()).add(_k)
+GAP=120; FGAP=180; CAP=6; CAPN=7   # minuti minimi tra due passaggi dello stesso brano / tra due versioni; tetto al giorno (normale / novità)
 TLAST={}   # parlato -> ultimo giorno in cui è andato in onda
 def make_day(d, tg=None, recent=None):
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
@@ -111,30 +122,77 @@ def make_day(d, tg=None, recent=None):
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']
         if p=='rock': gen=pool[:]   # Rock+: solo rock
-        pos=sum(PL(i) for i in items); ns=0; pubdone=False; xdone=False
-        while pos<L:
+        pos=sum(PL(i) for i in items); ns=0; xdone=False; T0=t.timestamp()
+        _q=0
+        for _it in items:   # brani già fissati nell'ora (classifica): contano per le distanze
+            if _it[3]=='song': LASTT[_it[0]]=T0+_q; dc[_it[0]]=dc.get(_it[0],0)+1; recent.append(_it[0])
+            _q+=PL(_it)
+        blk={x[0] for x in CLF['items'] if x[3]=='song'} if (CLF and d.weekday()>=5 and 8<=h<=11 and d.isoformat()>=CLF['from']) else set()   # brani della classifica: non prima né subito dopo
+        allp=GEN_DAY+(POOL['notte'] if p=='notte' else [])
+        nextp={prog_of((h+k)%24) for k in (1,2,3)}-{p}
+        mx=lambda s: CAPN if s in NOVITA else CAP
+        def free(s,gap,now):   # il brano (e le sue altre versioni) non è passato da abbastanza tempo
+            return now-LASTT.get(s,-1e9)>=gap*60 and all(now-LASTT.get(x,-1e9)>=min(gap*1.5,FGAP)*60 for x in FAMM.get(s,()))
+        def cands(src,now):   # mai lo stesso brano entro GAP minuti: si allenta solo se il catalogo non basta
+            for lst,gap,cap in ((src,GAP,1),(gen,GAP,1))+(((gen,GAP,0),(gen,75,0)) if p=='rock' else ())+((allp,GAP,1),(allp,GAP,0),(allp,90,0),(allp,60,0),(allp,30,0)):
+                c=[x for x in dict.fromkeys(lst) if x not in blk and free(x,gap,now) and (not cap or dc.get(x,0)<mx(x))]
+                if c: return c
+            return list(allp)
+        def W(s,now):
+            w=(6 if s in NOVITA else 1)/(1+dc.get(s,0))**2*(1+min((now-LASTT.get(s,now-12*3600))/3600,12)/4)
+            hm=HOME.get(s,set())
+            if p in hm: w*=2   # il brano è "di casa" in questo programma
+            elif hm & nextp: w*=0.2   # sta per arrivare il suo programma: lo tengo fresco per lì
+            return w
+        def play(sid):
+            nonlocal pos,ns,xdone
+            dc[sid]=dc.get(sid,0)+1; LASTT[sid]=T0+pos; recent.append(sid); xdone=xdone or sid in XMAS
+            it=S(sid); items.append(it); pos+=PL(it); ns+=1
+        def fill():   # chiude l'ora con spot/jingle (mai un brano troncato)
+            nonlocal pos
+            used=set()
+            while L-pos>2.5:
+                r=L-pos; fl=[x for x in ((PUBS if r>=22 else [])+JING+SLOG+(XJ if xmas and p!='notte' else [])) if x not in used]
+                if not fl: break
+                fit=[x for x in fl if M[x]['dur']<=r+1.5]
+                x=rnd.choice(sorted(fit,key=lambda y:-M[y]['dur'])[:3]) if fit else min(fl,key=lambda y:M[y]['dur'])
+                used.add(x); it=S(x); items.append(it); pos+=PL(it)
+        while pos<L-2.5:
             if spec and spec[0][0]<=pos+60:
                 v=spec.pop(0)[1]
                 for it in (v if isinstance(v[0],list) else [v]): items.append(it); pos+=PL(it)
                 ns=1   # dopo un parlato o un blocco niente jingle subito
                 continue
+            rem=L-pos
+            if rem<=480:   # FINALE DELL'ORA: scelgo 1 o 2 brani che ci stanno interi, poi chiudo con jingle
+                if spec and spec[0][0]<3300:
+                    v=spec.pop(0)[1]
+                    for it in (v if isinstance(v[0],list) else [v]): items.append(it); pos+=PL(it)
+                    ns=1; continue
+                late=[x[1] for x in spec]; spec=[]
+                flat=[it for v in late for it in (v if isinstance(v[0],list) else [v])]
+                R=rem-sum(PL(it) for it in flat); now=T0+pos
+                C=cands(pool if rnd.random()<0.75 else gen,now)
+                if len(C)<25: C=list(dict.fromkeys(C+cands(allp,now)))
+                D={x:PL(S(x)) for x in C}; ww={x:W(x,now) for x in C}
+                opt=[((a,),ww[a]) for a in C if R-30<=D[a]<=R+4]
+                if R>170: opt+=[((a,b),ww[a]*ww[b]*0.5) for a in C for b in C if a!=b and FAM(a)!=FAM(b) and R-30<=D[a]+D[b]<=R+4]
+                if opt:
+                    for sid in rnd.choices([o[0] for o in opt],weights=[o[1] for o in opt])[0]: play(sid)
+                elif R>60:   # nessun incastro preciso: un brano che ci sta intero e lascia spazio per chiudere bene, poi riprovo
+                    und=[a for a in C if D[a]<=R-150] or [a for a in C if D[a]<=R+4]
+                    if und:
+                        spec=[(9999,v) for v in late]; play(rnd.choices(und,weights=[ww[a] for a in und])[0]); continue
+                for it in flat: items.append(it); pos+=PL(it)
+                fill(); break
             if ns and ns%3==0 and rnd.random()<0.85:
                 it=S(rnd.choice(XJ if xmas and XJ and p!='notte' and rnd.random()<0.25 else SLOG if SLOG and rnd.random()<0.5 else JING))
                 items.append(it); pos+=PL(it)
-            src=pool if rnd.random()<0.6 else gen
+            src=pool if rnd.random()<0.75 else gen
             if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<(0.75 if d.day>=15 else 0.55): src=list(XMAS)
-            mx=lambda s: 6 if s in NOVITA or s in XMAS else 5   # tetto giornaliero per brano: tutto il catalogo gira
-            c=[s for s in src if s not in recent[-40:] and dc.get(s,0)<mx(s)] or [s for s in gen if s not in recent[-30:] and dc.get(s,0)<mx(s)] or [s for s in GEN_DAY+(POOL['notte'] if p=='notte' else []) if s not in recent[-12:] and dc.get(s,0)<mx(s)] or [s for s in GEN_DAY if s not in recent[-6:] and dc.get(s,0)<mx(s)] or [s for s in gen if s not in recent[-14:]] or gen
-            ld=lambda s: (len(recent)-1-recent[::-1].index(s)) if s in recent else -999   # brani non sentiti da più tempo pesano di più
-            sid=rnd.choices(c,weights=[(3 if s in NOVITA else 1)/(1+dc.get(s,0))**2*(1+min(len(recent)-ld(s),300)/100) for s in c])[0]; dc[sid]=dc.get(sid,0)+1; xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=PL(it); ns+=1
-        # taglio: l'ultimo pezzo finisce esattamente allo scoccare dell'ora
-        if L-(pos-PL(items[-1]))<40 and items[-1][3]=='song':   # l'ultimo brano partirebbe per pochi secondi: lo sostituisco con jingle/pubblicità
-            pos-=PL(items.pop())
-            it=S(rnd.choice(SLOG or JING)) if L-pos<=9 else S(rnd.choice(JING))   # un solo jingle a chiudere l'ora (sfuma al segnale orario)
-            items.append(it); pos+=PL(it)
-            if pos<L:
-                fc=[x for x in gen if x not in recent[-40:] and dc.get(x,0)<4] or [x for x in gen if x not in recent[-40:]] or gen
-                sid=rnd.choices(fc,weights=[1/(1+dc.get(x,0))**2 for x in fc])[0]; dc[sid]=dc.get(sid,0)+1; recent.append(sid); it=S(sid); items.append(it); pos+=PL(it)
+            now=T0+pos; c=cands(src,now)
+            if rem<=700: c=[x for x in c if PL(S(x))<=rem-150] or c   # verso fine ora: lascio lo spazio per chiudere con brani interi
+            play(rnd.choices(c,weights=[W(x,now) for x in c])[0])
         over=pos-L; last=items[-1]
         if over>0.01: items[-1]=last[:4]+[round(PL(last)-over,2)]
         hours.append({'h':h,'t':int(t.timestamp()*1000),'len':int(L),'prog':p,'items':items})
@@ -149,6 +207,13 @@ if __name__=='__main__':
             ds,hh,f,du=a[i+1].split(':'); tgs.setdefault(ds,{})[int(hh)]=[f,float(du),'Il TG del Gabbah','tg']; i+=2
         else: n=int(a[i]); i+=1
     out=os.path.join(R,'pal'); os.makedirs(out,exist_ok=True); recent=[]
+    _pv=os.path.join(out,(frm-datetime.timedelta(days=1)).isoformat()+'.json')
+    if os.path.exists(_pv):   # riparto dalle distanze di ieri: niente ripetizioni a cavallo della mezzanotte
+        for _H in json.load(open(_pv))['hours']:
+            _q=_H['t']/1000
+            for _it in _H['items']:
+                if _it[3]=='song': LASTT[_it[0]]=_q; recent.append(_it[0])
+                _q+=PL(_it)
     for k in range(n):
         d=frm+datetime.timedelta(days=k); day=make_day(d,tgs.get(d.isoformat()),recent)
         json.dump(day,open(os.path.join(out,d.isoformat()+'.json'),'w'),ensure_ascii=False,separators=(',',':'))

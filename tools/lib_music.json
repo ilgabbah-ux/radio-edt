@@ -982,5 +982,53 @@
   "dur": 7.3,
   "src": "j-slogan-svetlana.m4a",
   "xmas": false
+ },
+ {
+  "id": "s-pieno-e-via",
+  "title": "Pieno e via!",
+  "kind": "song",
+  "dur": 150.9,
+  "src": "PIENO E VIA!.m4a",
+  "xmas": false
+ },
+ {
+  "id": "s-riserva-accesa",
+  "title": "Riserva accesa",
+  "kind": "song",
+  "dur": 128.4,
+  "src": "Riserva Accesa.m4a",
+  "xmas": false
+ },
+ {
+  "id": "s-sveglia-e-di-ti",
+  "title": "Sveglia E-DI-TI",
+  "kind": "song",
+  "dur": 112.5,
+  "src": "Sveglia E-DI-TI.m4a",
+  "xmas": false
+ },
+ {
+  "id": "s-gas-aperto",
+  "title": "Gas aperto",
+  "kind": "song",
+  "dur": 101.4,
+  "src": "Gas Aperto.m4a",
+  "xmas": false
+ },
+ {
+  "id": "s-stadium-hook",
+  "title": "Stadium Hook",
+  "kind": "song",
+  "dur": 136.9,
+  "src": "Stadium Hook.m4a",
+  "xmas": false
+ },
+ {
+  "id": "s-rock-2-life",
+  "title": "Rock 2 Life",
+  "kind": "song",
+  "dur": 127.4,
+  "src": "rock 2 life.m4a",
+  "xmas": false
  }
 ]

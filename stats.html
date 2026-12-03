@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Radio EDT – Statistiche</title>
+<style>
+body{margin:0;background:#0b0b0d;color:#f1efe9;font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:28px;margin:8px 0 2px}h1 b{color:#ffd21f}h2{font-size:19px;margin:26px 0 10px;color:#ffd21f}
+.sub{color:#9a968e;font-size:14px;margin:0 0 14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{background:#17171b;border:1px solid #26262b;border-radius:14px;padding:14px}.k b{display:block;font-size:30px;color:#fff}.k span{color:#9a968e;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:160px;background:#17171b;border:1px solid #26262b;border-radius:14px;padding:12px 10px 26px;position:relative}
+.bars div{flex:1;background:#ffd21f;border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.bars div i{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:#9a968e;white-space:nowrap}
+.bars div em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:#f1efe9}
+table{width:100%;border-collapse:collapse;background:#17171b;border-radius:14px;overflow:hidden}td,th{padding:9px 12px;border-bottom:1px solid #26262b;text-align:left}th{color:#9a968e;font-weight:600;font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>Radio <b>EDT</b> · statistiche</h1>
+<p class="sub" id="upd">Caricamento…</p>
+<div class="kpi" id="kpi"></div>
+<h2>Ascoltatori al giorno (ultimi 14 giorni)</h2><div class="bars" id="days"></div>
+<h2>A che ora ascoltano (ultimi 7 giorni)</h2><div class="bars" id="hours"></div>
+<h2>Programmi più seguiti (ultimi 7 giorni)</h2><table id="progs"></table>
+<h2>Spot Visionottica Testa</h2><table id="spot"></table>
+<p class="sub">Ascoltatori unici contati con un codice anonimo per dispositivo, senza dati personali. Si aggiorna da solo a ogni apertura.</p>
+</main>
+<script>
+const FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app',$=id=>document.getElementById(id);
+const PROG=[['Notte Ignorante',0,6],['Sveglia Easy',6,9],['Giro Easy',9,11],['Rock+',11,12],['Pranzo Ignorante',12,14],["L'Ora degli Opossum",14,17],['Aperitivo EDT',17,19],['Soccorso Purcello',19,21],['Battle & Festa',21,23],['Notte Ignorante',23,24]];
+const iso=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(d);
+const days=[...Array(14)].map((_,i)=>iso(new Date(Date.now()-(13-i)*864e5)));
+const count=(o)=>o?Object.keys(o).length:0;
+function bars(el,vals,labels){const m=Math.max(1,...vals);el.innerHTML=vals.map((v,i)=>'<div style="height:'+(v/m*100)+'%"><em>'+(v||'')+'</em><i>'+labels[i]+'</i></div>').join('')}
+(async()=>{
+ const A={};await Promise.all(days.map(d=>fetch(FB+'/ascolti/'+d+'.json').then(r=>r.json()).then(j=>{A[d]=j||{}}).catch(()=>{A[d]={}})));
+ const ids=o=>Object.keys(o).filter(k=>!k.startsWith('ztest'));
+ const perDay=days.map(d=>ids(A[d]).length);bars($('days'),perDay,days.map(d=>d.slice(8)+'/'+d.slice(5,7)));
+ const last7=days.slice(-7),hours=Array(24).fill(0),hourSet=[...Array(24)].map(()=>new Set()),tot=new Set(),site=new Set(),appS=new Set();
+ for(const d of last7)for(const id of ids(A[d])){tot.add(id);for(const[h,v]of Object.entries(A[d][id])){const n=+h.slice(1);hourSet[n].add(id+d);(v==='a'?appS:site).add(id)}}
+ hourSet.forEach((s,i)=>hours[i]=s.size);bars($('hours'),hours,hours.map((_,i)=>i%3?'':String(i)));
+ $('progs').innerHTML='<tr><th>Programma</th><th>Ascolti (persona per giorno)</th></tr>'+Object.entries(PROG.reduce((m,[n,a,b])=>{let s=new Set();for(let h=a;h<b;h++)hourSet[h].forEach(x=>s.add(x));m[n]=(m[n]||new Set());s.forEach(x=>m[n].add(x));return m},{})).map(([n,s])=>[n,s.size]).sort((a,b)=>b[1]-a[1]).map(([n,v])=>'<tr><td>'+n+'</td><td class="n">'+v+'</td></tr>').join('');
+ const spotH=[8,13,18],sp=spotH.map(h=>hourSet[h].size);
+ $('spot').innerHTML='<tr><th>Fascia</th><th>Ascolti negli ultimi 7 giorni</th></tr>'+spotH.map((h,i)=>'<tr><td>'+h+':50</td><td class="n">'+sp[i]+'</td></tr>').join('')+'<tr><td><b>Totale passaggi ascoltati</b></td><td class="n"><b>'+sp.reduce((a,b)=>a+b,0)+'</b></td></tr>';
+ const since=Date.now()-7*864e5,q='.json?orderBy=%22ts%22&startAt='+since+'&shallow=true';
+ const [re,de,vo,pr]=await Promise.all([fetch(FB+'/reazioni.json?orderBy=%22ts%22&startAt='+since).then(r=>r.json()).catch(()=>null),fetch(FB+'/richieste.json?orderBy=%22ts%22&startAt='+since).then(r=>r.json()).catch(()=>null),fetch(FB+'/vocali.json?orderBy=%22ts%22&startAt='+since).then(r=>r.json()).catch(()=>null),fetch(FB+'/presence.json').then(r=>r.json()).catch(()=>null)]);
+ const now=Object.values(pr||{}).filter(v=>v&&v.t>Date.now()-150000).length;
+ const k=[['In ascolto adesso',now],['Ascoltatori oggi',perDay[13]],['Ascoltatori unici in 7 giorni',tot.size],['…dal sito / dall’app',site.size+' / '+appS.size],['Reazioni in 7 giorni',count(re)],['Dediche in 7 giorni',count(de)],['Vocali in 7 giorni',Object.values(vo||{}).filter(v=>!String(v.n).startsWith('ztest')).length]];
+ $('kpi').innerHTML=k.map(([t,v])=>'<div class="k"><b>'+v+'</b><span>'+t+'</span></div>').join('');
+ $('upd').textContent='Aggiornato '+new Date().toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'});
+})();
+</script></body></html>

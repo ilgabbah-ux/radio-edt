@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Radio EDT – Regia</title>
+<style>
+body{margin:0;background:#0b0b0d;color:#f1efe9;font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0}h1 b{color:#ffd21f}h2{font-size:19px;margin:22px 0 8px;color:#ffd21f}
+button{font:600 15px system-ui;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.go{background:#e0262b;color:#fff}.del{background:#2a2a30;color:#ff8a8a;border:1px solid #e0262b}.pl{background:#1d1d22;color:#fff;border:1px solid #3a3a44}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #26262b}
+li .t{flex:1;min-width:0}li small{color:#9a968e;display:block}#who{color:#9a968e;font-size:14px}.empty{color:#9a968e;padding:10px}
+</style></head><body><main>
+<h1>Radio <b>EDT</b> · regia</h1>
+<p id="who">Accedi con il tuo account Google per cancellare vocali e dediche.</p>
+<button class="go" id="login">Accedi con Google</button>
+<div id="pan" hidden>
+<h2>🎙 Vocali (ultimi 30)</h2><ul id="voc"><li class="empty">Caricamento…</li></ul>
+<h2>📩 Dediche e richieste (ultime 40)</h2><ul id="ded"><li class="empty">Caricamento…</li></ul>
+</div>
+</main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const app=initializeApp({apiKey:'AIzaSyBHLqArjWQKVUEogCE5AB0AgV5KvpzZ0k4',authDomain:'radio-edt.firebaseapp.com',projectId:'radio-edt',appId:'1:263937106351:web:ec1de8bb9ee95727318f5a'});
+const auth=getAuth(app),FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app',$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when=ts=>new Date(ts).toLocaleString('it-IT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let user=null;const pl=new Audio();
+$('login').onclick=()=>user?signOut(auth):signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('who').textContent='Accesso non riuscito: '+e.code);
+onAuthStateChanged(auth,u=>{user=u;$('login').textContent=u?'Esci':'Accedi con Google';
+ if(!u){$('pan').hidden=true;$('who').textContent='Accedi con il tuo account Google per cancellare vocali e dediche.';return}
+ $('who').textContent='Collegato come '+u.email+(u.email!=='ilgabbah@gmail.com'?' — questo account non può cancellare.':'');$('pan').hidden=false;load()});
+async function del(path,li){if(!confirm('Cancellare davvero? Sparisce subito da sito e app.'))return;const tok=await user.getIdToken();
+ const r=await fetch(FB+'/'+path+'.json?auth='+tok,{method:'DELETE'});if(r.ok)li.remove();else alert('Non riuscito ('+r.status+')')}
+async function load(){
+ const v=await fetch(FB+'/vocali.json?orderBy=%22ts%22&limitToLast=30').then(r=>r.json()).catch(()=>null)||{};
+ const vl=Object.entries(v).filter(([,x])=>x&&x.ts).sort((a,b)=>b[1].ts-a[1].ts);$('voc').innerHTML=vl.length?'':'<li class="empty">Nessun vocale.</li>';
+ for(const[id,x]of vl){const li=document.createElement('li');li.innerHTML='<div class="t"><b>'+esc(x.n)+'</b><small>'+when(x.ts)+'</small></div><button class="pl">▶ Ascolta</button><button class="del">Cancella</button>';
+  li.querySelector('.pl').onclick=()=>{pl.src='data:'+(x.m||'audio/mp4')+';base64,'+x.a;pl.play()};li.querySelector('.del').onclick=()=>del('vocali/'+id,li);$('voc').appendChild(li)}
+ const d=await fetch(FB+'/richieste.json?orderBy=%22ts%22&limitToLast=40').then(r=>r.json()).catch(()=>null)||{};
+ const dl=Object.entries(d).filter(([,x])=>x&&x.ts).sort((a,b)=>b[1].ts-a[1].ts);$('ded').innerHTML=dl.length?'':'<li class="empty">Nessuna dedica.</li>';
+ for(const[id,x]of dl){const li=document.createElement('li');li.innerHTML='<div class="t"><b>'+esc(x.name)+'</b>: '+esc(x.msg)+'<small>'+when(x.ts)+'</small></div><button class="del">Cancella</button>';
+  li.querySelector('.del').onclick=()=>del('richieste/'+id,li);$('ded').appendChild(li)}}
+</script></body></html>

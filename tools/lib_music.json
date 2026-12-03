@@ -1255,5 +1255,140 @@
   "src": "_Il Re dell_Ignoranza_.mp3",
   "xmas": false,
   "xf": 1.75
+ },
+ {
+  "id": "s-kahm-pah-joo",
+  "title": "Kahm-Pah! Joo! Kahm-Pah! Joo!",
+  "kind": "song",
+  "dur": 94.97,
+  "src": "Kahm-Pah! Joo! Kahm-Pah! Joo!.m4a",
+  "xmas": false,
+  "xf": 1.95
+ },
+ {
+  "id": "s-edt2",
+  "title": "EDT2",
+  "kind": "song",
+  "dur": 104.37,
+  "src": "EDT2.m4a",
+  "xmas": false,
+  "xf": 1.95
+ },
+ {
+  "id": "s-siglarock",
+  "title": "Siglarock",
+  "kind": "song",
+  "dur": 99.41,
+  "src": "SIGLAROCK.m4a",
+  "xmas": false,
+  "xf": 3.0
+ },
+ {
+  "id": "s-giro-isi",
+  "title": "Ragazzi oggi è un giro ISI!",
+  "kind": "song",
+  "dur": 63.97,
+  "src": "Ragazzi oggi e un giro ISI!.m4a",
+  "xmas": false,
+  "xf": 1.0
+ },
+ {
+  "id": "s-giro-isi-ii",
+  "title": "Ragazzi oggi è un giro ISI! II",
+  "kind": "song",
+  "dur": 91.57,
+  "src": "Ragazzi oggi e un giro ISI! (1).m4a",
+  "xmas": false,
+  "xf": 0.45
+ },
+ {
+  "id": "s-giro-isi-iii",
+  "title": "Ragazzi oggi è un giro ISI! III",
+  "kind": "song",
+  "dur": 92.21,
+  "src": "Ragazzi oggi e un giro ISI! (2).m4a",
+  "xmas": false,
+  "xf": 1.55
+ },
+ {
+  "id": "s-giro-isi-iv",
+  "title": "Ragazzi oggi è un giro ISI! IV",
+  "kind": "song",
+  "dur": 79.97,
+  "src": "Ragazzi oggi e un giro ISI! (3).m4a",
+  "xmas": false,
+  "xf": 1.7
+ },
+ {
+  "id": "s-heavy-drum-stomp",
+  "title": "Heavy Drum Stomp",
+  "kind": "song",
+  "dur": 99.93,
+  "src": "(Heavy Drum Stomp).m4a",
+  "xmas": false,
+  "xf": 0.35
+ },
+ {
+  "id": "s-heavy-drum-stomp-ii",
+  "title": "Heavy Drum Stomp II",
+  "kind": "song",
+  "dur": 131.81,
+  "src": "(Heavy Drum Stomp) (1).m4a",
+  "xmas": false,
+  "xf": 0.7
+ },
+ {
+  "id": "s-odore-di-zolfo",
+  "title": "C'è odore di zolfo, miscela e sudore",
+  "kind": "song",
+  "dur": 231.97,
+  "src": "C'è odore di zolfo, miscela e sudore.m4a",
+  "xmas": false,
+  "xf": 0.8
+ },
+ {
+  "id": "s-rock-4-all",
+  "title": "Rock 4 All",
+  "kind": "song",
+  "dur": 243.13,
+  "src": "ROCK 4 ALL V5.m4a",
+  "xmas": false,
+  "xf": 2.15
+ },
+ {
+  "id": "s-edt-kingdom-giro-easy-cap-5",
+  "title": "EDT Kingdom – Giro Easy Cap. 5",
+  "kind": "song",
+  "dur": 105.85,
+  "src": "EDT Kingdom - Giro Easy Cap. 5 (2).m4a",
+  "xmas": false,
+  "xf": 0.4
+ },
+ {
+  "id": "s-salita-infame-giro-easy-cap-3",
+  "title": "Salita Infame – Giro Easy Cap. 3",
+  "kind": "song",
+  "dur": 154.89,
+  "src": "Salita Infame - Giro Easy Cap. 3.m4a",
+  "xmas": false,
+  "xf": 0.5
+ },
+ {
+  "id": "s-brindisi-tra-i-filari",
+  "title": "Brindisi tra i Filari (Motovigna 2026 – Cap. 4)",
+  "kind": "song",
+  "dur": 135.97,
+  "src": "Brindisi tra i Filari (Motovigna 2026 - Cap. 4) (1).m4a",
+  "xmas": false,
+  "xf": 0.75
+ },
+ {
+  "id": "s-brindisi-tra-i-filari-ii",
+  "title": "Brindisi tra i Filari II (Motovigna 2026 – Cap. 4)",
+  "kind": "song",
+  "dur": 145.97,
+  "src": "Brindisi tra i Filari (Motovigna 2026 - Cap. 4) (2).m4a",
+  "xmas": false,
+  "xf": 1.0
  }
 ]

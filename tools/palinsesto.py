@@ -27,21 +27,21 @@ def BLOCCO(rnd,spot):   # blocco pubblicità come in radio: jingle di apertura, 
 PROG={
  'notte':     {'name':'Notte Ignorante','hosts':'Casco Parlante','sigla':'v-notte-sigla','talk':['v-notte-ascolto','v-notte-fango']},
  'sveglia':   {'name':'Sveglia Easy','hosts':'Costa e Miti','sigla':'v-sveglia-sigla','talk':['v-sveglia-colazione','v-sveglia-check']},
- 'giro':      {'name':'Giro Easy','hosts':'Linus','sigla':'v-giro-sigla','talk':['v-giro-bollettino','v-giro-consiglio','v-giro-collezione']},
- 'rock':      {'name':'Rock+','hosts':'Renard','sigla':'v-rock-sigla','talk':['v-rock-volume','v-rock-playlist','v-rock-assolo']},
- 'pranzo':    {'name':'Pranzo Ignorante','hosts':'Angelo e Gusta','sigla':'v-pranzo-sigla','talk':['v-pranzo-ricetta']},
+ 'giro':      {'name':'Prima Marcia','hosts':'Linus','sigla':'v-giro-sigla','talk':['v-giro-bollettino','v-giro-consiglio','v-giro-collezione']},
+ 'rock':      {'name':'Officina Rock','hosts':'Renard','sigla':'v-rock-sigla','talk':['v-rock-volume','v-rock-playlist','v-rock-assolo']},
+ 'pranzo':    {'name':'Trattoria Gusta Ranch','hosts':'Angelo e Gusta','sigla':'v-pranzo-sigla','talk':['v-pranzo-ricetta']},
  'opossum':   {'name':"L'Ora degli Opossum",'hosts':'Sergione, Mirco e Miti','sigla':'v-opossum-jingle','talk':['v-opossum-nav','v-opossum-quiz','v-opossum-mutua','v-opossum-riunione','v-opossum-meteo','v-opossum-spesa','v-opossum-protettore','v-opossum-meccanica','v-opossum-foto','v-opossum-ritrovo','v-opossum-gara','v-opossum-salvataggio'],'nt':1},   # opossum: 1 sketch per ora, tutti diversi, non tornano prima di 4 giorni
- 'aperitivo': {'name':'Aperitivo EDT','hosts':'Svetlana, Katiusha e Irina','sigla':'v-aperitivo-sigla','talk':['v-aperitivo-regola']},
- 'purcello':  {'name':'Soccorso Purcello','hosts':'Purcello','sigla':'v-purcello-sigla','talk':['v-purcello-chiamata']},
+ 'aperitivo': {'name':'Donne & Spritz','hosts':'Svetlana, Katiusha e Irina','sigla':'v-aperitivo-sigla','talk':['v-aperitivo-regola']},
+ 'purcello':  {'name':'Pronto Purcello','hosts':'Purcello','sigla':'v-purcello-sigla','talk':['v-purcello-chiamata']},
  'classifica':{'name':'Classifica EDT','hosts':'Costa e Svetlana','sigla':None,'talk':[]},
- 'battle':    {'name':'Battle & Festa','hosts':'il Gabbah','sigla':'v-battle-sigla','talk':['v-battle-dedica']},
+ 'battle':    {'name':'Gabbah Night','hosts':'il Gabbah','sigla':'v-battle-sigla','talk':['v-battle-dedica']},
 }
-TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spesa','v-opossum-protettore':'Opossum: il Protettore','v-opossum-meccanica':'Opossum: il corso di meccanica','v-opossum-foto':'Opossum: la foto di gruppo','v-opossum-ritrovo':'Opossum: il ritrovo','v-opossum-gara':'Opossum: la gara di intelligenza','v-opossum-salvataggio':'Opossum: il salvataggio','v-opossum-riunione':'Opossum: la riunione','v-notte-fango':'Il Casco Parlante: il fango non dorme','v-rock-sigla':'Rock+ – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
- 'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Giro Easy – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
- 'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Pranzo Ignorante – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
+TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spesa','v-opossum-protettore':'Opossum: il Protettore','v-opossum-meccanica':'Opossum: il corso di meccanica','v-opossum-foto':'Opossum: la foto di gruppo','v-opossum-ritrovo':'Opossum: il ritrovo','v-opossum-gara':'Opossum: la gara di intelligenza','v-opossum-salvataggio':'Opossum: il salvataggio','v-opossum-riunione':'Opossum: la riunione','v-notte-fango':'Il Casco Parlante: il fango non dorme','v-rock-sigla':'Officina Rock – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
+ 'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Prima Marcia – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
+ 'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Trattoria Gusta Ranch – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
  'v-pranzo-sfogo-erika':'Lo Sfogo di Erika','v-opossum-jingle':'Siamo molto stupidi!','v-opossum-nav':'Opossum: la navigazione','v-opossum-quiz':'Opossum: il quiz',
- 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Aperitivo EDT – sigla','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Soccorso Purcello – sigla',
- 'v-purcello-chiamata':'Soccorso Purcello: la chiamata','v-battle-sigla':'Battle & Festa – sigla','v-battle-dedica':'La dedica del Gabbah','v-edt-news':'EDT News',
+ 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Donne & Spritz – sigla','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Pronto Purcello – sigla',
+ 'v-purcello-chiamata':'Pronto Purcello: la chiamata','v-battle-sigla':'Gabbah Night – sigla','v-battle-dedica':'La dedica del Gabbah','v-edt-news':'EDT News',
  'v-maggie-1':'Le Barzellette di Maggie','v-maggie-2':'Le Barzellette di Maggie','v-maggie-3':'Le Barzellette di Maggie'}
 def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'rock' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'purcello' if h<21 else 'battle'
 NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speaker-test','s-valkyrie-kick','s-notturna',
@@ -121,7 +121,7 @@ def make_day(d, tg=None, recent=None):
         if PUBS and rnd.random()<0.6 and not any(x[0]==1200 for x in spec): spec.append((1200,BLOCCO(rnd,S(rnd.choice(PUBS)))))   # pubblicità alle :20
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']
-        if p=='rock': gen=pool[:]   # Rock+: solo rock
+        if p=='rock': gen=pool[:]   # Officina Rock (ex Rock+): solo rock
         pos=sum(PL(i) for i in items); ns=0; xdone=False; T0=t.timestamp()
         _q=0
         for _it in items:   # brani già fissati nell'ora (classifica): contano per le distanze

@@ -242,7 +242,7 @@
  },
  {
   "id": "v-annuncio-giro",
-  "title": "Tra poco: Giro Easy",
+  "title": "Tra poco: Prima Marcia",
   "kind": "talk",
   "dur": 7.0,
   "prog": "sveglia",
@@ -264,7 +264,7 @@
  },
  {
   "id": "v-annuncio-rock",
-  "title": "Tra poco: Rock+",
+  "title": "Tra poco: Officina Rock",
   "kind": "talk",
   "dur": 6.5,
   "prog": "giro",
@@ -273,7 +273,7 @@
  },
  {
   "id": "v-annuncio-pranzo",
-  "title": "Tra poco: Pranzo Ignorante",
+  "title": "Tra poco: Trattoria Gusta Ranch",
   "kind": "talk",
   "dur": 6.8,
   "prog": "rock",
@@ -291,7 +291,7 @@
  },
  {
   "id": "v-annuncio-aperitivo",
-  "title": "Tra poco: Aperitivo EDT",
+  "title": "Tra poco: Donne & Spritz",
   "kind": "talk",
   "dur": 7.8,
   "prog": "opossum",
@@ -300,7 +300,7 @@
  },
  {
   "id": "v-annuncio-purcello",
-  "title": "Tra poco: Soccorso Purcello",
+  "title": "Tra poco: Pronto Purcello",
   "kind": "talk",
   "dur": 7.6,
   "prog": "aperitivo",
@@ -309,7 +309,7 @@
  },
  {
   "id": "v-annuncio-battle",
-  "title": "Tra poco: Battle & Festa",
+  "title": "Tra poco: Gabbah Night",
   "kind": "talk",
   "dur": 6.8,
   "prog": "purcello",
@@ -327,7 +327,7 @@
  },
  {
   "id": "v-annuncio-rock",
-  "title": "Tra poco: Rock+",
+  "title": "Tra poco: Officina Rock",
   "kind": "talk",
   "dur": 6.5,
   "prog": "classifica",

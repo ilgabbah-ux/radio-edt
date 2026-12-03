@@ -54,7 +54,8 @@ for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
 SONGS=[x['id'] for x in LIB if x['kind']=='song']
 GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|XMAS|INTRO]
-JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id']]
+JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id']]
+SLOG=[x['id'] for x in LIB if x['id'].startswith('j-slogan-')]   # slogan della radio: inizio di ogni ora + metà dei jingle
 PUBS=[x['id'] for x in LIB if x['kind']=='pub']
 def make_day(d, tg=None, recent=None):
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
@@ -67,6 +68,7 @@ def make_day(d, tg=None, recent=None):
         clf = CLF and d.weekday()>=5 and h==10 and d.isoformat()>=CLF['from']
         if clf: p='classifica'; P=PROG[p]
         items=[V(f'v-ora-{h:02d}',f'Segnale orario – ore {h}','ora')]+([list(x) for x in CLF['items']] if clf else ([V(P['sigla'],TITLES[P['sigla']],'sigla')] if P['sigla'] else []))
+        if SLOG: items.append(S(rnd.choice(SLOG)))
         spec=[]  # (secondi target, item)
         talks=[x for x in P['talk'] if tc.get(x,0)<2 and lasth.get(x,-9)<h-1]; rnd.shuffle(talks)
         for k,tt in enumerate(talks[:2]):
@@ -90,7 +92,7 @@ def make_day(d, tg=None, recent=None):
                 it=spec.pop(0)[1]; items.append(it); pos+=it[1]; continue
             if ns and ns%3==0 and rnd.random()<0.85:
                 if not pubdone and 1200<pos<2800 and PUBS and rnd.random()<0.6: it=S(rnd.choice(PUBS)); pubdone=True
-                else: it=S(rnd.choice(JING))
+                else: it=S(rnd.choice(SLOG if SLOG and rnd.random()<0.5 else JING))
                 items.append(it); pos+=it[1]
             src=pool if rnd.random()<0.6 else gen
             if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<0.35: src=list(XMAS)

@@ -862,5 +862,125 @@
   "dur": 170.3,
   "src": "VERGOGNA OFF.m4a",
   "xmas": false
+ },
+ {
+  "id": "j-slogan-angelo",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 8.2,
+  "src": "j-slogan-angelo.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-casco",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.8,
+  "src": "j-slogan-casco.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-costa",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 5.9,
+  "src": "j-slogan-costa.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-erika",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.3,
+  "src": "j-slogan-erika.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-gabbah",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.3,
+  "src": "j-slogan-gabbah.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-gusta",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.6,
+  "src": "j-slogan-gusta.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-irina",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.0,
+  "src": "j-slogan-irina.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-katiusha",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.7,
+  "src": "j-slogan-katiusha.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-linus",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.0,
+  "src": "j-slogan-linus.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-mirco",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.6,
+  "src": "j-slogan-mirco.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-miti",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.2,
+  "src": "j-slogan-miti.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-purcello",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 5.8,
+  "src": "j-slogan-purcello.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-renard",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.0,
+  "src": "j-slogan-renard.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-sergione",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 6.5,
+  "src": "j-slogan-sergione.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-slogan-svetlana",
+  "title": "Radio EDT – lo slogan",
+  "kind": "jingle",
+  "dur": 7.3,
+  "src": "j-slogan-svetlana.m4a",
+  "xmas": false
  }
 ]

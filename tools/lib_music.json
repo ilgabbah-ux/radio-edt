@@ -1138,5 +1138,77 @@
   "dur": 4.1,
   "src": "j-pub-out.m4a",
   "xmas": false
+ },
+ {
+  "id": "s-campa-giu",
+  "title": "Campa giù",
+  "kind": "song",
+  "dur": 114.01,
+  "src": "CAMPA GIÙ.m4a",
+  "xmas": false,
+  "xf": 0.5
+ },
+ {
+  "id": "s-mutua-ma-in-moto",
+  "title": "Mutua ma in Moto",
+  "kind": "song",
+  "dur": 91.05,
+  "src": "Mutua ma in Moto.m4a",
+  "xmas": false,
+  "xf": 0.8
+ },
+ {
+  "id": "s-certificato-medico",
+  "title": "Certificato Medico",
+  "kind": "song",
+  "dur": 106.37,
+  "src": "Certificato Medico.m4a",
+  "xmas": false,
+  "xf": 0.45
+ },
+ {
+  "id": "s-febbre-a-quaranta",
+  "title": "Febbre a Quaranta",
+  "kind": "song",
+  "dur": 88.69,
+  "src": "Febbre a Quaranta.m4a",
+  "xmas": false,
+  "xf": 0.5
+ },
+ {
+  "id": "s-spinta-divina",
+  "title": "Spinta Divina",
+  "kind": "song",
+  "dur": 241.97,
+  "src": "Spinta Divina.m4a",
+  "xmas": false,
+  "xf": 0.5
+ },
+ {
+  "id": "s-the-saviour",
+  "title": "The Saviour",
+  "kind": "song",
+  "dur": 242.01,
+  "src": "The Saviour.m4a",
+  "xmas": false,
+  "xf": 0.75
+ },
+ {
+  "id": "s-salvatore-da-dietro",
+  "title": "Salvatore da Dietro",
+  "kind": "song",
+  "dur": 165.65,
+  "src": "Salvatore da Dietro.m4a",
+  "xmas": false,
+  "xf": 1.25
+ },
+ {
+  "id": "s-turbo-purcello",
+  "title": "Turbo Purcello",
+  "kind": "song",
+  "dur": 172.41,
+  "src": "Turbo Purcello.m4a",
+  "xmas": false,
+  "xf": 0.65
  }
 ]

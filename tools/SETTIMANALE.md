@@ -15,6 +15,11 @@ Il TG del Gabbah è giornaliero: vedi `tools/TG.md`.
    `python3 tools/classifica.py monta intro n5 n4 n3 n2 n1 chiusura` (i 7 mp3 in quest'ordine).
 3. PARLATI DELLA SETTIMANA rinnovati (stesse fasce, testi nuovi): almeno v-maggie-1, v-maggie-2, v-maggie-3 (barzellette per bambini,
    pulite, 2 a clip), v-edt-news (Svetlana), almeno 1 di Rock+ con Renard (v-rock-volume, v-rock-playlist o v-rock-assolo: battute rock/officina/moto, mai le solite su Renard), e 4 a scelta fra gli altri slot (elenco in tools/settimana.py), voce del conduttore giusto.
+   OPOSSUM (L'Ora degli Opossum, sempre): rinnova ogni settimana i 3 sketch degli opossum andati in onda da più tempo senza essere rinnovati
+   (guarda tools/settimana.json; slot: v-opossum-nav quiz mutua riunione meteo spesa protettore meccanica foto ritrovo gara salvataggio).
+   Sketch nuovi e diversi, 10–16 s, con Sergione, Mirco e Miti; gag di Mirco (mutua, "campa giù") ok; chiudono SEMPRE col coro
+   «Siamo molto... molto stupidi!» detto dai tre insieme (genera la frase in fondo alla voce di ognuno e mixa le tre: amix).
+   Una generazione per voce con tutte le battute separate da "[long pause] [long pause]"; taglia con i tempi delle parole (words) o split.py.
    Per ognuno: `python3 tools/settimana.py SLOT voce1.mp3 [voce2.mp3 ...]` (se il parlato è un dialogo, una generazione per voce e i file in fila).
 4. `python3 tools/palinsesto.py 14 --from <domani>` (NON rigenerare oggi: ha già TG e parlati del giorno), poi `python3 tools/pulizia.py`.
 5. Commit normale e `git push origin main`.

@@ -30,13 +30,13 @@ PROG={
  'giro':      {'name':'Giro Easy','hosts':'Linus','sigla':'v-giro-sigla','talk':['v-giro-bollettino','v-giro-consiglio','v-giro-collezione']},
  'rock':      {'name':'Rock+','hosts':'Renard','sigla':'v-rock-sigla','talk':['v-rock-volume','v-rock-playlist','v-rock-assolo']},
  'pranzo':    {'name':'Pranzo Ignorante','hosts':'Angelo e Gusta','sigla':'v-pranzo-sigla','talk':['v-pranzo-ricetta']},
- 'opossum':   {'name':"L'Ora degli Opossum",'hosts':'Sergione, Mirco e Miti','sigla':'v-opossum-jingle','talk':['v-opossum-nav','v-opossum-quiz','v-opossum-mutua','v-opossum-riunione']},
+ 'opossum':   {'name':"L'Ora degli Opossum",'hosts':'Sergione, Mirco e Miti','sigla':'v-opossum-jingle','talk':['v-opossum-nav','v-opossum-quiz','v-opossum-mutua','v-opossum-riunione','v-opossum-meteo','v-opossum-spesa','v-opossum-protettore','v-opossum-meccanica','v-opossum-foto','v-opossum-ritrovo','v-opossum-gara','v-opossum-salvataggio'],'nt':1},   # opossum: 1 sketch per ora, tutti diversi, non tornano prima di 4 giorni
  'aperitivo': {'name':'Aperitivo EDT','hosts':'Svetlana, Katiusha e Irina','sigla':'v-aperitivo-sigla','talk':['v-aperitivo-regola']},
  'purcello':  {'name':'Soccorso Purcello','hosts':'Purcello','sigla':'v-purcello-sigla','talk':['v-purcello-chiamata']},
  'classifica':{'name':'Classifica EDT','hosts':'Costa e Svetlana','sigla':None,'talk':[]},
  'battle':    {'name':'Battle & Festa','hosts':'il Gabbah','sigla':'v-battle-sigla','talk':['v-battle-dedica']},
 }
-TITLES={'v-opossum-riunione':'Opossum: la riunione','v-notte-fango':'Il Casco Parlante: il fango non dorme','v-rock-sigla':'Rock+ – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
+TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spesa','v-opossum-protettore':'Opossum: il Protettore','v-opossum-meccanica':'Opossum: il corso di meccanica','v-opossum-foto':'Opossum: la foto di gruppo','v-opossum-ritrovo':'Opossum: il ritrovo','v-opossum-gara':'Opossum: la gara di intelligenza','v-opossum-salvataggio':'Opossum: il salvataggio','v-opossum-riunione':'Opossum: la riunione','v-notte-fango':'Il Casco Parlante: il fango non dorme','v-rock-sigla':'Rock+ – sigla','v-rock-volume':'Renard: il volume in officina','v-rock-playlist':'Renard: la playlist scientifica','v-rock-assolo':'Renard: l\'assolo','v-notte-sigla':'Notte Ignorante – sigla','v-notte-ascolto':'Il Casco Parlante','v-sveglia-sigla':'Sveglia Easy – sigla','v-sveglia-colazione':'Costa e Miti: la colazione',
  'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Giro Easy – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
  'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Pranzo Ignorante – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
  'v-pranzo-sfogo-erika':'Lo Sfogo di Erika','v-opossum-jingle':'Siamo molto stupidi!','v-opossum-nav':'Opossum: la navigazione','v-opossum-quiz':'Opossum: il quiz',
@@ -70,9 +70,10 @@ GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|set(XMAS)|INTRO]
 JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id'] and not x['id'].startswith('j-pub-')]
 SLOG=[x['id'] for x in LIB if x['id'].startswith('j-slogan-')]   # slogan della radio: inizio di ogni ora + metà dei jingle
 PUBS=[x['id'] for x in LIB if x['kind']=='pub']
-JOLLY=['v-giro-consiglio','v-giro-bollettino','v-giro-collezione','v-opossum-quiz','v-opossum-nav','v-opossum-mutua','v-opossum-riunione','v-purcello-chiamata','v-aperitivo-regola','v-pranzo-ricetta','v-battle-dedica','v-rock-playlist','v-rock-volume','v-pranzo-sfogo-erika','v-promo-dediche']
+JOLLY=['v-giro-consiglio','v-giro-bollettino','v-giro-collezione','v-purcello-chiamata','v-aperitivo-regola','v-pranzo-ricetta','v-battle-dedica','v-rock-playlist','v-rock-volume','v-pranzo-sfogo-erika','v-promo-dediche']
 JOLLY=[x for x in JOLLY if x in VOCI]
 XJ=[x['id'] for x in LIB if 'natale' in x['id'] and x['kind']=='jingle']   # jingle di Natale (solo a dicembre)
+TLAST={}   # parlato -> ultimo giorno in cui è andato in onda
 def make_day(d, tg=None, recent=None):
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
     start=datetime.datetime(d.year,d.month,d.day,tzinfo=TZ); nxt=start+datetime.timedelta(days=1)
@@ -86,9 +87,11 @@ def make_day(d, tg=None, recent=None):
         items=[V(f'v-ora-{h:02d}',f'Segnale orario – ore {h}','ora')]+([list(x) for x in CLF['items']] if clf else ([V(P['sigla'],TITLES[P['sigla']],'sigla')] if P['sigla'] else []))
         if SLOG: items.append(S(rnd.choice(SLOG)))
         spec=[]  # (secondi target, item)
-        talks=[x for x in P['talk'] if tc.get(x,0)<2 and lasth.get(x,-9)<h-1]; rnd.shuffle(talks)
-        for k,tt in enumerate(talks[:2]):
-            tc[tt]=tc.get(tt,0)+1; lasth[tt]=h; spec.append((780+k*1500+rnd.randint(-60,60), V(tt,TITLES[tt])))
+        nt=P.get('nt',2)   # parlati del programma per ora
+        talks=[x for x in P['talk'] if tc.get(x,0)<(1 if nt==1 else 2) and lasth.get(x,-9)<h-1]; rnd.shuffle(talks)
+        talks.sort(key=lambda x: TLAST.get(x,-99))   # prima quelli non sentiti da più giorni (memoria tra i giorni)
+        for k,tt in enumerate(talks[:nt]):
+            tc[tt]=tc.get(tt,0)+1; lasth[tt]=h; TLAST[tt]=d.toordinal(); spec.append(((1500 if nt==1 else 780+k*1500)+rnd.randint(-60,60), V(tt,TITLES[tt])))
         if h==8 and school or (h==8 and not school): pass
         if h in (8,13,18): spec.append((40,V('v-edt-news','EDT News')))
         if school and h==7: spec+= [(900,V('v-maggie-1',TITLES['v-maggie-1'])),(2700,V('v-maggie-2',TITLES['v-maggie-2']))]

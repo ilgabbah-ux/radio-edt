@@ -47,11 +47,11 @@ def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro'
 NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speaker-test','s-valkyrie-kick','s-notturna',
  's-same-blood','s-kick-up-the-dust','s-mud-monster','s-the-mud-critter','s-stan-del-gabbah-sad-to-mad','s-hell-can-wait','s-ethereal-hammer'}  # hardcore/hardstyle: solo notte
 XMAS=['s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness','s-panettonata-fango','s-christmas-madness-2','s-christmas-madness-2-irish']
-INTRO={'s-oggi-giro-easy-intro-26','s-giro-easy-extended'}
+INTRO=set()   # dal 3/12/2026 'Oggi Giro Easy – intro 26' e 'Giro Easy Extended' girano come brani normali (di casa in Giro Easy)
 POOL={
  'notte':['s-same-blood','s-stan-del-gabbah-sad-to-mad','s-notturna','s-edt-assietta-rock','s-marocco-adventure-hook-sabbia','s-valkyrie-kick','s-hell-can-wait','s-ethereal-hammer','s-porco-dio','s-speaker-test','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-halloween-trial-team-night','s-gas-a-martello-gusta-ranch-reloaded','s-fango-senza-pieta','s-mud-monster','s-the-mud-critter','s-euro-zero-inferno','s-i-re-dell-ignoranza-4x4','s-supereroi-contro-le-gev','s-kick-up-the-dust','s-hackerato','s-marocco-adventure-dune-run','s-marocco-adventure-gas-aperto','s-la-solitudine-della-t7','s-camomilla-vibes'],
  'sveglia':['s-campa-giu','s-mutua-ma-in-moto','s-pieno-e-via','s-riserva-accesa','s-sveglia-e-di-ti','s-gas-aperto','s-marocco-adventure-sabbia-rock','s-kick-up-the-dust','s-enduro-is-not-a-crime','s-l-enduro-non-e-reato','s-l-ultimo-e-poi-andiamo','s-bosco-veloce-giro-easy-cap-2','s-giro-easy-motovigna-2026','s-vai-ciccio','s-da-domani','s-palincana','s-same-blood','s-non-voglio-tornare'],
- 'giro':['s-edt-assietta-rock-iii','s-frattura-easy','s-ti-fa-male-la-gamba-trial-team-4x4','s-costa-vs-linus','s-giro-easy-motovigna-2026','s-bosco-veloce-giro-easy-cap-2','s-l-ultimo-e-poi-andiamo','s-ansia-da-colonnina','s-la-fossa-dell-ippopotamo'],
+ 'giro':['s-oggi-giro-easy-intro-26','s-giro-easy-extended','s-edt-assietta-rock-iii','s-frattura-easy','s-ti-fa-male-la-gamba-trial-team-4x4','s-costa-vs-linus','s-giro-easy-motovigna-2026','s-bosco-veloce-giro-easy-cap-2','s-l-ultimo-e-poi-andiamo','s-ansia-da-colonnina','s-la-fossa-dell-ippopotamo'],
  'rock':['s-turbo-purcello','s-spinta-divina','s-the-saviour','s-certificato-medico','s-stadium-hook','s-rock-2-life','s-gas-aperto','s-edt-assietta-rock-ii','s-edt-assietta-rock-iii','s-burn-it-down','s-4x4-festa-rock','s-4x4-festa-rock-ii','s-marocco-adventure-hook-sabbia','s-marocco-adventure-sabbia-rock','s-vergogna-off','s-sergione-day-3','s-fango-senza-pieta','s-euro-zero-inferno','s-supereroi-contro-le-gev','s-i-re-dell-ignoranza-4x4'],
  'pranzo':['s-gusta-ranch','s-gas-a-martello-gusta-ranch-reloaded','s-angelo-potter-ska','s-angelo-potter','s-angelo','s-orto-bio','s-quanto-costa','s-i-re-dell-ignoranza-4x4'],
  'opossum':['s-campa-giu','s-mutua-ma-in-moto','s-febbre-a-quaranta','s-mirco-vs-miti','s-mirco-e-gabbah-ci-siamo','s-mirco-e-gabbah-fest','s-mirco-e-gabbah-fest-edition','s-lulu-che-fastidio','s-mamma-ho-detto-no','s-il-bosco-dell-ignoranza'],
@@ -83,7 +83,7 @@ FAMM={_s:[x for x in _F[FAM(_s)] if x!=_s] for _s in SONGS}   # le altre version
 HOME={}
 for _k,_v in POOL.items():
     for _s in _v: HOME.setdefault(_s,set()).add(_k)
-GAP=120; FGAP=180; CAP=6; CAPN=7   # minuti minimi tra due passaggi dello stesso brano / tra due versioni; tetto al giorno (normale / novità)
+GAP=120; FGAP=120; CAP=6; CAPN=7   # minuti minimi tra due passaggi dello stesso brano / tra due versioni; tetto al giorno (normale / novità)
 TLAST={}   # parlato -> ultimo giorno in cui è andato in onda
 def make_day(d, tg=None, recent=None):
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []

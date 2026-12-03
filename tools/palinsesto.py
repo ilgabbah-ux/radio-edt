@@ -14,7 +14,11 @@ OVR=os.path.join(R,'tools','settimana.json'); OVR=json.load(open(OVR)) if os.pat
 def V(i,t,k='talk'):
     if i in OVR: return [OVR[i][0],OVR[i][1],t,k]   # parlato rinnovato della settimana
     return [i,VOCI[i],t,k]
-def S(i): x=M[i]; return [i,x['dur'],x['title'],x['kind']]
+def S(i):
+    x=M[i]; it=[i,x['dur'],x['title'],x['kind']]
+    if x['kind']=='song' and x.get('xf',0)>=0.2: it.append(round(x['dur']-x['xf'],2))   # dissolvenza: il pezzo dopo parte sulla coda (sfumata) del brano
+    return it
+PL=lambda it: it[4] if len(it)>4 else it[1]
 PROG={
  'notte':     {'name':'Notte Ignorante','hosts':'Casco Parlante','sigla':'v-notte-sigla','talk':['v-notte-ascolto','v-notte-fango']},
  'sveglia':   {'name':'Sveglia Easy','hosts':'Costa e Miti','sigla':'v-sveglia-sigla','talk':['v-sveglia-colazione','v-sveglia-check']},
@@ -92,25 +96,25 @@ def make_day(d, tg=None, recent=None):
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']
         if p=='rock': gen=pool[:]   # Rock+: solo rock
-        pos=sum(i[1] for i in items); ns=0; pubdone=False; xdone=False
+        pos=sum(PL(i) for i in items); ns=0; pubdone=False; xdone=False
         while pos<L:
             if spec and spec[0][0]<=pos+60:
-                it=spec.pop(0)[1]; items.append(it); pos+=it[1]; continue
+                it=spec.pop(0)[1]; items.append(it); pos+=PL(it); continue
             if ns and ns%3==0 and rnd.random()<0.85:
                 if not pubdone and 1200<pos<2800 and PUBS and rnd.random()<0.6: it=S(rnd.choice(PUBS)); pubdone=True
                 else: it=S(rnd.choice(SLOG if SLOG and rnd.random()<0.5 else JING))
-                items.append(it); pos+=it[1]
+                items.append(it); pos+=PL(it)
             src=pool if rnd.random()<0.6 else gen
             if xmas and p not in ('notte','rock') and not xdone and ns>=1 and rnd.random()<0.35: src=list(XMAS)
             c=[s for s in src if s not in recent[-40:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-20:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-14:] and dc.get(s,0)<6] or [s for s in gen if s not in recent[-14:]] or gen
-            sid=rnd.choice(c); dc[sid]=dc.get(sid,0)+1; xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=it[1]; ns+=1
+            sid=rnd.choice(c); dc[sid]=dc.get(sid,0)+1; xdone=xdone or sid in XMAS; recent.append(sid); it=S(sid); items.append(it); pos+=PL(it); ns+=1
         # taglio: l'ultimo pezzo finisce esattamente allo scoccare dell'ora
-        if L-(pos-items[-1][1])<40 and items[-1][3]=='song':   # l'ultimo brano partirebbe per pochi secondi: lo sostituisco con jingle/pubblicità
-            pos-=items.pop()[1]
+        if L-(pos-PL(items[-1]))<40 and items[-1][3]=='song':   # l'ultimo brano partirebbe per pochi secondi: lo sostituisco con jingle/pubblicità
+            pos-=PL(items.pop())
             while pos<L:
-                it=S(rnd.choice(PUBS if L-pos>12 else JING)); items.append(it); pos+=it[1]
+                it=S(rnd.choice(PUBS if L-pos>12 else JING)); items.append(it); pos+=PL(it)
         over=pos-L; last=items[-1]
-        if over>0.01: items[-1]=last+[round(last[1]-over,2)]
+        if over>0.01: items[-1]=last[:4]+[round(PL(last)-over,2)]
         hours.append({'h':h,'t':int(t.timestamp()*1000),'len':int(L),'prog':p,'items':items})
         t=t2
     return {'date':d.isoformat(),'hours':hours}

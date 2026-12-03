@@ -5,7 +5,8 @@
   "kind": "song",
   "dur": 64.28,
   "src": "OGGI GIRO EASY intro 26.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.8
  },
  {
   "id": "s-fango-senza-pieta",
@@ -13,7 +14,8 @@
   "kind": "song",
   "dur": 241.56,
   "src": "Fango senza Pieta.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.9
  },
  {
   "id": "s-kick-up-the-dust",
@@ -21,7 +23,8 @@
   "kind": "song",
   "dur": 231.8,
   "src": "KICK UP THE DUST.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.8
  },
  {
   "id": "s-mud-monster",
@@ -29,7 +32,8 @@
   "kind": "song",
   "dur": 124.76,
   "src": "MUD MONSTER (Uptempo Edit).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.25
  },
  {
   "id": "j-jingle-04-gabbah",
@@ -45,7 +49,8 @@
   "kind": "song",
   "dur": 195.24,
   "src": "enduro is not a crime!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.15
  },
  {
   "id": "s-same-blood",
@@ -53,7 +58,8 @@
   "kind": "song",
   "dur": 243.4,
   "src": "- Same Blood -.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.7
  },
  {
   "id": "p-pub-endurista-semplice-svetlana",
@@ -69,7 +75,8 @@
   "kind": "song",
   "dur": 179.32,
   "src": "CostaVsLinus.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 3.0
  },
  {
   "id": "j-jingle-01-gabbah",
@@ -85,7 +92,8 @@
   "kind": "song",
   "dur": 159.0,
   "src": "THE MUD CRITTER (Enduro Core).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.05
  },
  {
   "id": "s-l-enduro-non-e-reato",
@@ -93,7 +101,8 @@
   "kind": "song",
   "dur": 137.12,
   "src": "l_enduro non e reato.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.3
  },
  {
   "id": "s-ansia-da-colonnina",
@@ -101,7 +110,8 @@
   "kind": "song",
   "dur": 214.88,
   "src": "ANSIA DA COLONNINA V3.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.75
  },
  {
   "id": "j-jingle-09-costa",
@@ -117,7 +127,8 @@
   "kind": "song",
   "dur": 168.8,
   "src": "L’ULTIMO E POI ANDIAMO! (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 3.0
  },
  {
   "id": "s-fibra-coraz-n",
@@ -125,7 +136,8 @@
   "kind": "song",
   "dur": 184.24,
   "src": "Fibra & Corazón.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.1
  },
  {
   "id": "s-leventino-2026",
@@ -133,7 +145,8 @@
   "kind": "song",
   "dur": 354.4,
   "src": "Leventino 2026.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.0
  },
  {
   "id": "s-euro-zero-inferno",
@@ -141,7 +154,8 @@
   "kind": "song",
   "dur": 209.84,
   "src": "EURO ZERO INFERNO.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.25
  },
  {
   "id": "s-suka-suka",
@@ -149,7 +163,8 @@
   "kind": "song",
   "dur": 169.72,
   "src": "SUKA SUKA.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.85
  },
  {
   "id": "s-bosco-veloce-giro-easy-cap-2",
@@ -157,7 +172,8 @@
   "kind": "song",
   "dur": 153.97,
   "src": "Bosco Veloce - Giro Easy Cap. 2.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.4
  },
  {
   "id": "s-non-voglio-tornare",
@@ -165,7 +181,8 @@
   "kind": "song",
   "dur": 199.53,
   "src": "Non Voglio Tornare (Noi Balliamo Ancora).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.45
  },
  {
   "id": "j-jingle-03-chiusura-gabbah",
@@ -189,7 +206,8 @@
   "kind": "song",
   "dur": 257.84,
   "src": "Il Bosco dell_Ignoranza.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.3
  },
  {
   "id": "s-i-re-dell-ignoranza-4x4",
@@ -197,7 +215,8 @@
   "kind": "song",
   "dur": 228.56,
   "src": "I Re dell_Ignoranza 4x4 rednek version5 (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.2
  },
  {
   "id": "s-supereroi-contro-le-gev",
@@ -205,7 +224,8 @@
   "kind": "song",
   "dur": 232.72,
   "src": "Supereroi contro le gev!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.3
  },
  {
   "id": "p-pub-fuck-the-gev-katiusha",
@@ -229,7 +249,8 @@
   "kind": "song",
   "dur": 188.24,
   "src": "EDT BATTLE - SERGIONE VS RENARD (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.05
  },
  {
   "id": "j-jingle-12-gabbah",
@@ -245,7 +266,8 @@
   "kind": "song",
   "dur": 255.96,
   "src": "Gusta ranch FINAL (3).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.65
  },
  {
   "id": "s-gas-a-martello-gusta-ranch-reloaded",
@@ -253,7 +275,8 @@
   "kind": "song",
   "dur": 203.0,
   "src": "Gas a martello - GUSTA RANCH Reloaded.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.3
  },
  {
   "id": "s-ti-fa-male-la-gamba-trial-team-4x4",
@@ -261,7 +284,8 @@
   "kind": "song",
   "dur": 237.2,
   "src": "trial team 4x4  Ti Fa Male La Gamba_ (1) (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.65
  },
  {
   "id": "j-jingle-11-casco",
@@ -277,7 +301,8 @@
   "kind": "song",
   "dur": 179.8,
   "src": "mircoVSmiti.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.3
  },
  {
   "id": "s-purcello-vs-paletta",
@@ -285,7 +310,8 @@
   "kind": "song",
   "dur": 178.6,
   "src": "PurcelloVSPalettafinal.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.8
  },
  {
   "id": "s-palettosky",
@@ -293,7 +319,8 @@
   "kind": "song",
   "dur": 192.28,
   "src": "Palettosky.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.55
  },
  {
   "id": "s-la-ballata-di-paletta",
@@ -301,7 +328,8 @@
   "kind": "song",
   "dur": 210.93,
   "src": "La ballata di paletta.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.3
  },
  {
   "id": "s-giro-easy-motovigna-2026",
@@ -309,7 +337,8 @@
   "kind": "song",
   "dur": 166.41,
   "src": "Giro Easy (Motovigna 2026) (1).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.75
  },
  {
   "id": "s-angelo-potter-ska",
@@ -317,7 +346,8 @@
   "kind": "song",
   "dur": 176.92,
   "src": "Angelo potter SKA.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.05
  },
  {
   "id": "s-angelo-potter",
@@ -325,7 +355,8 @@
   "kind": "song",
   "dur": 193.08,
   "src": "- Angelo potter -.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.1
  },
  {
   "id": "s-angelo",
@@ -333,7 +364,8 @@
   "kind": "song",
   "dur": 171.92,
   "src": "ANGELO.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.05
  },
  {
   "id": "j-jingle-08-tregrazie",
@@ -349,7 +381,8 @@
   "kind": "song",
   "dur": 228.76,
   "src": "PROSECCO E SPRITZ (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 3.0
  },
  {
   "id": "s-caldo-africano",
@@ -357,7 +390,8 @@
   "kind": "song",
   "dur": 197.92,
   "src": "Caldo Africano (Ci Squaglia).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.3
  },
  {
   "id": "s-che-calor",
@@ -365,7 +399,8 @@
   "kind": "song",
   "dur": 202.8,
   "src": "Che Calor.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 3.0
  },
  {
   "id": "p-pub-eau-de-trail-irina",
@@ -389,7 +424,8 @@
   "kind": "song",
   "dur": 172.24,
   "src": "AngeloVSgabbah.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.5
  },
  {
   "id": "j-jingle-02-gabbah",
@@ -405,7 +441,8 @@
   "kind": "song",
   "dur": 219.72,
   "src": "sardo-disco 2026.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.75
  },
  {
   "id": "s-sardegna-mare-i-haos",
@@ -413,7 +450,8 @@
   "kind": "song",
   "dur": 168.4,
   "src": "Sardegna, Mare și Haos.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.9
  },
  {
   "id": "s-edt-manele-3",
@@ -421,7 +459,8 @@
   "kind": "song",
   "dur": 281.92,
   "src": "EDT manele 3.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.2
  },
  {
   "id": "s-mirco-e-gabbah-fest",
@@ -429,7 +468,8 @@
   "kind": "song",
   "dur": 221.92,
   "src": "🏆 MIRCO E GABBAH FEST.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.15
  },
  {
   "id": "s-mirco-e-gabbah-ci-siamo",
@@ -437,7 +477,8 @@
   "kind": "song",
   "dur": 184.28,
   "src": "mirco e gabbah - ci siamo!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.95
  },
  {
   "id": "s-bubi-bubi-dale",
@@ -445,7 +486,8 @@
   "kind": "song",
   "dur": 133.36,
   "src": "Bubi Bubi Dale.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.95
  },
  {
   "id": "s-mami-lo-spritz",
@@ -453,7 +495,8 @@
   "kind": "song",
   "dur": 259.72,
   "src": "Mami lo Spritz!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.9
  },
  {
   "id": "j-jingle-06-katiusha",
@@ -469,7 +512,8 @@
   "kind": "song",
   "dur": 113.2,
   "src": "Brindisi Easy - Giro Easy Cap. 4.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.35
  },
  {
   "id": "s-disgelo-dance",
@@ -477,7 +521,8 @@
   "kind": "song",
   "dur": 186.6,
   "src": "DISGELO DANCE (Il Ballo del Tassello) radio edit (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 3.0
  },
  {
   "id": "s-ciao-bela-sensa-dopie",
@@ -485,7 +530,8 @@
   "kind": "song",
   "dur": 142.52,
   "src": "Ciao Bela (Sensa Dopie).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.1
  },
  {
   "id": "s-edt-manele-4",
@@ -493,7 +539,8 @@
   "kind": "song",
   "dur": 257.84,
   "src": "EDT manele 4.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.3
  },
  {
   "id": "s-giro-easy-extended",
@@ -501,7 +548,8 @@
   "kind": "song",
   "dur": 112.88,
   "src": "GIRO EASY EXTENDED (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.3
  },
  {
   "id": "s-palincana",
@@ -509,7 +557,8 @@
   "kind": "song",
   "dur": 195.0,
   "src": "Palincana.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.1
  },
  {
   "id": "j-jingle-18-deserto-svetlana",
@@ -525,7 +574,8 @@
   "kind": "song",
   "dur": 205.12,
   "src": "FRATTURA EASY!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.0
  },
  {
   "id": "s-da-domani",
@@ -533,7 +583,8 @@
   "kind": "song",
   "dur": 189.72,
   "src": "DA DOMANI V2.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.5
  },
  {
   "id": "s-vai-ciccio",
@@ -541,7 +592,8 @@
   "kind": "song",
   "dur": 184.4,
   "src": "ILGABBAH  -  Vai Ciccio.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.6
  },
  {
   "id": "j-jingle-15-trialteam-gabbah",
@@ -565,7 +617,8 @@
   "kind": "song",
   "dur": 138.96,
   "src": "STAN DEL GABBAH (Sad to Mad).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.9
  },
  {
   "id": "j-jingle-13-gabbah",
@@ -581,7 +634,8 @@
   "kind": "song",
   "dur": 182.56,
   "src": "Marocco Adventure - Dune Run.wav",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.25
  },
  {
   "id": "s-marocco-adventure-benzina-e-kasbah",
@@ -589,7 +643,8 @@
   "kind": "song",
   "dur": 176.36,
   "src": "Marocco Adventure - Benzina e Kasbah.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.85
  },
  {
   "id": "s-la-solitudine-della-t7",
@@ -597,7 +652,8 @@
   "kind": "song",
   "dur": 222.4,
   "src": "La Solitudine (della T7).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 3.0
  },
  {
   "id": "s-camomilla-vibes",
@@ -605,7 +661,8 @@
   "kind": "song",
   "dur": 165.96,
   "src": "Camomilla Vibes (Gabbah Family).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.8
  },
  {
   "id": "j-jingle-05-svetlana",
@@ -621,7 +678,8 @@
   "kind": "song",
   "dur": 183.68,
   "src": "MAMMA HO DETTO NO! (Generazione Social 2026).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.9
  },
  {
   "id": "s-hackerato",
@@ -629,7 +687,8 @@
   "kind": "song",
   "dur": 260.76,
   "src": "Hackerato.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.8
  },
  {
   "id": "s-orto-bio",
@@ -637,7 +696,8 @@
   "kind": "song",
   "dur": 184.48,
   "src": "Orto bio!!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.5
  },
  {
   "id": "s-quanto-costa",
@@ -645,7 +705,8 @@
   "kind": "song",
   "dur": 144.8,
   "src": "QUANTO COSTA,_.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.2
  },
  {
   "id": "s-la-fossa-dell-ippopotamo",
@@ -653,7 +714,8 @@
   "kind": "song",
   "dur": 241.56,
   "src": "La Fossa Dell'Ippopotamo.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.9
  },
  {
   "id": "s-lulu-che-fastidio",
@@ -661,7 +723,8 @@
   "kind": "song",
   "dur": 192.4,
   "src": "Lulu (Che fastidio).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.55
  },
  {
   "id": "s-marocco-adventure-gas-aperto",
@@ -669,7 +732,8 @@
   "kind": "song",
   "dur": 122.4,
   "src": "EP4 Gas Aperto.wav",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.2
  },
  {
   "id": "j-jingle-16-notteignorante-gabbah",
@@ -685,7 +749,8 @@
   "kind": "song",
   "dur": 179.61,
   "src": "VALKYRIE KICK.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.9
  },
  {
   "id": "s-hell-can-wait",
@@ -693,7 +758,8 @@
   "kind": "song",
   "dur": 204.68,
   "src": "HELL CAN WAIT.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.85
  },
  {
   "id": "s-ethereal-hammer",
@@ -701,7 +767,8 @@
   "kind": "song",
   "dur": 118.8,
   "src": "ETHEREAL HAMMER.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.8
  },
  {
   "id": "s-porco-dio",
@@ -709,7 +776,8 @@
   "kind": "song",
   "dur": 167.04,
   "src": "Porco Dio! (2).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.25
  },
  {
   "id": "s-speaker-test",
@@ -717,7 +785,8 @@
   "kind": "song",
   "dur": 119.48,
   "src": "SPEAKER TEST.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.5
  },
  {
   "id": "s-bollo-addio-pieno-porco-dio",
@@ -725,7 +794,8 @@
   "kind": "song",
   "dur": 149.68,
   "src": "BOLLO ADDIO! PIENO_ PORCO DIO! (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.95
  },
  {
   "id": "s-costa-gay",
@@ -733,7 +803,8 @@
   "kind": "song",
   "dur": 220.0,
   "src": "COSTA GAY.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.85
  },
  {
   "id": "s-halloween-trial-team-night",
@@ -741,7 +812,8 @@
   "kind": "song",
   "dur": 194.44,
   "src": "HALLOWEEN (Trial Team Night).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.65
  },
  {
   "id": "j-jingle-17-natale-gabbah",
@@ -757,7 +829,8 @@
   "kind": "song",
   "dur": 196.0,
   "src": "JINGLE BRAP!.mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.15
  },
  {
   "id": "s-all-i-want-for-xmas-is-edt",
@@ -765,7 +838,8 @@
   "kind": "song",
   "dur": 200.32,
   "src": "ALL I WANT FOR XMAS IS EDT (7).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.1
  },
  {
   "id": "s-christmas-madness",
@@ -773,7 +847,8 @@
   "kind": "song",
   "dur": 210.28,
   "src": "christmas madness (1).mp3",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.55
  },
  {
   "id": "s-4x4-festa-rock",
@@ -781,7 +856,8 @@
   "kind": "song",
   "dur": 145.5,
   "src": "4x4 Festa Rock (1).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.8
  },
  {
   "id": "s-4x4-festa-rock-ii",
@@ -789,7 +865,8 @@
   "kind": "song",
   "dur": 160.7,
   "src": "4x4 Festa Rock (2).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.7
  },
  {
   "id": "s-marocco-adventure-hook-sabbia",
@@ -797,7 +874,8 @@
   "kind": "song",
   "dur": 166.7,
   "src": "EP5 Hook Sabbia (1).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.9
  },
  {
   "id": "s-marocco-adventure-sabbia-rock",
@@ -805,7 +883,8 @@
   "kind": "song",
   "dur": 83.6,
   "src": "EP4 Sabbia Rock (2).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.0
  },
  {
   "id": "s-edt-assietta-rock",
@@ -813,7 +892,8 @@
   "kind": "song",
   "dur": 344.4,
   "src": "EDT ASSIETTA ROCK (1).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.7
  },
  {
   "id": "s-edt-assietta-rock-ii",
@@ -821,7 +901,8 @@
   "kind": "song",
   "dur": 239.4,
   "src": "EDT ASSIETTA ROCK (2).m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.0
  },
  {
   "id": "s-edt-assietta-rock-iii",
@@ -829,7 +910,8 @@
   "kind": "song",
   "dur": 161.7,
   "src": "EDT ASSIETTA ROCK.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.55
  },
  {
   "id": "s-notturna",
@@ -837,7 +919,8 @@
   "kind": "song",
   "dur": 212.0,
   "src": "notturna.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.35
  },
  {
   "id": "s-burn-it-down",
@@ -845,7 +928,8 @@
   "kind": "song",
   "dur": 206.5,
   "src": "BURN IT DOWN.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.0
  },
  {
   "id": "s-sergione-day-3",
@@ -853,7 +937,8 @@
   "kind": "song",
   "dur": 133.4,
   "src": "sergione day3.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.0
  },
  {
   "id": "s-vergogna-off",
@@ -861,7 +946,8 @@
   "kind": "song",
   "dur": 170.3,
   "src": "VERGOGNA OFF.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 2.05
  },
  {
   "id": "j-slogan-angelo",
@@ -989,7 +1075,8 @@
   "kind": "song",
   "dur": 150.9,
   "src": "PIENO E VIA!.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.65
  },
  {
   "id": "s-riserva-accesa",
@@ -997,7 +1084,8 @@
   "kind": "song",
   "dur": 128.4,
   "src": "Riserva Accesa.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.0
  },
  {
   "id": "s-sveglia-e-di-ti",
@@ -1005,7 +1093,8 @@
   "kind": "song",
   "dur": 112.5,
   "src": "Sveglia E-DI-TI.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 1.1
  },
  {
   "id": "s-gas-aperto",
@@ -1013,7 +1102,8 @@
   "kind": "song",
   "dur": 101.4,
   "src": "Gas Aperto.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.95
  },
  {
   "id": "s-stadium-hook",
@@ -1021,7 +1111,8 @@
   "kind": "song",
   "dur": 136.9,
   "src": "Stadium Hook.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.95
  },
  {
   "id": "s-rock-2-life",
@@ -1029,6 +1120,7 @@
   "kind": "song",
   "dur": 127.4,
   "src": "rock 2 life.m4a",
-  "xmas": false
+  "xmas": false,
+  "xf": 0.7
  }
 ]

@@ -37,3 +37,28 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
   fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(r=>r&&seen.add(r.name)).catch(()=>{})});
  const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
  setInterval(()=>{if(!document.hidden)poll()},8000);}
+
+/* vocali degli ascoltatori: 10 s registrati qui o nell'app, vanno in onda subito a tutti (musica abbassata) */
+{const VB=$('vocBtn'),VN=$('vocNote');let rec=null,ch=[],tm=null;
+ const mime=window.MediaRecorder?['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'':'';
+ if(VB&&(!window.MediaRecorder||!navigator.mediaDevices)){VB.disabled=true;VN.textContent="Questo browser non registra: usa l'app Radio EDT."}
+ if(VB)VB.onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+  let last=0;try{last=+localStorage.getItem('edtVoc')||0}catch(e){}if(Date.now()-last<300000){VN.textContent='Un vocale ogni 5 minuti: riprova tra poco.';return}
+  const name=($('fName').value||'').trim().slice(0,30);if(!name||!okDed({name,msg:'vocale'})){VN.textContent='Scrivi prima il tuo nome nel campo qui sopra.';return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});ch=[];rec=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:32000}:{});
+   rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+   rec.onstop=async()=>{clearTimeout(tm);st.getTracks().forEach(t=>t.stop());VB.textContent='🎙 Manda un vocale (10 s)';const blob=new Blob(ch,{type:rec.mimeType||mime||'audio/webm'});
+    if(blob.size<3000){VN.textContent='Troppo corto, riprova.';return}
+    const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+    if(b64.length>=200000){VN.textContent='Troppo lungo, riprova.';return}
+    VN.textContent='Invio…';fbx('/vocali.json',{method:'POST',body:JSON.stringify({n:name,a:b64,m:(blob.type||'audio/webm').split(';')[0].slice(0,39),ts:{'.sv':'timestamp'}})})
+     .then(()=>{try{localStorage.setItem('edtVoc',Date.now())}catch(e){}VN.textContent='Inviato! Va in onda subito a tutti quelli che ascoltano.'}).catch(()=>{VN.textContent='Invio non riuscito, riprova.'})};
+   rec.start();VB.textContent='⏹ Sto registrando… tocca per finire';tm=setTimeout(()=>{if(rec.state==='recording')rec.stop()},10000)}catch(e){VN.textContent='Serve il permesso del microfono.'}};
+ const showVoc=n=>{ban.innerHTML='🎙 <b>Vocale in onda da '+escD(String(n).slice(0,30))+'</b>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000)};
+ let since=Date.now()-60000,busyV=false;const seen=new Set(),q=[],intro=new Audio('lib/v-vocale-intro.m4a'),pl=new Audio();
+ const playNext=()=>{if(busyV||!q.length)return;if(!(window.edtOn&&edtOn())){q.length=0;return}const v=q.shift();busyV=true;showVoc(v.n);if(window.edtDuck)edtDuck(0.18);
+  let ok=true;const done=()=>{if(!ok)return;ok=false;busyV=false;if(window.edtDuck)edtDuck(1);setTimeout(playNext,1500)};
+  const go=()=>{intro.onended=null;pl.src='data:'+v.m+';base64,'+v.a;pl.onended=done;pl.onerror=done;pl.play().catch(done)};
+  intro.currentTime=0;intro.onended=go;intro.onerror=go;intro.play().catch(go);setTimeout(()=>{pl.pause();done()},25000)};
+ const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);q.push(v)}playNext()}).catch(()=>{});
+ setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}

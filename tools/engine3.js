@@ -27,17 +27,18 @@ function want(url){if(blobs.has(url))return blobs.get(url).p;const e={url:null,o
 function prune(keep){for(const[u,e]of blobs)if(!keep.includes(u)){if(e.url)URL.revokeObjectURL(e.url);blobs.delete(u)}}
 const srcOf=it=>{const e=blobs.get(urlOf(it));return e&&e.ok?e.url:urlOf(it)};
 const P=[new Audio(),new Audio()];P.forEach(a=>{a.preload='auto'});
+let duck=1;window.edtDuck=k=>{duck=k;P.forEach(a=>{if(!a._fd)a.volume=vol*duck})};window.edtOn=()=>on;
 let lastP='',busy=false,A=0,on=false,ci=-1,vol=1,lastKey='',artP='',retry=null,selH=null;
 const act=()=>P[A],sb=()=>P[1-A];
 function arm(){const n=TL[ci+1];if(!n)return;const b=sb();b.pause();b.src=srcOf(n);b.load();
  const keep=[urlOf(TL[ci]),urlOf(n)];const n2=TL[ci+2];if(n2)keep.push(urlOf(n2));keep.forEach(u=>want(u));prune(keep)}
 async function tune(){clearTimeout(retry);retry=null;busy=true;const now=Date.now();await ensure(now);ci=idxAt(now);if(ci<0){busy=false;fail();return}
- const it=TL[ci],a=act();a.src=srcOf(it);a.volume=vol;const me=ci;
+ const it=TL[ci],a=act();a.src=srcOf(it);a.volume=vol*duck;const me=ci;
  const go=()=>{try{a.currentTime=Math.max(0,(Date.now()-it.st)/1000)}catch(e){}a.play().then(()=>{busy=false;arm()}).catch(err=>{busy=false;if(err&&err.name==='NotAllowedError'){stop();armGesture()}else fail()})};
  a.addEventListener('loadedmetadata',go,{once:true});a.load();setTimeout(()=>{if(on&&busy&&ci===me){busy=false;fail()}},20000)}
 function fail(){if(!on)return;$('nowT').textContent='Segnale perso… riprovo';retry=setTimeout(()=>{retry=null;on&&tune()},5000)}
-function fadeOut(a){if(a.paused||a.ended){a.pause();return}a._fd=true;const v0=a.volume,t0=Date.now();const iv=setInterval(()=>{const k=1-(Date.now()-t0)/2800;if(k<=0||!on){clearInterval(iv);a.pause();a._fd=false;a.volume=vol;return}a.volume=Math.max(0,v0*k)},60)}
-function advance(){if(!on)return;const nIt=TL[ci+1];if(!nIt){tune();return}ci++;const b=sb(),a=act();A=1-A;fadeOut(a);b.volume=vol;
+function fadeOut(a){if(a.paused||a.ended){a.pause();return}a._fd=true;const v0=a.volume,t0=Date.now();const iv=setInterval(()=>{const k=1-(Date.now()-t0)/2800;if(k<=0||!on){clearInterval(iv);a.pause();a._fd=false;a.volume=vol*duck;return}a.volume=Math.max(0,v0*k)},60)}
+function advance(){if(!on)return;const nIt=TL[ci+1];if(!nIt){tune();return}ci++;const b=sb(),a=act();A=1-A;fadeOut(a);b.volume=vol*duck;
  const drift=(Date.now()-nIt.st)/1000;if(drift>3){try{b.currentTime=drift}catch(_){}}
  busy=true;b.play().then(()=>{busy=false;setTimeout(arm,a._fd?3000:0);ensure(Date.now())}).catch(()=>tune())}
 P.forEach(a=>{a.addEventListener('ended',e=>{if(e.target===act())advance()});a.addEventListener('error',e=>{if(e.target===act()&&on){/* pezzo mancante: salto */setTimeout(advance,500)}});
@@ -47,7 +48,7 @@ function ui(){document.body.classList.toggle('isOn',on);$('unit').classList.togg
  for(const k of ['play','cPlay']){const b=$(k);if(b){b.setAttribute('aria-label',lbl);b.querySelector('svg').innerHTML=ico}}}
 function start(){if(on)return;on=true;prime();ui();pres();tune()}
 function stop(){on=false;busy=false;clearTimeout(retry);retry=null;P.forEach(a=>a.pause());prune([]);ui();pres();showBuf()}
-function setVol(v){vol=Math.min(1,Math.max(0,v));P.forEach(a=>a.volume=vol);$('vol').value=vol;if($('cVolN'))$('cVolN').textContent=Math.round(vol*10)}
+function setVol(v){vol=Math.min(1,Math.max(0,v));P.forEach(a=>a.volume=vol*duck);$('vol').value=vol;if($('cVolN'))$('cVolN').textContent=Math.round(vol*10)}
 $('play').addEventListener('click',()=>on?stop():start());
 $('vol').addEventListener('input',e=>setVol(+e.target.value));
 function showBuf(){const b=$('buf');if(!b)return;if(!on){b.textContent='';return}const n=TL[ci+1];const ok=n&&blobs.get(urlOf(n))?.ok;b.textContent=ok?'● scorta per le gallerie pronta':'○ sto preparando la scorta per le gallerie…'}

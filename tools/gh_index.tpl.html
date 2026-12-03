@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 .reacts{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.send.voc{background:#1d1d22;border:2px solid #e0262b;color:#fff}
 .reacts .rnote{flex-basis:100%;text-align:center;color:#9a968e;font-size:12px}
 .reacts span{color:#cfc6b8;font-size:14px;margin-right:4px}
 .reacts button{font-size:26px;line-height:1;background:#1d1d22;border:1px solid #3a3a44;border-radius:999px;padding:9px 14px;cursor:pointer;transition:transform .12s}
@@ -159,6 +160,8 @@ footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
         <label>Pezzo richiesto o dedica<textarea id="fMsg" maxlength="280" required placeholder="Es. Frattura Easy per Mirco, che è in mutua"></textarea></label>
         <button class="send" id="send" type="submit">Manda alla radio</button>
         <span class="note" id="fNote">Le dediche compaiono subito a tutti quelli che ascoltano e le legge Svetlana in onda; le richieste entrano nei prossimi parlati.</span>
+        <button class="send voc" id="vocBtn" type="button">🎙 Manda un vocale (10 s)</button>
+        <span class="note" id="vocNote">Scrivi il nome qui sopra e registra: il vocale va in onda subito a tutti quelli che ascoltano, sopra la musica. Inviandolo accetti che la tua voce venga trasmessa in radio.</span>
       </form>
       <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
     </div>

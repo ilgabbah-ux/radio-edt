@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 .reacts{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.send.voc{background:#1d1d22;border:2px solid #e0262b;color:#fff}
 .reacts .rnote{flex-basis:100%;text-align:center;color:#9a968e;font-size:12px}
 .reacts span{color:#cfc6b8;font-size:14px;margin-right:4px}
 .reacts button{font-size:26px;line-height:1;background:#1d1d22;border:1px solid #3a3a44;border-radius:999px;padding:9px 14px;cursor:pointer;transition:transform .12s}
@@ -181,6 +182,8 @@ body.carMode{overflow:hidden}
         <label>Pezzo richiesto o dedica<textarea id="fMsg" maxlength="280" required placeholder="Es. Frattura Easy per Mirco, che è in mutua"></textarea></label>
         <button class="send" id="send" type="submit">Manda alla radio</button>
         <span class="note" id="fNote">Le dediche compaiono subito a tutti quelli che ascoltano e le legge Svetlana in onda; le richieste entrano nei prossimi parlati.</span>
+        <button class="send voc" id="vocBtn" type="button">🎙 Manda un vocale (10 s)</button>
+        <span class="note" id="vocNote">Scrivi il nome qui sopra e registra: il vocale va in onda subito a tutti quelli che ascoltano, sopra la musica. Inviandolo accetti che la tua voce venga trasmessa in radio.</span>
       </form>
       <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
     </div>
@@ -224,17 +227,18 @@ function want(url){if(blobs.has(url))return blobs.get(url).p;const e={url:null,o
 function prune(keep){for(const[u,e]of blobs)if(!keep.includes(u)){if(e.url)URL.revokeObjectURL(e.url);blobs.delete(u)}}
 const srcOf=it=>{const e=blobs.get(urlOf(it));return e&&e.ok?e.url:urlOf(it)};
 const P=[new Audio(),new Audio()];P.forEach(a=>{a.preload='auto'});
+let duck=1;window.edtDuck=k=>{duck=k;P.forEach(a=>{if(!a._fd)a.volume=vol*duck})};window.edtOn=()=>on;
 let lastP='',busy=false,A=0,on=false,ci=-1,vol=1,lastKey='',artP='',retry=null,selH=null;
 const act=()=>P[A],sb=()=>P[1-A];
 function arm(){const n=TL[ci+1];if(!n)return;const b=sb();b.pause();b.src=srcOf(n);b.load();
  const keep=[urlOf(TL[ci]),urlOf(n)];const n2=TL[ci+2];if(n2)keep.push(urlOf(n2));keep.forEach(u=>want(u));prune(keep)}
 async function tune(){clearTimeout(retry);retry=null;busy=true;const now=Date.now();await ensure(now);ci=idxAt(now);if(ci<0){busy=false;fail();return}
- const it=TL[ci],a=act();a.src=srcOf(it);a.volume=vol;const me=ci;
+ const it=TL[ci],a=act();a.src=srcOf(it);a.volume=vol*duck;const me=ci;
  const go=()=>{try{a.currentTime=Math.max(0,(Date.now()-it.st)/1000)}catch(e){}a.play().then(()=>{busy=false;arm()}).catch(err=>{busy=false;if(err&&err.name==='NotAllowedError'){stop();armGesture()}else fail()})};
  a.addEventListener('loadedmetadata',go,{once:true});a.load();setTimeout(()=>{if(on&&busy&&ci===me){busy=false;fail()}},20000)}
 function fail(){if(!on)return;$('nowT').textContent='Segnale perso… riprovo';retry=setTimeout(()=>{retry=null;on&&tune()},5000)}
-function fadeOut(a){if(a.paused||a.ended){a.pause();return}a._fd=true;const v0=a.volume,t0=Date.now();const iv=setInterval(()=>{const k=1-(Date.now()-t0)/2800;if(k<=0||!on){clearInterval(iv);a.pause();a._fd=false;a.volume=vol;return}a.volume=Math.max(0,v0*k)},60)}
-function advance(){if(!on)return;const nIt=TL[ci+1];if(!nIt){tune();return}ci++;const b=sb(),a=act();A=1-A;fadeOut(a);b.volume=vol;
+function fadeOut(a){if(a.paused||a.ended){a.pause();return}a._fd=true;const v0=a.volume,t0=Date.now();const iv=setInterval(()=>{const k=1-(Date.now()-t0)/2800;if(k<=0||!on){clearInterval(iv);a.pause();a._fd=false;a.volume=vol*duck;return}a.volume=Math.max(0,v0*k)},60)}
+function advance(){if(!on)return;const nIt=TL[ci+1];if(!nIt){tune();return}ci++;const b=sb(),a=act();A=1-A;fadeOut(a);b.volume=vol*duck;
  const drift=(Date.now()-nIt.st)/1000;if(drift>3){try{b.currentTime=drift}catch(_){}}
  busy=true;b.play().then(()=>{busy=false;setTimeout(arm,a._fd?3000:0);ensure(Date.now())}).catch(()=>tune())}
 P.forEach(a=>{a.addEventListener('ended',e=>{if(e.target===act())advance()});a.addEventListener('error',e=>{if(e.target===act()&&on){/* pezzo mancante: salto */setTimeout(advance,500)}});
@@ -244,7 +248,7 @@ function ui(){document.body.classList.toggle('isOn',on);$('unit').classList.togg
  for(const k of ['play','cPlay']){const b=$(k);if(b){b.setAttribute('aria-label',lbl);b.querySelector('svg').innerHTML=ico}}}
 function start(){if(on)return;on=true;prime();ui();pres();tune()}
 function stop(){on=false;busy=false;clearTimeout(retry);retry=null;P.forEach(a=>a.pause());prune([]);ui();pres();showBuf()}
-function setVol(v){vol=Math.min(1,Math.max(0,v));P.forEach(a=>a.volume=vol);$('vol').value=vol;if($('cVolN'))$('cVolN').textContent=Math.round(vol*10)}
+function setVol(v){vol=Math.min(1,Math.max(0,v));P.forEach(a=>a.volume=vol*duck);$('vol').value=vol;if($('cVolN'))$('cVolN').textContent=Math.round(vol*10)}
 $('play').addEventListener('click',()=>on?stop():start());
 $('vol').addEventListener('input',e=>setVol(+e.target.value));
 function showBuf(){const b=$('buf');if(!b)return;if(!on){b.textContent='';return}const n=TL[ci+1];const ok=n&&blobs.get(urlOf(n))?.ok;b.textContent=ok?'● scorta per le gallerie pronta':'○ sto preparando la scorta per le gallerie…'}
@@ -333,8 +337,33 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
  setInterval(()=>{if(!document.hidden)poll()},8000);}
 
+/* vocali degli ascoltatori: 10 s registrati qui o nell'app, vanno in onda subito a tutti (musica abbassata) */
+{const VB=$('vocBtn'),VN=$('vocNote');let rec=null,ch=[],tm=null;
+ const mime=window.MediaRecorder?['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'':'';
+ if(VB&&(!window.MediaRecorder||!navigator.mediaDevices)){VB.disabled=true;VN.textContent="Questo browser non registra: usa l'app Radio EDT."}
+ if(VB)VB.onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+  let last=0;try{last=+localStorage.getItem('edtVoc')||0}catch(e){}if(Date.now()-last<300000){VN.textContent='Un vocale ogni 5 minuti: riprova tra poco.';return}
+  const name=($('fName').value||'').trim().slice(0,30);if(!name||!okDed({name,msg:'vocale'})){VN.textContent='Scrivi prima il tuo nome nel campo qui sopra.';return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});ch=[];rec=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:32000}:{});
+   rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+   rec.onstop=async()=>{clearTimeout(tm);st.getTracks().forEach(t=>t.stop());VB.textContent='🎙 Manda un vocale (10 s)';const blob=new Blob(ch,{type:rec.mimeType||mime||'audio/webm'});
+    if(blob.size<3000){VN.textContent='Troppo corto, riprova.';return}
+    const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+    if(b64.length>=200000){VN.textContent='Troppo lungo, riprova.';return}
+    VN.textContent='Invio…';fbx('/vocali.json',{method:'POST',body:JSON.stringify({n:name,a:b64,m:(blob.type||'audio/webm').split(';')[0].slice(0,39),ts:{'.sv':'timestamp'}})})
+     .then(()=>{try{localStorage.setItem('edtVoc',Date.now())}catch(e){}VN.textContent='Inviato! Va in onda subito a tutti quelli che ascoltano.'}).catch(()=>{VN.textContent='Invio non riuscito, riprova.'})};
+   rec.start();VB.textContent='⏹ Sto registrando… tocca per finire';tm=setTimeout(()=>{if(rec.state==='recording')rec.stop()},10000)}catch(e){VN.textContent='Serve il permesso del microfono.'}};
+ const showVoc=n=>{ban.innerHTML='🎙 <b>Vocale in onda da '+escD(String(n).slice(0,30))+'</b>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000)};
+ let since=Date.now()-60000,busyV=false;const seen=new Set(),q=[],intro=new Audio('lib/v-vocale-intro.m4a'),pl=new Audio();
+ const playNext=()=>{if(busyV||!q.length)return;if(!(window.edtOn&&edtOn())){q.length=0;return}const v=q.shift();busyV=true;showVoc(v.n);if(window.edtDuck)edtDuck(0.18);
+  let ok=true;const done=()=>{if(!ok)return;ok=false;busyV=false;if(window.edtDuck)edtDuck(1);setTimeout(playNext,1500)};
+  const go=()=>{intro.onended=null;pl.src='data:'+v.m+';base64,'+v.a;pl.onended=done;pl.onerror=done;pl.play().catch(done)};
+  intro.currentTime=0;intro.onended=go;intro.onerror=go;intro.play().catch(go);setTimeout(()=>{pl.pause();done()},25000)};
+ const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);q.push(v)}playNext()}).catch(()=>{});
+ setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612031050';let newV=null;
+const VER='202612031128';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

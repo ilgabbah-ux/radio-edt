@@ -46,3 +46,4 @@ Solo il punto 3 (parlati), con 6 slot diversi da quelli rifatti domenica (guarda
 `python3 tools/pulizia.py` toglie TG audio, clip del giorno e palinsesti con più di 14 giorni e i file lib/w non più usati (i testi tg/*.txt restano).
 - Rotazione: NOVITA in palinsesto.py (brani nuovi, peso 3, max 6/giorno; gli altri max 5); togli i brani da NOVITA dopo 3-4 settimane. Dopo aver aggiunto brani lancia `python3 tools/code_brani.py` (calcola la coda per le dissolvenze).
 - Pubblicità in blocchi a :20 (60% delle ore) e :50 (Visionottica), con jingle j-pub-in / j-pub-out se esistono.
+- Spot delle maglie: la copertina è img/song/<id spot>.jpg (640x640, foto della maglia dal sito EDT); per uno spot nuovo di una maglia aggiungi la sua immagine, poi rigenera il palinsesto.

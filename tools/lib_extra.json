@@ -149,5 +149,86 @@
    ]
   ],
   "rotk": 2
+ },
+ {
+  "id": "v-vota",
+  "title": "Vota il pezzo!",
+  "kind": "talk",
+  "dur": 19.9,
+  "prog": "giro",
+  "hour": 10,
+  "at": 1500,
+  "rot": [
+   [
+    "v-vota-1",
+    19.9,
+    "Vota il pezzo! (Costa e Svetlana)"
+   ],
+   [
+    "v-vota-2",
+    17.9,
+    "Vota il pezzo! (Linus e Irina)"
+   ],
+   [
+    "v-vota-3",
+    18.9,
+    "Vota il pezzo! (Gabbah e Katiusha)"
+   ]
+  ],
+  "rotk": 0
+ },
+ {
+  "id": "v-vota",
+  "title": "Vota il pezzo!",
+  "kind": "talk",
+  "dur": 19.9,
+  "prog": "opossum",
+  "hour": 15,
+  "at": 1500,
+  "rot": [
+   [
+    "v-vota-1",
+    19.9,
+    "Vota il pezzo! (Costa e Svetlana)"
+   ],
+   [
+    "v-vota-2",
+    17.9,
+    "Vota il pezzo! (Linus e Irina)"
+   ],
+   [
+    "v-vota-3",
+    18.9,
+    "Vota il pezzo! (Gabbah e Katiusha)"
+   ]
+  ],
+  "rotk": 1
+ },
+ {
+  "id": "v-vota",
+  "title": "Vota il pezzo!",
+  "kind": "talk",
+  "dur": 19.9,
+  "prog": "battle",
+  "hour": 21,
+  "at": 1500,
+  "rot": [
+   [
+    "v-vota-1",
+    19.9,
+    "Vota il pezzo! (Costa e Svetlana)"
+   ],
+   [
+    "v-vota-2",
+    17.9,
+    "Vota il pezzo! (Linus e Irina)"
+   ],
+   [
+    "v-vota-3",
+    18.9,
+    "Vota il pezzo! (Gabbah e Katiusha)"
+   ]
+  ],
+  "rotk": 2
  }
 ]

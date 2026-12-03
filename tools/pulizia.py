@@ -16,4 +16,8 @@ for f in glob.glob(os.path.join(R,'pal','20*.json'))+[os.path.join(R,'tools','cl
     if os.path.exists(f): usati|=set(re.findall(r'lib/w/[^"]+',open(f).read()))
 for f in glob.glob(os.path.join(R,'lib','w','*')):
     if os.path.relpath(f,R) not in usati: os.remove(f); via.append(os.path.relpath(f,R))
+usati_x=set()
+for f in glob.glob(os.path.join(R,'pal','20*.json')): usati_x|=set(re.findall(r'"(x-[^"]+)"',open(f).read()))
+for f in glob.glob(os.path.join(R,'lib','x-*.m4a'))+glob.glob(os.path.join(R,'img','song','x-*.jpg')):
+    if os.path.basename(f).rsplit('.',1)[0].replace('.m4a','') not in usati_x: os.remove(f); via.append(os.path.relpath(f,R))
 print('rimossi',len(via),'file'); [print(' ',v) for v in via]

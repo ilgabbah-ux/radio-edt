@@ -39,6 +39,7 @@ TITLE_RULES = [
 ]
 
 def key_for(iid, title, prog):
+    if iid.startswith('x-'): iid = ORIG.get(iid) or re.sub(r'^x-(tg|giorno|lib-w)-', lambda m: {'tg': 'tg/', 'giorno': 'giorno/', 'lib-w': 'lib/w/'}[m.group(1)], iid) + '.m4a'
     if iid.startswith('tg/'): return 'prog:tg'
     slot = iid
     m = re.match(r'^lib/w/(.+)-\d{4}-\d{2}-\d{2}(-\d+)?\.m4a$', iid)
@@ -57,7 +58,29 @@ def src_of(k):
     p = os.path.join(PROG, k[5:] + '.jpg') if k.startswith('prog:') else os.path.join(RUB, k + '.jpg')
     return p if os.path.exists(p) else None
 
+def flat_id(iid):
+    """L'app Android salva le copertine come cover_<id>.jpg: un id con "/" (tg/..., giorno/..., lib/w/...) non funziona.
+    Questi pezzi vanno in onda con un id senza "/" (x-...) e l'audio copiato in lib/<id>.m4a."""
+    return 'x-' + re.sub(r'\.m4a$', '', iid).replace('/', '-')
+
+def flatten():
+    n = 0
+    for f in sorted(glob.glob(os.path.join(R, 'pal', '20*.json'))):
+        day = json.load(open(f)); ch = False
+        for H in day['hours']:
+            for it in H['items']:
+                if '/' not in it[0]: continue
+                fid = flat_id(it[0]); dst = os.path.join(R, 'lib', fid + '.m4a'); src = os.path.join(R, it[0])
+                if not os.path.exists(dst):
+                    if not os.path.exists(src): continue
+                    shutil.copyfile(src, dst)
+                ORIG[fid] = it[0]; it[0] = fid; ch = True; n += 1
+        if ch: json.dump(day, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return n
+
+ORIG = {}
 def run():
+    nf = flatten()
     want = {}
     for f in sorted(glob.glob(os.path.join(R, 'pal', '20*.json'))):
         for H in json.load(open(f))['hours']:
@@ -80,7 +103,7 @@ def run():
     if os.path.exists(pj):
         pr = json.load(open(pj)); pr['covers'] = covers
         json.dump(pr, open(pj, 'w'), ensure_ascii=False)
-    print('copertine:', len(want), 'pezzi,', len(covers), 'covers')
+    print('copertine:', len(want), 'pezzi,', len(covers), 'covers,', nf, 'id senza /')
 
 if __name__ == '__main__':
     run()

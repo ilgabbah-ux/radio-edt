@@ -85,7 +85,9 @@ def make_day(d, tg=None, recent=None):
         if h==13: spec.append((1800,V('v-pranzo-sfogo-erika',TITLES['v-pranzo-sfogo-erika'])))
         for e in EXTRA:
             if e.get('prog')==p and e.get('hour',h)==h and e.get('days',[d.weekday()]).count(d.weekday()):
-                spec.append((e.get('at',2100),[e['id'],e['dur'],e['title'],e.get('kind','talk')]))
+                if e.get('rot'):   # spot a rotazione: ogni fascia e ogni giorno una versione diversa
+                    r=e['rot'][(d.toordinal()+e.get('rotk',0))%len(e['rot'])]; spec.append((e.get('at',2100),[r[0],r[1],r[2],e.get('kind','talk')]))
+                else: spec.append((e.get('at',2100),[e['id'],e['dur'],e['title'],e.get('kind','talk')]))
         if tg and h in tg: spec.append((1800,tg[h]))
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']

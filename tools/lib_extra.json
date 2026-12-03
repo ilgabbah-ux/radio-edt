@@ -61,7 +61,30 @@
   "dur": 30.93,
   "prog": "sveglia",
   "hour": 8,
-  "at": 3000
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-visionottica",
+    30.93,
+    "Spot – Visionottica Testa"
+   ],
+   [
+    "v-spot-visionottica-2",
+    34.6,
+    "Spot – Visionottica Testa (Il navigatore)"
+   ],
+   [
+    "v-spot-visionottica-3",
+    31.1,
+    "Spot – Visionottica Testa (Occhiali da sole)"
+   ],
+   [
+    "v-spot-visionottica-4",
+    32.1,
+    "Spot – Visionottica Testa (La lavagna del bar)"
+   ]
+  ],
+  "rotk": 0
  },
  {
   "id": "v-spot-visionottica",
@@ -70,7 +93,30 @@
   "dur": 30.93,
   "prog": "pranzo",
   "hour": 13,
-  "at": 3000
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-visionottica",
+    30.93,
+    "Spot – Visionottica Testa"
+   ],
+   [
+    "v-spot-visionottica-2",
+    34.6,
+    "Spot – Visionottica Testa (Il navigatore)"
+   ],
+   [
+    "v-spot-visionottica-3",
+    31.1,
+    "Spot – Visionottica Testa (Occhiali da sole)"
+   ],
+   [
+    "v-spot-visionottica-4",
+    32.1,
+    "Spot – Visionottica Testa (La lavagna del bar)"
+   ]
+  ],
+  "rotk": 1
  },
  {
   "id": "v-spot-visionottica",
@@ -79,6 +125,29 @@
   "dur": 30.93,
   "prog": "aperitivo",
   "hour": 18,
-  "at": 3000
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-visionottica",
+    30.93,
+    "Spot – Visionottica Testa"
+   ],
+   [
+    "v-spot-visionottica-2",
+    34.6,
+    "Spot – Visionottica Testa (Il navigatore)"
+   ],
+   [
+    "v-spot-visionottica-3",
+    31.1,
+    "Spot – Visionottica Testa (Occhiali da sole)"
+   ],
+   [
+    "v-spot-visionottica-4",
+    32.1,
+    "Spot – Visionottica Testa (La lavagna del bar)"
+   ]
+  ],
+  "rotk": 2
  }
 ]

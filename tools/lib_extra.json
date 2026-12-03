@@ -324,5 +324,18 @@
   "prog": "battle",
   "hour": 22,
   "at": 3300
+ },
+ {
+  "id": "v-annuncio-rock",
+  "title": "Tra poco: Rock+",
+  "kind": "talk",
+  "dur": 6.5,
+  "prog": "classifica",
+  "hour": 10,
+  "at": 3300,
+  "days": [
+   5,
+   6
+  ]
  }
 ]

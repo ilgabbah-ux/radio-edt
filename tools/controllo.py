@@ -14,6 +14,9 @@ if len(tg)<4: manca.append('TG del Gabbah alle ore '+', '.join(str(h) for h in (
 if not os.path.exists(os.path.join(R,'tg',d+'.m4a')): manca.append('file tg/'+d+'.m4a')
 clip=[x for h in H.values() for x in h if str(x[0]).startswith('giorno/'+d+'/')]
 mag=[x for x in clip if 'Maggie' in x[2]]; par=[x for x in clip if 'Maggie' not in x[2] and 'dediche' not in x[2].lower()]
+met=[x for x in clip if 'meteo' in x[2].lower()]
+if not met: manca.append('meteo del pilota delle 8:15')
+par=[x for x in par if 'meteo' not in x[2].lower()]
 if len(par)<3: manca.append(f'parlati nuovi del giorno: {len(par)} su 3')
 if dd.weekday()<5:
     vecchie=[x[0] for h in H.values() for x in h if str(x[0]).startswith('v-maggie-')]

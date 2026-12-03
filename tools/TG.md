@@ -41,3 +41,10 @@ Voce Maggie m8F8F2jyrUFZrIlGrm0e (eleven_v4, generations_count 1). Poi, per ognu
 
 ## Pronuncia
 Nei testi per la voce scrivi sempre "E di ti" (mai EDT) e "gev" in minuscolo (mai GEV, altrimenti la legge lettera per lettera; in inglese, es. "Fuck the GEV", scrivi "Fuck the jev").
+
+## Il meteo del pilota (ogni giorno alle 8:15; il venerdì anche alle 18:15 con le previsioni del weekend)
+Cerca sul web il meteo VERO di oggi per Torino e Cuneo (temperature, pioggia/neve, vento; il venerdì sera: sabato e domenica).
+Svetlana (h9lZ6idL2GeKKarend4L, eleven_v4, generations_count 1) legge ~25 secondi: dati veri e poi una battuta da enduristi
+(fango, gomme tassellate, giro easy), mai inventare dati; se non trovi previsioni affidabili salta il meteo.
+`python3 tools/clip.py AAAA-MM-GG 8 15 "Il meteo del pilota" meteo.mp3`
+il venerdì anche `python3 tools/clip.py AAAA-MM-GG 18 15 "Il meteo del weekend" meteo_we.mp3`.

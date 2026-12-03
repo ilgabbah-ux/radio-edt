@@ -1122,5 +1122,21 @@
   "src": "rock 2 life.m4a",
   "xmas": false,
   "xf": 0.7
+ },
+ {
+  "id": "j-pub-in",
+  "title": "Pubblicità",
+  "kind": "jingle",
+  "dur": 6.1,
+  "src": "j-pub-in.m4a",
+  "xmas": false
+ },
+ {
+  "id": "j-pub-out",
+  "title": "Si riparte",
+  "kind": "jingle",
+  "dur": 4.1,
+  "src": "j-pub-out.m4a",
+  "xmas": false
  }
 ]

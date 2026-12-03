@@ -67,7 +67,7 @@ for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
 SONGS=[x['id'] for x in LIB if x['kind']=='song']
 GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|XMAS|INTRO]
-JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id']]
+JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id'] and not x['id'].startswith('j-pub-')]
 SLOG=[x['id'] for x in LIB if x['id'].startswith('j-slogan-')]   # slogan della radio: inizio di ogni ora + metà dei jingle
 PUBS=[x['id'] for x in LIB if x['kind']=='pub']
 def make_day(d, tg=None, recent=None):

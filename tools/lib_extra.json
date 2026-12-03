@@ -230,5 +230,99 @@
    ]
   ],
   "rotk": 2
+ },
+ {
+  "id": "v-annuncio-sveglia",
+  "title": "Tra poco: Sveglia Easy",
+  "kind": "talk",
+  "dur": 7.8,
+  "prog": "notte",
+  "hour": 5,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-giro",
+  "title": "Tra poco: Giro Easy",
+  "kind": "talk",
+  "dur": 7.0,
+  "prog": "sveglia",
+  "hour": 8,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-classifica",
+  "title": "Tra poco: Classifica EDT",
+  "kind": "talk",
+  "dur": 7.1,
+  "prog": "giro",
+  "hour": 9,
+  "at": 3300,
+  "days": [
+   5,
+   6
+  ]
+ },
+ {
+  "id": "v-annuncio-rock",
+  "title": "Tra poco: Rock+",
+  "kind": "talk",
+  "dur": 6.5,
+  "prog": "giro",
+  "hour": 10,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-pranzo",
+  "title": "Tra poco: Pranzo Ignorante",
+  "kind": "talk",
+  "dur": 6.8,
+  "prog": "rock",
+  "hour": 11,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-opossum",
+  "title": "Tra poco: L'Ora degli Opossum",
+  "kind": "talk",
+  "dur": 9.2,
+  "prog": "pranzo",
+  "hour": 13,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-aperitivo",
+  "title": "Tra poco: Aperitivo EDT",
+  "kind": "talk",
+  "dur": 7.8,
+  "prog": "opossum",
+  "hour": 16,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-purcello",
+  "title": "Tra poco: Soccorso Purcello",
+  "kind": "talk",
+  "dur": 7.6,
+  "prog": "aperitivo",
+  "hour": 18,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-battle",
+  "title": "Tra poco: Battle & Festa",
+  "kind": "talk",
+  "dur": 6.8,
+  "prog": "purcello",
+  "hour": 20,
+  "at": 3300
+ },
+ {
+  "id": "v-annuncio-notte",
+  "title": "Tra poco: Notte Ignorante",
+  "kind": "talk",
+  "dur": 9.9,
+  "prog": "battle",
+  "hour": 22,
+  "at": 3300
  }
 ]

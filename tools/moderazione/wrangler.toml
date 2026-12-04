@@ -7,7 +7,7 @@ binding = "AI"
 
 [vars]
 FB_URL = "https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app"
-# segreti (wrangler secret put): FB_SECRET, SALT
+# segreti (wrangler secret put): FB_SECRET, SALT, NTFY_TOPIC (canale ntfy per le notifiche al Gabbah)
 
 [triggers]
 crons = ["17 3 * * 1"]

@@ -28,7 +28,7 @@ export default {
     const old = (await fb.get('moderazione', `&orderBy=%22ts%22&endAt=${Date.now() - 30 * 864e5}`).catch(() => null)) || {};
     for (const k of Object.keys(old)) await fb.del(`moderazione/${k}`).catch(() => { });
   },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const cors = {
       'Access-Control-Allow-Origin': ALLOW_ORIGIN,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -84,6 +84,7 @@ export default {
         if (prova) return out({ ok: true, prova: true });
         await fb.put(`limiti/${u}`, now); await fb.put(`limiti/${ip}`, now);
         await fb.post('richieste', { name, msg, u, ts: { '.sv': 'timestamp' } });
+        ctx.waitUntil(avvisa(env, `💌 Dedica da ${name}`, msg));
         return out({ ok: true });
       }
 
@@ -102,6 +103,7 @@ export default {
         if (prova) return out({ ok: true, prova: true, testo });
         await fb.put(`limiti/${u}`, now); await fb.put(`limiti/${ip}`, now);
         await fb.post('vocali', { n, a, m, u, ts: { '.sv': 'timestamp' } });
+        ctx.waitUntil(avvisa(env, `🎙️ Vocale da ${n}`, testo.trim() || '(vocale senza parole)'));
         return out({ ok: true });
       }
       return out({ ok: false, motivo: 'indirizzo sconosciuto' }, 404);
@@ -110,6 +112,16 @@ export default {
     }
   },
 };
+
+// notifica al Gabbah sul telefono (app ntfy, canale segreto NTFY_TOPIC); se manca il segreto non fa niente
+async function avvisa(env, titolo, testo) {
+  if (!env.NTFY_TOPIC) return;
+  await fetch('https://ntfy.sh/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic: env.NTFY_TOPIC, title: titolo, message: String(testo).slice(0, 400), tags: ['radio'], click: 'https://ilgabbah-ux.github.io/radio-edt/' }),
+  }).catch(() => { });
+}
 
 async function segnala(fb, body, u, ip) {
   const t = body.t === 'vocali' ? 'vocali' : body.t === 'richieste' ? 'richieste' : null;

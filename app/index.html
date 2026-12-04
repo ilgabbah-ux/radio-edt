@@ -7,8 +7,10 @@ img{width:132px;border-radius:28px;box-shadow:0 0 26px rgba(224,38,43,.6)}h1{mar
 a.b{display:block;margin:20px 0 10px;padding:17px;border-radius:14px;background:#e0262b;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
 a.s{color:#ffd600}ol{text-align:left;padding-left:20px;color:#ddd;font-size:14px}small{color:#999}</style></head><body><div class="c">
 <img src="icona.png" alt="Radio EDT"><h1>Radio <b>EDT</b></h1><p>La radio dell'Enduro Drinking Team, anche in macchina e su Android Auto.</p>
-<a class="b" id="dl" href="RadioEDT.apk" download="RadioEDT.apk">⬇ Installa l'app</a>
+<a class="b" id="dl" href="RadioEDT-prova.apk" download="RadioEDT.apk">⬇ Installa l'app</a>
+<small id="ver"></small>
 <ol><li>Tocca <b>Installa l'app</b> e apri il file scaricato.</li><li>Se il telefono lo chiede, consenti l'installazione da questa fonte.</li><li>Tocca <b>Installa</b>: la radio parte da sola. Dopo si aggiorna da sola.</li></ol>
 <small>Solo Android. Su iPhone e PC: <a class="s" href="../">ascolta dal sito</a>.</small></div>
-<script>if(!/Android/i.test(navigator.userAgent)){document.getElementById('dl').textContent='▶ Ascolta dal sito';document.getElementById('dl').href='../';document.getElementById('dl').removeAttribute('download')}</script>
+<script>fetch('latest.json?t='+Date.now()).then(r=>r.json()).then(j=>{const d=document.getElementById('dl');if(/Android/i.test(navigator.userAgent)&&j.apk){d.href='../'+j.apk}document.getElementById('ver').textContent='Versione '+j.name}).catch(()=>{});
+if(!/Android/i.test(navigator.userAgent)){document.getElementById('dl').textContent='▶ Ascolta dal sito';document.getElementById('dl').href='../';document.getElementById('dl').removeAttribute('download')}</script>
 </body></html>

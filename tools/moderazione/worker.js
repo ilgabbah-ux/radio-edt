@@ -1,6 +1,7 @@
 // Radio EDT – controllo automatico di vocali e dediche (Cloudflare Worker + Workers AI)
 // POST /vocale  {n, a(base64), m, u}   → trascrive, controlla, se ok lo scrive in /vocali
-// POST /dedica  {name, msg, u}         → controlla, se ok la scrive in /richieste
+// POST /dedica  {name, msg, u, brano?} → controlla, se ok la scrive in /richieste; con brano prenota la canzone (vedi prenota)
+// GET  /onda?d=AAAA-MM-GG             → canzoni richieste già prenotate quel giorno (sito e app le mettono al posto dei pezzi previsti)
 // POST /segnala {t:'vocali'|'richieste', id, u} → 2 segnalazioni da persone diverse = tolto + mittente bloccato
 // Livello scelto dal Gabbah (A): parolacce e bestemmie passano; si bloccano insulti pesanti
 // a persone, razzismo/odio, contenuti sessuali, minacce, dati personali, pubblicità/link.
@@ -25,13 +26,16 @@ export default {
   async scheduled(ev, env) {
     const fb = new FB(env);
     await fb.del('limiti').catch(() => { });
+    await fb.del('onda_u').catch(() => { });
+    const ond = (await fb.get('onda', '&shallow=true').catch(() => null)) || {};
+    for (const k of Object.keys(ond)) if (k < giorno(Date.now() - 3 * 864e5)) await fb.del(`onda/${k}`).catch(() => { });
     const old = (await fb.get('moderazione', `&orderBy=%22ts%22&endAt=${Date.now() - 30 * 864e5}`).catch(() => null)) || {};
     for (const k of Object.keys(old)) await fb.del(`moderazione/${k}`).catch(() => { });
   },
   async fetch(req, env, ctx) {
     const cors = {
       'Access-Control-Allow-Origin': ALLOW_ORIGIN,
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -51,6 +55,19 @@ export default {
       }
       r.bloccati_totali = Object.keys(((await fb.get('bloccati/u', '&shallow=true')) || {})).length;
       return out(r);
+    }
+    if (req.method === 'GET' && url.pathname === '/onda') {
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('d') || '') ? url.searchParams.get('d') : giorno(Date.now());
+      const ck = new Request(`https://cache.radio-edt/onda/${d}`), cache = caches.default;
+      let hit = await cache.match(ck);
+      if (!hit) {
+        const raw = (await new FB(env).get(`onda/${d}`).catch(() => null)) || {};
+        const pub = {};   // solo quello che serve per suonare: niente id utente
+        for (const [k, v] of Object.entries(raw)) pub[k] = { t: v.t, i: v.i, n: v.n, items: v.items };
+        hit = new Response(JSON.stringify(pub), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=15' } });
+        ctx.waitUntil(cache.put(ck, hit.clone()));
+      }
+      return new Response(hit.body, { headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     }
     if (req.method !== 'POST') return out({ ok: false, motivo: 'solo POST' }, 405);
 
@@ -75,17 +92,29 @@ export default {
       if (now - last < 60_000) return out({ ok: false, motivo: 'Aspetta un minuto prima di mandarne un altro.' });
 
       if (url.pathname === '/dedica') {
-        const name = clean(body.name, 40), msg = clean(body.msg, 280);
+        const name = clean(body.name, 40), brano = String(body.brano || '').replace(/[^a-z0-9-]/gi, '').slice(0, 80);
+        let msg = clean(body.msg, 280);
+        let B = null;
+        if (brano) {
+          B = ((await pagina(ctx, 'pal/brani.json'))?.brani || []).find(b => b.id === brano);
+          if (!B) return out({ ok: false, motivo: 'Questo pezzo non si può chiedere.' });
+          if (!msg) msg = '🎵 ' + B.title;
+        }
         if (!name || !msg) return out({ ok: false, motivo: 'Scrivi nome e messaggio.' });
         if (/(https?:|www\.|\.(com|it|net|org)\b|@)/i.test(name + ' ' + msg)) return out({ ok: false, motivo: 'Niente link o contatti, grazie.' });
         const v = await giudica(env, `Nome: ${name}\nDedica: ${msg}`);
         await fb.log({ tipo: 'dedica', nome: name, testo: msg, ok: v.ok, motivo: v.motivo || '', u, ip });
         if (!v.ok) return out({ ok: false, motivo: 'Dedica non accettata: ' + v.motivo });
-        if (prova) return out({ ok: true, prova: true });
+        let P = null;
+        if (B) {
+          P = await prenota(fb, ctx, B, name, u, ip, now, prova);
+          if (P.errore) return out({ ok: false, motivo: P.errore });
+        }
+        if (prova) return out({ ok: true, prova: true, st: P?.st });
         await fb.put(`limiti/${u}`, now); await fb.put(`limiti/${ip}`, now);
-        await fb.post('richieste', { name, msg, u, ts: { '.sv': 'timestamp' } });
-        ctx.waitUntil(avvisa(env, `💌 Dedica da ${name}`, msg));
-        return out({ ok: true });
+        await fb.post('richieste', { name, msg: B && !msg.startsWith('🎵') ? `🎵 ${B.title} · ${msg}` : msg, u, ts: { '.sv': 'timestamp' } });
+        ctx.waitUntil(avvisa(env, `💌 Dedica da ${name}`, (B ? `🎵 ${B.title} alle ${ora(P.st)} · ` : '') + msg));
+        return out({ ok: true, st: P?.st, ora: P ? ora(P.st) : undefined });
       }
 
       if (url.pathname === '/vocale') {
@@ -166,6 +195,76 @@ async function giudica(env, testo) {
     v = JSON.parse(j[0]);
   }
   return v.ok === true ? { ok: true } : { ok: false, motivo: String(v.motivo || 'contenuto non adatto').slice(0, 120) };
+}
+
+// ---------- canzone su richiesta ----------
+const SITO = 'https://ilgabbah-ux.github.io/radio-edt/';
+const JINGLE = ['j-su-richiesta', 4.78, 'Su richiesta degli ascoltatori', 'jingle'];
+const SLOGAN = ['j-slogan-gabbah', 6.3, 'Radio EDT – lo slogan', 'jingle'], STACCO = ['j-jingle-14-svetlana', 8.5, 'Radio EDT', 'jingle'];
+const MIN_ANTICIPO = 4 * 60e3, MAX_ANTICIPO = 35 * 60e3, MAX_ORA = 3;
+const giorno = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(ms);
+const ora = ms => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(ms);
+const isNotte = h => h < 6 || h === 23;
+
+async function pagina(ctx, path) {
+  const r = await fetch(SITO + path + '?t=' + Math.floor(Date.now() / 60e3), { cf: { cacheTtl: 60 } });
+  return r.ok ? r.json() : null;
+}
+
+/** Trova il primo posto adatto tra 4 e 30 minuti: uno o due pezzi di fila (canzoni/jingle) che durano quanto
+ *  jingle + canzone richiesta (al massimo 40 s in meno: la canzone sfuma prima; o fino a ~14 s in più: coperti da slogan/stacco).
+ *  L'ora resta esatta perché il nuovo blocco dura al millisecondo come i pezzi che sostituisce. */
+async function prenota(fb, ctx, B, name, u, ip, now, prova) {
+  const d = giorno(now);
+  if (!prova) {
+    const gia = await fb.get(`onda_u/${d}/${u}`).catch(() => null) || await fb.get(`onda_u/${d}/${ip}`).catch(() => null);
+    if (gia) return { errore: 'Oggi hai già chiesto una canzone: domani puoi chiederne un\'altra!' };
+  }
+  const days = [d]; if (giorno(now + MAX_ANTICIPO) !== d) days.push(giorno(now + MAX_ANTICIPO));
+  let best = null;
+  for (const dd of days) {
+    const pal = await pagina(ctx, `pal/${dd}.json`); if (!pal || pal.date !== dd) continue;
+    const prese = Object.values((await fb.get(`onda/${dd}`).catch(() => null)) || {});
+    for (const H of pal.hours) {
+      if (H.t + H.len * 1000 < now + MIN_ANTICIPO || H.t > now + MAX_ANTICIPO) continue;
+      if (B.notte && !isNotte(H.h)) continue;
+      const qui = prese.filter(p => p.t === H.t);
+      if (qui.length >= MAX_ORA) continue;
+      const occ = new Set(); qui.forEach(p => { for (let k = p.i; k < p.i + p.n; k++) occ.add(k) });
+      const st = []; let t = H.t;
+      H.items.forEach(it => { st.push(t); t += (it.length > 4 ? it[4] : it[1]) * 1000 });
+      // la stessa canzone non passa due volte a meno di 20 minuti (né in scaletta né già richiesta)
+      const vicini = H.items.map((it, k) => it[0] === B.id ? st[k] : null).filter(x => x !== null).concat(prese.filter(p => p.brano === B.id).map(p => p.st));
+      for (let i = 0; i < H.items.length - 1; i++) {
+        if (st[i] < now + MIN_ANTICIPO || st[i] > now + MAX_ANTICIPO) continue;
+        if (vicini.some(x => Math.abs(x - st[i]) < 20 * 60e3)) continue;
+        for (let n = 1; n <= 3 && i + n < H.items.length; n++) {   // mai l'ultimo pezzo dell'ora
+          const span = H.items.slice(i, i + n);
+          if (!span.some(it => it[3] === 'song') || span.some(it => !['song', 'jingle'].includes(it[3]))) continue;
+          if (span.some((_, k) => occ.has(i + k))) continue;
+          const D = (st[i + n] - st[i]) / 1000, r = D - JINGLE[1] - B.cut;
+          if (r < -40 || r > SLOGAN[1] + STACCO[1] - 0.5) continue;
+          const score = Math.abs(r) + (st[i] - now) / 60e3 * 0.8;
+          if (!best || score < best.score) best = { score, dd, t: H.t, i, n, D, r, st: st[i] };
+        }
+      }
+    }
+  }
+  if (!best) return { errore: 'La scaletta dei prossimi 35 minuti è piena: riprova tra un po\'!' + (B.notte ? ' (Questo pezzo passa solo di notte, dalle 23 alle 6.)' : '') };
+  const titolo = `${B.title} · richiesta da ${name}`.slice(0, 120);
+  const items = [JINGLE.slice()];
+  if (best.r <= 1.5) items.push([B.id, B.dur, titolo, 'song', Math.round((best.D - JINGLE[1]) * 1000) / 1000]);
+  else {
+    items.push([B.id, B.dur, titolo, 'song', B.cut]);
+    if (best.r > STACCO[1]) items.push(SLOGAN.slice(), STACCO.slice()); else items.push((best.r > SLOGAN[1] ? STACCO : SLOGAN).slice());
+  }
+  // l'ultimo pezzo del blocco chiude esatto sul pezzo successivo
+  const somma = items.slice(0, -1).reduce((a, it) => a + (it.length > 4 ? it[4] : it[1]), 0);
+  items[items.length - 1][4] = Math.round((best.D - somma) * 1000) / 1000;
+  if (prova) return { st: best.st };
+  await fb.post(`onda/${best.dd}`, { t: best.t, i: best.i, n: best.n, items, brano: B.id, nome: name, u, st: best.st, ts: { '.sv': 'timestamp' } });
+  await fb.put(`onda_u/${d}/${u}`, best.st); await fb.put(`onda_u/${d}/${ip}`, best.st);
+  return { st: best.st };
 }
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);

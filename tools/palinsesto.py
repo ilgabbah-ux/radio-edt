@@ -223,3 +223,4 @@ if __name__=='__main__':
     json.dump({'programs':PROG,'covers':COV,'from':frm.isoformat(),'days':n},open(os.path.join(out,'programmi.json'),'w'),ensure_ascii=False)
     print('ok',frm,n)
     import importlib.util as _u, os as _o; _s=_u.spec_from_file_location('copertine', _o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'copertine.py')); _m=_u.module_from_spec(_s); _s.loader.exec_module(_m); _m.run()   # copertine dedicate
+    import subprocess as _sp, sys as _sy; _sp.run([_sy.executable, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'brani.py')])   # elenco brani per le richieste

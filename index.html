@@ -107,7 +107,7 @@ input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focu
 .msgs b{display:block}.msgs small{color:var(--mut)}
 .note{font-size:14px;color:var(--mut)}
 footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
-.vbox{grid-column:1/-1;order:-1;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 8px 20px rgba(0,0,0,.5)}.vbox iframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border:0}.vtag{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.05em}.vbox:fullscreen{border-radius:0;cursor:zoom-out}#vcMode{background:#1b1b20;color:#f1efe9;border:1px solid #444;border-radius:6px;padding:2px 4px;font:inherit}
+.vbox{grid-column:1/-1;order:-1;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 8px 20px rgba(0,0,0,.5)}.vbox iframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border:0}.vtag{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.05em}.vyt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--red);text-decoration:none;cursor:pointer;z-index:2}.vyt:hover{background:var(--red)}.vbox:fullscreen{border-radius:0;cursor:zoom-out}#vcMode{background:#1b1b20;color:#f1efe9;border:1px solid #444;border-radius:6px;padding:2px 4px;font:inherit}
 @media(max-width:700px){.unit{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between}.req{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.unit{grid-template-columns:minmax(0,1fr)}.cover{display:none}}
 .sup{display:grid;grid-template-columns:1fr 1fr;gap:12px}.supB{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;text-decoration:none;color:#fff;font:700 17px Inter,sans-serif}.supB small{font-weight:400;font-size:13px;opacity:.85}.beer{background:linear-gradient(135deg,#f5a623,#d9822b)}.shop{background:linear-gradient(135deg,#2b2b33,#1b1b20);border:1px solid #3a3a42}@media(max-width:600px){.sup{grid-template-columns:1fr}}
@@ -145,7 +145,7 @@ body.carMode{overflow:hidden}
 <main class="wrap">
   <section class="unit" id="unit" aria-label="Lettore Radio EDT">
     <img class="cover" id="cover" src="img/prog/sveglia.jpg" alt="">
-    <div class="vbox" id="vbox" hidden title="Tocca per lo schermo intero"><div id="vplayer"></div><span class="vtag">▶ VIDEOCLIP</span></div>
+    <div class="vbox" id="vbox" hidden title="Tocca per lo schermo intero"><div id="vplayer"></div><span class="vtag">▶ VIDEOCLIP</span><a class="vyt" id="vyt" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ Guarda su YouTube</a></div>
     <div>
       <div class="lcd" aria-live="polite">
         <div class="row"><span id="hourLbl">RADIO EDT</span><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span id="clock">--:--</span></div>
@@ -328,10 +328,10 @@ function vcHide(){$('vbox').hidden=true;if(document.fullscreenElement===$('vbox'
 function vcSync(){const c=on&&ci>=0?TL[ci]:TL[idxAt(Date.now())],v=c&&VC[c.id];const key=v?c.st+':'+v.yt:null;
  if(!v||!vcNet()||document.hidden||key===vcDone){if(vcCur||!$('vbox').hidden)vcHide();return}
  const a=act();const el=(a&&!a.paused&&a.currentTime>0?a.currentTime:(Date.now()-c.st)/1000)+(v.off||0);
- $('vbox').hidden=false;ytLoad();if(!ytReady)return;
+ $('vbox').hidden=false;$('vyt').href='https://www.youtube.com/watch?v='+v.yt;ytLoad();if(!ytReady)return;
  if(vcCur!==key){vcCur=key;try{yt.mute();VF.reset();yt.loadVideoById({videoId:v.yt,startSeconds:Math.max(0,el+VF.lag())})}catch(e){}return}
  try{VF.fix(yt,el)}catch(e){}}
-$('vbox').addEventListener('click',()=>{const b=$('vbox');if(document.fullscreenElement)document.exitFullscreen?.();else b.requestFullscreen?.().catch(()=>{})});
+$('vyt').addEventListener('click',e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen?.()});$('vbox').addEventListener('click',()=>{const b=$('vbox');if(document.fullscreenElement)document.exitFullscreen?.();else b.requestFullscreen?.().catch(()=>{})});
 setInterval(vcSync,250);
 setVol(1);ui();setInterval(tick,1000);ensure(Date.now()).then(()=>{tick();start()});
 
@@ -441,7 +441,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612032205';let newV=null;
+const VER='202612041520';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

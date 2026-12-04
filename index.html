@@ -131,7 +131,7 @@ footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
 @media (orientation:landscape) and (max-height:520px){.car{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}.car .cTop{grid-column:1/-1}.car .cBtns{margin:0;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.car #cPlay{grid-column:1/-1;grid-row:1}.car #cDn,.car #cUp{grid-row:2}.car button{min-height:0}.car .cNow{font-size:clamp(28px,6vw,48px);-webkit-line-clamp:2}}
 body.carMode{overflow:hidden}
 .carBtn{white-space:nowrap}.ctl{flex-wrap:wrap}.dedBtn{background:#e2553f;border-color:#e2553f;color:#fff;text-decoration:none;justify-content:center}@media(max-width:700px){.dedBtn{flex:1 1 100%;order:9}}html{scroll-behavior:smooth}@media(max-width:480px){.vol{display:none}}
-.sched li .k{white-space:nowrap}</style>
+.sched li .k{white-space:nowrap}.segn{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;font:inherit;font-size:.72rem;padding:2px 8px;margin-left:6px;cursor:pointer}.segn:disabled{opacity:.6;cursor:default}#ban .segn,.ri .segn{color:inherit;border-color:currentColor}</style>
 </head>
 <body>
 <header class="hero">
@@ -196,9 +196,9 @@ body.carMode{overflow:hidden}
         <label>Il tuo nome<input type="text" id="fName" maxlength="40" autocomplete="nickname" required></label>
         <label>Pezzo richiesto o dedica<textarea id="fMsg" maxlength="280" required placeholder="Es. Frattura Easy per Mirco, che è in mutua"></textarea></label>
         <button class="send" id="send" type="submit">Manda alla radio</button>
-        <span class="note" id="fNote">Le dediche compaiono subito a tutti quelli che ascoltano e le legge Svetlana in onda; le richieste entrano nei prossimi parlati.</span>
+        <span class="note" id="fNote">Le dediche passano un controllo automatico, poi compaiono a tutti quelli che ascoltano e le legge Svetlana in onda. Se vedi qualcosa di offensivo, tocca ⚑ Segnala.</span>
         <button class="send voc" id="vocBtn" type="button">🎙 Manda un vocale (10 s)</button>
-        <span class="note" id="vocNote">Scrivi il nome qui sopra e registra: il vocale va in onda subito a tutti quelli che ascoltano, sopra la musica. Inviandolo accetti che la tua voce venga trasmessa in radio.</span>
+        <span class="note" id="vocNote">Scrivi il nome qui sopra e registra: dopo un controllo automatico il vocale va in onda a tutti quelli che ascoltano, sopra la musica. Inviandolo accetti che la tua voce venga trasmessa in radio.</span>
       </form>
       <div><ul class="msgs" id="msgs"><li class="note">Caricamento richieste…</li></ul></div>
     </div>
@@ -346,6 +346,13 @@ setInterval(refreshDays,600000);
 const FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app';
 let myId='';try{myId=localStorage.getItem('edtId')||'';if(!myId){myId='l'+Math.random().toString(36).slice(2,12);localStorage.setItem('edtId',myId)}}catch(e){myId='l'+Math.random().toString(36).slice(2,12)}
 const fbx=(p,o)=>fetch(FB+p,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+/* invii e segnalazioni passano dal controllo automatico (Cloudflare): niente va in onda senza */
+const MOD='https://radio-edt-moderazione.radio-edt.workers.dev';
+const modx=(p,b)=>fetch(MOD+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,u:myId})}).then(r=>r.json()).catch(()=>({ok:false,motivo:'Non sono riuscito a mandarlo, riprova.'}));
+const segnalati=(()=>{try{return new Set(JSON.parse(localStorage.getItem('edtSegn')||'[]'))}catch(e){return new Set()}})();
+window.edtSegnala=(t,id,el)=>{if(!id||segnalati.has(t+id))return;segnalati.add(t+id);try{localStorage.setItem('edtSegn',JSON.stringify([...segnalati].slice(-200)))}catch(e){}
+ if(el){el.textContent='Segnalato, grazie';el.disabled=true}modx('/segnala',{t,id}).then(r=>{if(r&&r.tolto&&t==='richieste')loadReq()})};
+const segBtn=(t,id)=>id?`<button class="segn" type="button" onclick="edtSegnala('${t}','${String(id).replace(/[^\w-]/g,'')}',this)">${segnalati.has(t+id)?'Segnalato':'⚑ Segnala'}</button>`:'';
 const stamp=()=>{try{const f=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).format(new Date());fetch(FB+'/ascolti/'+f.slice(0,10)+'/'+myId+'/h'+f.slice(11,13)+'.json',{method:'PUT',body:'"w"'}).catch(()=>{})}catch(e){}};
 presFn=()=>{const u='/presence/'+myId+'.json';if(on)stamp();(on?fbx(u,{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'}})}):fbx(u,{method:'DELETE'})).then(count).catch(()=>{})};
 function count(){fbx('/presence.json').then(d=>{const lim=Date.now()-150000;const n=Object.values(d||{}).filter(v=>v&&v.t>lim).length;
@@ -357,19 +364,19 @@ try{const n=localStorage.getItem('edtName');if(n)$('fName').value=n}catch(e){}
 const BAD=/\b(negr[oaie]|frocio|froci|ricchion[ei]|terrone|zingar[oaie])\b/i;
 const weirdTok=w=>{w=w.toLowerCase().replace(/[^a-zàèéìòù]/g,'');if(w.length<4)return false;return /[jkwxy]/.test(w)||/q(?!u)/.test(w)||/[^aeiouàèéìòù]{4,}/.test(w)||/([^aeiou])\1[^aeiouàèéìòù]/.test(w)};
 const okDed=d=>{if(!d||!d.msg||!d.name)return false;const t=d.name+' '+d.msg;if(/https?:|www\.|\.(com|it|net|org|ru)\b/i.test(t)||BAD.test(t))return false;const toks=t.split(/\s+/).filter(x=>x.replace(/[^a-zA-Zàèéìòù]/g,'').length>=4);return !(toks.length&&toks.every(weirdTok))};
-function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=30').then(d=>{const a=Object.values(d||{}).filter(okDed).sort((x,y)=>(y.ts||0)-(x.ts||0));
+function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=30').then(d=>{const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(v=>okDed(v)&&!segnalati.has('richieste'+v._id)).sort((x,y)=>(y.ts||0)-(x.ts||0));
  if(!a.length){list.innerHTML='<li class="note">Ancora nessuna richiesta: sii il primo.</li>';return}
- list.innerHTML=a.map(v=>{const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small></li>`}).join('')})
+ list.innerHTML=a.map(v=>{const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small> ${segBtn('richieste',v._id)}</li>`}).join('')})
  .catch(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ora, riprova tra poco.</li>'})}
 let lastDed=0;const ban=document.createElement('div');ban.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9999;max-width:min(560px,92vw);background:#e0262bf2;color:#fff;padding:12px 18px;border-radius:14px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px #0008;transition:transform .35s;cursor:pointer';ban.onclick=()=>ban.style.transform='translate(-50%,-140%)';document.body.appendChild(ban);
 const escD=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function showDed(d){ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160));ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
-function checkNew(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=5').then(d=>{const a=Object.values(d||{}).filter(x=>x&&x.ts).sort((x,y)=>x.ts-y.ts);if(!a.length)return;const nw=lastDed?a.filter(x=>x.ts>lastDed):[];lastDed=Math.max(lastDed,a[a.length-1].ts);nw.filter(okDed).forEach((x,i)=>setTimeout(()=>showDed(x),i*9000));if(nw.length)loadReq()}).catch(()=>{})}
+function showDed(d){ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160))+' '+segBtn('richieste',d._id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
+function checkNew(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=5').then(d=>{const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(x=>x&&x.ts).sort((x,y)=>x.ts-y.ts);if(!a.length)return;const nw=lastDed?a.filter(x=>x.ts>lastDed):[];lastDed=Math.max(lastDed,a[a.length-1].ts);nw.filter(okDed).forEach((x,i)=>setTimeout(()=>showDed(x),i*9000));if(nw.length)loadReq()}).catch(()=>{})}
 loadReq();setInterval(loadReq,60000);checkNew();setInterval(checkNew,20000);
 form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').value.trim().slice(0,40),msg=$('fMsg').value.trim().slice(0,280);if(!name||!msg)return;try{const l=+localStorage.getItem('edtLast')||0;if(Date.now()-l<60000){note.textContent='Aspetta un minuto prima di mandarne un\'altra.';return}localStorage.setItem('edtLast',Date.now())}catch(e){}if(!okDed({name,msg})){note.textContent='Messaggio non valido (niente link o lettere a caso).';return}send.disabled=true;
  try{localStorage.setItem('edtName',name)}catch(e){}
- fbx('/richieste.json',{method:'POST',body:JSON.stringify({name,msg,ts:{'.sv':'timestamp'}})}).then(()=>{$('fMsg').value='';note.textContent='Mandata! Grazie.';loadReq()})
- .catch(()=>{note.textContent='Non sono riuscito a mandarla, riprova.'}).finally(()=>{send.disabled=false})});
+ note.textContent='Controllo e invio…';modx('/dedica',{name,msg}).then(r=>{if(r.ok){$('fMsg').value='';note.textContent='Mandata! Grazie.';loadReq()}else note.textContent=r.motivo||'Non accettata.'})
+ .finally(()=>{send.disabled=false})});
 
 /* banner "Installa l'app" per chi apre il sito da Android */
 try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.getItem('appBannerX')){const d=document.createElement('div');d.id='appBanner';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #e0262b;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);color:#fff;font:600 14px system-ui';d.innerHTML='<img src="app/icona.png" style="width:40px;height:40px;border-radius:10px"><span style="flex:1">Radio EDT anche in macchina: installa l’app</span><a href="app/" style="background:#e0262b;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none">Installa</a><button aria-label="Chiudi" style="background:none;border:0;color:#999;font-size:20px">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('appBannerX','1')}catch(e){}};document.body.appendChild(d)}}catch(e){}
@@ -395,16 +402,16 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
     if(blob.size<3000){VN.textContent='Troppo corto, riprova.';return}
     const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
     if(b64.length>=200000){VN.textContent='Troppo lungo, riprova.';return}
-    VN.textContent='Invio…';fbx('/vocali.json',{method:'POST',body:JSON.stringify({n:name,a:b64,m:(blob.type||'audio/webm').split(';')[0].slice(0,39),ts:{'.sv':'timestamp'}})})
-     .then(()=>{try{localStorage.setItem('edtVoc',Date.now())}catch(e){}VN.textContent='Inviato! Va in onda subito a tutti quelli che ascoltano.'}).catch(()=>{VN.textContent='Invio non riuscito, riprova.'})};
+    VN.textContent='Controllo automatico in corso…';modx('/vocale',{n:name,a:b64,m:(blob.type||'audio/webm').split(';')[0].slice(0,39)})
+     .then(r=>{if(r.ok){try{localStorage.setItem('edtVoc',Date.now())}catch(e){}VN.textContent='Inviato! Va in onda tra pochi secondi a tutti quelli che ascoltano.'}else VN.textContent=r.motivo||'Vocale non accettato.'})};
    rec.start();VB.textContent='⏹ Sto registrando… tocca per finire';tm=setTimeout(()=>{if(rec.state==='recording')rec.stop()},10000)}catch(e){if(window.edtDuck)edtDuck(1);VN.textContent='Serve il permesso del microfono.'}};
- const showVoc=n=>{ban.innerHTML='🎙 <b>Vocale in onda da '+escD(String(n).slice(0,30))+'</b>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000)};
+ const showVoc=(n,id)=>{ban.innerHTML='🎙 <b>Vocale in onda da '+escD(String(n).slice(0,30))+'</b> '+segBtn('vocali',id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000)};
  let since=Date.now()-60000,busyV=false;const seen=new Set(),q=[],intro=new Audio('lib/v-vocale-intro.m4a'),pl=new Audio();
- const playNext=()=>{if(busyV||!q.length)return;if(!(window.edtOn&&edtOn())){q.length=0;return}const v=q.shift();busyV=true;showVoc(v.n);if(window.edtDuck)edtDuck(0.18);
+ const playNext=()=>{if(busyV||!q.length)return;if(!(window.edtOn&&edtOn())){q.length=0;return}const v=q.shift();busyV=true;showVoc(v.n,v._id);if(window.edtDuck)edtDuck(0.18);
   let ok=true;const done=()=>{if(!ok)return;ok=false;busyV=false;if(window.edtDuck)edtDuck(1);setTimeout(playNext,1500)};
   const go=()=>{intro.onended=null;pl.src='data:'+v.m+';base64,'+v.a;pl.onended=done;pl.onerror=done;pl.play().catch(done)};
   intro.currentTime=0;intro.onended=go;intro.onerror=go;intro.play().catch(go);setTimeout(()=>{pl.pause();done()},25000)};
- const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);q.push(v)}playNext()}).catch(()=>{});
+ const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);if(segnalati.has('vocali'+id))continue;q.push({...v,_id:id})}playNext()}).catch(()=>{});
  setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
 
 /* Riascolta: ultimo TG, Classifica del weekend, ultimi vocali (la diretta si zittisce mentre riascolti) */
@@ -420,8 +427,8 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
   const c=await fetch('tools/classifica.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
   if(c&&c.items)row('La Classifica EDT','del weekend · dal 5° al 1°',c.items.map(i=>String(i[0]).startsWith('lib/')?i[0]:'lib/'+i[0]+'.m4a'));
   const v=await fbx('/vocali.json?orderBy=%22ts%22&limitToLast=6').catch(()=>null);
-  Object.values(v||{}).filter(x=>x&&x.a&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})).sort((a,b)=>b.ts-a.ts).slice(0,5)
-   .forEach(x=>row('🎙 Vocale di '+String(x.n).slice(0,30),new Date(x.ts).toLocaleString('it-IT',{weekday:'short',hour:'2-digit',minute:'2-digit'}),['data:'+x.m+';base64,'+x.a]));
+  Object.entries(v||{}).map(([k,x])=>({...x,_id:k})).filter(x=>x&&x.a&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})&&!segnalati.has('vocali'+x._id)).sort((a,b)=>b.ts-a.ts).slice(0,5)
+   .forEach(x=>{row('🎙 Vocale di '+String(x.n).slice(0,30),new Date(x.ts).toLocaleString('it-IT',{weekday:'short',hour:'2-digit',minute:'2-digit'}),['data:'+x.m+';base64,'+x.a]);box.lastChild.insertAdjacentHTML('beforeend',segBtn('vocali',x._id))});
   if(!box.children.length)box.innerHTML='<p class="note">Ancora niente da riascoltare.</p>'})()}}
 
 /* Condividi: copertina del pezzo in onda + testo con il link (WhatsApp) */

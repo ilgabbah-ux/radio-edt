@@ -19,7 +19,7 @@ for i, e in seen.items():
     x = lib.get(i)
     if not x or x['dur'] < 90: continue          # niente intro e pezzi cortissimi
     out.append({'id': i, 'title': e['title'], 'dur': x['dur'], 'cut': round(x['dur'] - x.get('xf', 0), 2) if x.get('xf', 0) >= 0.2 else x['dur'],
-                'notte': (i in night) or not e['day']})
+                'notte': False})   # 4/12: le hardcore si possono chiedere a qualsiasi ora (in scaletta restano solo di notte)
 out.sort(key=lambda b: b['title'].lower())
 json.dump({'brani': out}, open(os.path.join(R, 'pal', 'brani.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'brani,', sum(b['notte'] for b in out), 'solo di notte')

@@ -54,3 +54,12 @@ Solo il punto 3 (parlati), con 6 slot diversi da quelli rifatti domenica (guarda
 - Spot delle maglie: la copertina è img/song/<id spot>.jpg (640x640, foto della maglia dal sito EDT); per uno spot nuovo di una maglia aggiungi la sua immagine, poi rigenera il palinsesto.
 - Rotazione v2 (3/12/2026): stesso brano mai entro 2 ore (GAP in palinsesto.py; in Officina Rock può scendere a 75 min per restare nel genere), versioni dello stesso brano (II, III, Irish, ska, Edition) a 2 ore; tetto 6 passaggi/giorno, 7 per NOVITA (tenere al massimo ~8 novità, le più recenti). L'ultimo brano dell'ora non viene più troncato: il generatore incastra 1–2 brani interi e chiude con jingle/spot. 75% dei brani pescati dal genere del programma; i brani di un programma in arrivo nelle 3 ore successive vengono tenuti da parte. I brani in classifica non passano nelle ore attorno alla Classifica.
 - Nomi dei programmi dal 3/12/2026: Notte Ignorante, Sveglia Easy, Prima Marcia (ex Giro Easy, Linus 9–11), Officina Rock (ex Rock+, Renard 11–12), Trattoria Gusta Ranch (ex Pranzo Ignorante), L'Ora degli Opossum, Donne & Spritz (ex Aperitivo EDT), Pronto Purcello (ex Soccorso Purcello), Gabbah Night (ex Battle & Festa), Classifica EDT. Le chiavi interne (giro, rock, pranzo, aperitivo, purcello, battle) e gli id dei parlati (v-giro-*, v-rock-* ...) restano uguali. "Giro Easy" resta il nome dei brani e del gioco.
+
+## Moderazione automatica (dal 4/12/2026)
+Vocali e dediche NON si scrivono più direttamente su Firebase: passano dal Worker Cloudflare `radio-edt-moderazione`
+(https://radio-edt-moderazione.radio-edt.workers.dev, codice in `tools/moderazione/`, account Cloudflare di ilgabbah@gmail.com via GitHub).
+Il Worker trascrive i vocali (Whisper), controlla i testi con l'AI (livello A scelto dal Gabbah: parolacce e bestemmie passano;
+bloccati insulti pesanti seri, razzismo/odio, sesso esplicito, minacce, dati personali/accuse gravi, pubblicità) e solo se ok scrive in /vocali o /richieste.
+Tasto "⚑ Segnala" su sito e app: 2 segnalazioni da reti diverse = tolto per tutti + mittente bloccato (/bloccati).
+Nel riepilogo della domenica aggiungi una riga "Moderazione" dai numeri di `curl https://radio-edt-moderazione.radio-edt.workers.dev/riepilogo?giorni=7`
+(vocali/dediche passati e bloccati, tolti per segnalazioni, motivi). Il Gabbah non deve moderare a mano; admin.html resta solo per emergenze.

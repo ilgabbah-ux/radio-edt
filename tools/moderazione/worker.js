@@ -21,6 +21,13 @@ Nel dubbio tra scherzo e attacco serio, lascia passare.
 Rispondi SOLO con JSON: {"ok":true} oppure {"ok":false,"motivo":"<breve, in italiano>"}.`;
 
 export default {
+  // pulizia settimanale: limiti scaduti e registro più vecchio di 30 giorni
+  async scheduled(ev, env) {
+    const fb = new FB(env);
+    await fb.del('limiti').catch(() => { });
+    const old = (await fb.get('moderazione', `&orderBy=%22ts%22&endAt=${Date.now() - 30 * 864e5}`).catch(() => null)) || {};
+    for (const k of Object.keys(old)) await fb.del(`moderazione/${k}`).catch(() => { });
+  },
   async fetch(req, env) {
     const cors = {
       'Access-Control-Allow-Origin': ALLOW_ORIGIN,
@@ -29,9 +36,24 @@ export default {
     };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const out = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } });
+    const url = new URL(req.url);
+    // riepilogo pubblico per il report della domenica: solo numeri e motivi, niente nomi, testi o id
+    if (req.method === 'GET' && url.pathname === '/riepilogo') {
+      const giorni = Math.min(31, Math.max(1, +url.searchParams.get('giorni') || 7));
+      const fb = new FB(env), da = Date.now() - giorni * 864e5;
+      const log = (await fb.get(`moderazione`, `&orderBy=%22ts%22&startAt=${da}`)) || {};
+      const r = { giorni, vocali_ok: 0, vocali_bloccati: 0, dediche_ok: 0, dediche_bloccate: 0, tolti_per_segnalazioni: 0, motivi: {} };
+      for (const v of Object.values(log)) {
+        if (v.tipo === 'segnalato') r.tolti_per_segnalazioni++;
+        else if (v.tipo === 'vocale') v.ok ? r.vocali_ok++ : r.vocali_bloccati++;
+        else if (v.tipo === 'dedica') v.ok ? r.dediche_ok++ : r.dediche_bloccate++;
+        if (!v.ok && v.motivo) r.motivi[v.motivo] = (r.motivi[v.motivo] || 0) + 1;
+      }
+      r.bloccati_totali = Object.keys(((await fb.get('bloccati/u', '&shallow=true')) || {})).length;
+      return out(r);
+    }
     if (req.method !== 'POST') return out({ ok: false, motivo: 'solo POST' }, 405);
 
-    const url = new URL(req.url);
     let body;
     try { body = await req.json(); } catch { return out({ ok: false, motivo: 'richiesta non valida' }, 400); }
     const ip = await hash((env.SALT || '') + (req.headers.get('CF-Connecting-IP') || ''));
@@ -131,7 +153,7 @@ async function giudica(env, testo) {
     if (!j) throw new Error('risposta AI illeggibile: ' + s.slice(0, 200));
     v = JSON.parse(j[0]);
   }
-  return { ok: v.ok === true, motivo: String(v.motivo || 'contenuto non adatto').slice(0, 120) };
+  return v.ok === true ? { ok: true } : { ok: false, motivo: String(v.motivo || 'contenuto non adatto').slice(0, 120) };
 }
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
@@ -142,12 +164,12 @@ async function hash(s) {
 
 class FB {
   constructor(env) { this.base = env.FB_URL; this.q = '?auth=' + env.FB_SECRET; }
-  async req(path, method = 'GET', data) {
-    const r = await fetch(`${this.base}/${path}.json${this.q}`, { method, body: data === undefined ? undefined : JSON.stringify(data), headers: { 'Content-Type': 'application/json' } });
+  async req(path, method = 'GET', data, qs = '') {
+    const r = await fetch(`${this.base}/${path}.json${this.q}${qs}`, { method, body: data === undefined ? undefined : JSON.stringify(data), headers: { 'Content-Type': 'application/json' } });
     if (!r.ok) throw new Error('firebase ' + r.status);
     return r.json();
   }
-  get(p) { return this.req(p); }
+  get(p, qs = '') { return this.req(p, 'GET', undefined, qs); }
   put(p, d) { return this.req(p, 'PUT', d); }
   post(p, d) { return this.req(p, 'POST', d); }
   del(p) { return this.req(p, 'DELETE'); }

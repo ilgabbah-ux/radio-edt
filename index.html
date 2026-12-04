@@ -305,6 +305,17 @@ let gArmed=false;function armGesture(){if(gArmed)return;gArmed=true;$('next').te
 setInterval(()=>{fetch('pal/programmi.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{PROGS=j.programs||{};COVERS=new Set(j.covers||[])}).catch(()=>{})},600000);
 
 /* videoclip: muto, a tempo con la canzone, solo se la connessione lo permette */
+/* allineamento fine: impara il ritardo di caricamento di YouTube e recupera i decimi con la velocità */
+function vcFineMk(){let lag=.8,rate=1,seekAt=0,rates=null;
+ const setR=(P,r)=>{if(r===rate)return;try{if(!rates)rates=P.getAvailablePlaybackRates()||[1];if(!rates.includes(r))r=1;P.setPlaybackRate(r);rate=r}catch(_){}};
+ return{lag:()=>lag,reset:()=>{rate=1;seekAt=performance.now()},fix(P,el){const st=P.getPlayerState();if(st===0)return;
+  if(st!==1&&st!==3){P.mute();P.playVideo();return}if(st===3)return;
+  const now=performance.now(),d=el-P.getCurrentTime();
+  if(seekAt){if(now-seekAt<700)return;if(Math.abs(d)<4)lag=Math.min(3,Math.max(0,lag+d*.8));seekAt=0}
+  if(Math.abs(d)>1.5){setR(P,1);P.seekTo(Math.max(0,el+lag),true);seekAt=now;return}
+  const a=Math.abs(d);if(rate!==1&&a<.05){setR(P,1);return}if(a<.12&&rate===1)return;
+  setR(P,d>.5?1.5:d>0?1.25:d<-.5?.5:.75)}}}
+const VF=vcFineMk();
 let VC={},yt=null,ytReady=false,vcCur=null,vcDone=null;
 fetch('pal/videoclip.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{VC=j}).catch(()=>{});
 const vcMode=()=>{try{return localStorage.getItem('vcMode')||'wifi'}catch(e){return 'wifi'}};
@@ -318,10 +329,10 @@ function vcSync(){const c=on&&ci>=0?TL[ci]:TL[idxAt(Date.now())],v=c&&VC[c.id];c
  if(!v||!vcNet()||document.hidden||key===vcDone){if(vcCur||!$('vbox').hidden)vcHide();return}
  const a=act();const el=(a&&!a.paused&&a.currentTime>0?a.currentTime:(Date.now()-c.st)/1000)+(v.off||0);
  $('vbox').hidden=false;ytLoad();if(!ytReady)return;
- if(vcCur!==key){vcCur=key;try{yt.mute();yt.loadVideoById({videoId:v.yt,startSeconds:Math.max(0,el)})}catch(e){}return}
- try{const st=yt.getPlayerState();if(st===0)return;if(st!==1&&st!==3){yt.mute();yt.playVideo()}if(Math.abs(yt.getCurrentTime()-el)>1.5)yt.seekTo(Math.max(0,el),true)}catch(e){}}
+ if(vcCur!==key){vcCur=key;try{yt.mute();VF.reset();yt.loadVideoById({videoId:v.yt,startSeconds:Math.max(0,el+VF.lag())})}catch(e){}return}
+ try{VF.fix(yt,el)}catch(e){}}
 $('vbox').addEventListener('click',()=>{const b=$('vbox');if(document.fullscreenElement)document.exitFullscreen?.();else b.requestFullscreen?.().catch(()=>{})});
-setInterval(vcSync,1000);
+setInterval(vcSync,250);
 setVol(1);ui();setInterval(tick,1000);ensure(Date.now()).then(()=>{tick();start()});
 
 /* ogni 10 minuti rilegge il palinsesto: le aggiunte dell'ultimo momento (TG, dediche) arrivano anche a chi ascolta già */

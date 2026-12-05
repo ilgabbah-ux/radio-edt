@@ -373,9 +373,12 @@ try{const n=localStorage.getItem('edtName');if(n)$('fName').value=n}catch(e){}
 const BAD=/\b(negr[oaie]|frocio|froci|ricchion[ei]|terrone|zingar[oaie])\b/i;
 const weirdTok=w=>{w=w.toLowerCase().replace(/[^a-zàèéìòù]/g,'');if(w.length<4)return false;return /[jkwxy]/.test(w)||/q(?!u)/.test(w)||/[^aeiouàèéìòù]{4,}/.test(w)||/([^aeiou])\1[^aeiouàèéìòù]/.test(w)};
 const okDed=d=>{if(!d||!d.msg||!d.name)return false;const t=d.name+' '+d.msg;if(/https?:|www\.|\.(com|it|net|org|ru)\b/i.test(t)||BAD.test(t))return false;const toks=t.split(/\s+/).filter(x=>x.replace(/[^a-zA-Zàèéìòù]/g,'').length>=4);return !(toks.length&&toks.every(weirdTok))};
-function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=30').then(d=>{const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(v=>okDed(v)&&!segnalati.has('richieste'+v._id)).sort((x,y)=>(y.ts||0)-(x.ts||0));
- if(!a.length){list.innerHTML='<li class="note">Ancora nessuna richiesta: sii il primo.</li>';return}
- list.innerHTML=a.map(v=>{const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small> ${segBtn('richieste',v._id)}</li>`}).join('')})
+let dedN=5;window.edtDedMore=m=>{dedN=m?dedN+5:5;loadReq();if(!m)list.scrollIntoView({block:'nearest'})};
+function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=40').then(d=>{const lim=Date.now()-48*3600e3;const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(v=>okDed(v)&&!segnalati.has('richieste'+v._id)&&(+v.ts||0)>=lim).sort((x,y)=>(y.ts||0)-(x.ts||0));
+ const req=list.closest('.req');if(req)req.classList.toggle('wide',dedN>5&&a.length>5);
+ if(!a.length){list.innerHTML='<li class="note">Nessuna dedica negli ultimi 2 giorni: sii il primo.</li>';return}
+ const vis=a.slice(0,dedN),rest=a.length-vis.length;
+ list.innerHTML=vis.map(v=>{const t=new Date(+v.ts||0);return`<li><b>${esc(v.name||'Anonimo')}</b>${esc(v.msg||'')}<br><small>${t.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} ${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</small> ${segBtn('richieste',v._id)}</li>`}).join('')+(rest>0?`<li class="more"><button type="button" onclick="edtDedMore(1)">Mostra altre (${rest})</button></li>`:dedN>5?`<li class="more"><button type="button" onclick="edtDedMore(0)">Mostra meno</button></li>`:'')})
  .catch(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ora, riprova tra poco.</li>'})}
 let lastDed=0;const ban=document.createElement('div');ban.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9999;max-width:min(560px,92vw);background:#e0262bf2;color:#fff;padding:12px 18px;border-radius:14px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px #0008;transition:transform .35s;cursor:pointer';ban.onclick=()=>ban.style.transform='translate(-50%,-140%)';document.body.appendChild(ban);
 const escD=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -453,13 +456,13 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
 (function(){const ul=document.getElementById('past');if(!ul)return;let last='',tutti=false;
  function hm(ms){return new Date(ms).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'})}
  function draw(){try{const R=window.__radio;if(!R)return;const TL=R.TL();const now=Date.now();
-  const past=TL.filter(x=>x.kind==='song'&&x.en<=now).slice(-8).reverse();const k=past.map(x=>x.st).join();if(k===last)return;last=k;
+  const all=TL.filter(x=>x.kind==='song'&&x.en<=now).slice(-12).reverse();const past=all.slice(0,tutti?12:4);const k=past.map(x=>x.st).join()+tutti;if(k===last)return;last=k;
   if(!past.length){ul.innerHTML='<li class="note">Ancora niente: accendi la radio.</li>';return}
   ul.innerHTML=past.map(x=>'<li><time>'+hm(x.st)+'</time><img loading="lazy" alt="" src="img/song/'+x.id+'.jpg" onerror="this.style.visibility=\'hidden\'"><span>'+x.title.replace(/</g,'&lt;')+'</span></li>').join('')+(all.length>4?'<li class="more"><button type="button" id="pastMore">'+(tutti?'Mostra meno':'Mostra tutti')+'</button></li>':'');const b=document.getElementById('pastMore');if(b)b.onclick=()=>{tutti=!tutti;last='';draw()}}catch(e){}}
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612051145';let newV=null;
+const VER='202612051150';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

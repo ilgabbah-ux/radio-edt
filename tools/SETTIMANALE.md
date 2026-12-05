@@ -17,7 +17,7 @@ Il TG del Gabbah è giornaliero: vedi `tools/TG.md`.
    pulite, 2 a clip), v-edt-news (Svetlana), almeno 1 di Officina Rock (ex Rock+) con Renard (v-rock-volume, v-rock-playlist o v-rock-assolo: battute rock/officina/moto, mai le solite su Renard), e 4 a scelta fra gli altri slot (elenco in tools/settimana.py), voce del conduttore giusto.
    OPOSSUM (L'Ora degli Opossum, sempre): rinnova ogni settimana i 3 sketch degli opossum andati in onda da più tempo senza essere rinnovati
    (guarda tools/settimana.json; slot: v-opossum-nav quiz mutua riunione meteo spesa protettore meccanica foto ritrovo gara salvataggio).
-   Sketch nuovi e diversi, 10–16 s, con Sergione, Mirco e Miti; gag di Mirco (mutua, "campa giù") ok; chiudono SEMPRE col coro
+   Sketch nuovi e diversi, 10–16 s, con Sergione, Mirco e Miti; temi da `tools/BATTUTE.md` (Mirco cacciatore, Sergione e il concorso dei pompieri, Miti papà; la mutua al massimo in 1 sketch su 3); chiudono SEMPRE col coro
    «Siamo molto... molto stupidi!» detto dai tre insieme (genera la frase in fondo alla voce di ognuno e mixa le tre: amix).
    Una generazione per voce con tutte le battute separate da "[long pause] [long pause]"; taglia con i tempi delle parole (words) o split.py.
    Per ognuno: `python3 tools/settimana.py SLOT voce1.mp3 [voce2.mp3 ...]` (se il parlato è un dialogo, una generazione per voce e i file in fila).
@@ -30,7 +30,7 @@ Angelo P6fExca9aUjiGSYEmuvr, Gusta FU3Z2wRTFlYUCtPTYooS, Erika A0fYvjG1BzKZpMZH7
 Svetlana h9lZ6idL2GeKKarend4L, Katiusha 6Q6pz5rSDEoPiYWAGxZb, Irina pg6wvUIFOFVwycShHpZP, Purcello gjPPpOqtyRozWhl7Loww, Renard Y1h2sg7p1f4pG3xQNkL0 (Officina Rock 11–12, base tools/beds/rock.m4a),
 Gabbah eZvVH4Fw9PHd2RmA5XnA, Casco Parlante s2wvuS7SwITYg8dqsJdn, Maggie m8F8F2jyrUFZrIlGrm0e.
 
-Regole testi: italiano, goliardico EDT; "EDT" si scrive "E di ti"; niente battute sulla moglie di Angelo; battute su Renard e Linus
+Regole testi: PRIMA leggi `tools/BATTUTE.md` e `tools/battute_usate.txt` e aggiornalo dopo (vale per tutti i parlati, anche quelli di metà settimana); italiano, goliardico EDT; "EDT" si scrive "E di ti"; niente battute sulla moglie di Angelo; battute su Renard e Linus
 sempre diverse; non inventare fatti reali. Il repo cresce poco (pezzi singoli): GitHub consiglia di stare sotto 1 GB: se `git count-objects -vH` supera ~800 MB avvisa il Gabbah (il 2/12/2026 la storia è stata azzerata a 180 MB).
 I file `*.tpl.html` in tools/ sono i modelli puliti. La pagina si rigenera con `python3 tools/make_pages3.py <versione> index.html`.
 

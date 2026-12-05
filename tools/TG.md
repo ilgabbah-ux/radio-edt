@@ -7,8 +7,8 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
    Italia, Piemonte, moto/motori/enduro, una curiosità, il meteo in Piemonte. Usa solo notizie con data di oggi o di ieri sera,
    controllate su fonti affidabili (ANSA, Sole 24 Ore, LaPresse, Rai, Corriere, La Stampa, Arpa Piemonte per il meteo).
 3. Scrivi 4–5 notizie (in tutto ~1 minuto e mezzo, max ~1.300 caratteri): ogni notizia riscritta con parole tue, poi un commento goliardico EDT
-   di una riga (gag ricorrenti: Mirco sempre in mutua e "campa giù", Purcello l'Ingroppatore che ti tira fuori dal fango, Costa e il pesce,
-   Linus che esce poco e si fa male, il "giro easy", la birra; battute su Renard e Linus sempre diverse).
+   di una riga. BATTUTE: segui `tools/BATTUTE.md` (temi nuovi dei personaggi, tormentoni storici max 1 volta a settimana,
+   controlla e aggiorna `tools/battute_usate.txt`).
    REGOLE: niente battute su morti, incidenti, crimini, disastri, vittime o malattie (quelle notizie si saltano);
    sulla politica solo fatti, senza prendere parte e senza battute su politici; niente battute sulla moglie di Angelo;
    non inventare nulla che non sia nelle fonti. "EDT" si scrive "E di ti". Numeri scritti in lettere se ambigui.
@@ -18,7 +18,7 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
 5. Salva il testo del TG in `tg/AAAA-MM-GG.txt` (serve per il clip social settimanale). Poi `python3 tools/tg.py AAAA-MM-GG /tmp/tg_news.mp3` (monta sigla + notizie + chiusura con la base e lo inserisce nel palinsesto di oggi).
 6. (il commit lo fai alla fine, al punto 9)
 7. PARLATI NUOVI DEL GIORNO (dopo il TG, stessa sessione). Scrivi 3 battute nuove e diverse da quelle dei giorni prima
-   (guarda `giorno/*/titoli.txt` degli ultimi 7 giorni per non ripeterti), per 3 programmi diversi di OGGI che non sono ancora iniziati
+   (guarda `giorno/*/titoli.txt` degli ultimi 7 giorni e `tools/battute_usate.txt`, regole in `tools/BATTUTE.md`), per 3 programmi diversi di OGGI che non sono ancora iniziati
    (dopo le 9:00): una battuta da 10–20 secondi, voce del conduttore del programma (voice_id in tools/SETTIMANALE.md), stesse regole dei testi.
    Una generazione ElevenLabs per voce (generations_count 1); se un parlato ha due voci, due generazioni e passi i due mp3 in fila.
    Poi per ognuna: `python3 tools/clip.py AAAA-MM-GG ORA MINUTO "Titolo breve" voce1.mp3 [voce2.mp3]` (minuto tra 15 e 45).

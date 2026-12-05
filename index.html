@@ -329,12 +329,15 @@ try{$('vcMode').value=vcMode()}catch(e){}
 $('vcMode').addEventListener('change',e=>{try{localStorage.setItem('vcMode',e.target.value)}catch(_){}vcSync()});
 function vcNet(){const m=vcMode();if(m==='mai')return false;if(m==='sempre')return true;const c=navigator.connection;if(!c)return true;if(c.saveData)return false;if(c.type)return c.type==='wifi'||c.type==='ethernet';return !/(^|-)([23]g)$/.test(c.effectiveType||'')}
 function ytLoad(){if(window.YT&&window.YT.Player){ytInit();return}if($('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
-function ytInit(){if(yt)return;yt=new YT.Player('vplayer',{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0},events:{onReady:()=>{ytReady=true;try{yt.mute()}catch(e){}vcSync()},onStateChange:e=>{if(e.data===0){vcDone=vcCur;vcHide()}},onError:()=>{vcDone=vcCur;vcHide()}}})}window.onYouTubeIframeAPIReady=ytInit;
+function ytInit(){if(yt)return;yt=new YT.Player('vplayer',{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0},events:{onReady:()=>{ytReady=true;try{yt.mute()}catch(e){}vcSync()},onStateChange:e=>{if(e.data===0){let t=0,d=0;try{t=yt.getCurrentTime();d=yt.getDuration()}catch(_){}if(d&&t<d-5)vcFail();else{vcDone=vcCur;vcHide()}}},onError:()=>vcFail()}})}
+/* se YouTube dà errore riprova 2 volte (dopo 3 s) prima di nascondere il videoclip */
+let vcTry=0,vcTryK=null,vcWait=0;function vcFail(){if(vcCur&&vcTry<2){vcTry++;vcWait=Date.now()+3000;vcCur=null;return}vcDone=vcCur;vcHide()}window.onYouTubeIframeAPIReady=ytInit;
 function vcHide(){$('vbox').hidden=true;if(document.fullscreenElement===$('vbox'))document.exitFullscreen?.().catch(()=>{});if(ytReady&&vcCur)try{yt.stopVideo()}catch(e){}vcCur=null}
 function vcSync(){const c=on&&ci>=0?TL[ci]:TL[idxAt(Date.now())],v=c&&VC[c.id];const key=v?c.st+':'+v.yt:null;
  if(!v||!vcNet()||document.hidden||key===vcDone){if(vcCur||!$('vbox').hidden)vcHide();return}
  const a=act();const el=(a&&!a.paused&&a.currentTime>0?a.currentTime:(Date.now()-c.st)/1000)+(v.off||0);
  $('vbox').hidden=false;$('vyt').href='https://www.youtube.com/watch?v='+v.yt;ytLoad();if(!ytReady)return;
+ if(key!==vcTryK){vcTryK=key;vcTry=0;vcWait=0}if(Date.now()<vcWait)return;
  if(vcCur!==key){vcCur=key;try{yt.mute();VF.reset();yt.loadVideoById({videoId:v.yt,startSeconds:Math.max(0,el+VF.lag())})}catch(e){}return}
  try{VF.fix(yt,el)}catch(e){}}
 $('vyt').addEventListener('click',e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen?.()});$('vbox').addEventListener('click',()=>{const b=$('vbox');if(document.fullscreenElement)document.exitFullscreen?.();else b.requestFullscreen?.().catch(()=>{})});
@@ -462,7 +465,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612051150';let newV=null;
+const VER='202612051800';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

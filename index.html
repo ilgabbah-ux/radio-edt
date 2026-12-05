@@ -97,7 +97,7 @@ input[type=range]{accent-color:var(--lcd);width:110px;height:44px}
 .req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,36px);align-items:start}
 form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
 label{font-weight:600;font-size:14px;display:grid;gap:6px}
-input[type=text],textarea,#fBrano{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=text],#fCerca,textarea,#fBrano{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:88px;resize:vertical}
 input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focus-visible{outline:3px solid var(--lcd);outline-offset:2px}
 .send{font:700 16px Inter,sans-serif;min-height:46px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
@@ -105,6 +105,8 @@ input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focu
 .msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .msgs li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:12px;padding:12px 14px}
 .msgs b{display:block}.msgs small{color:var(--mut)}
+.msgs li.more,.past li.more{background:none;border:0;padding:4px 0;justify-content:center;text-align:center}.more button{background:#1d1d22;color:#ffd21f;border:1px solid var(--line);border-radius:999px;padding:9px 20px;font:600 14px Inter,sans-serif;cursor:pointer}.more button:hover{border-color:#ffd21f}
+@media(min-width:701px){.req.wide{grid-template-columns:minmax(0,1fr)}.req.wide .msgs{grid-template-columns:1fr 1fr}.req.wide .msgs li.more{grid-column:1/-1}}
 .note{font-size:14px;color:var(--mut)}
 footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
 .vbox{grid-column:1/-1;order:-1;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 8px 20px rgba(0,0,0,.5)}.vbox iframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border:0}.vtag{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.05em}.vyt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--red);text-decoration:none;cursor:pointer;z-index:2}.vyt:hover{background:var(--red)}.vbox:fullscreen{border-radius:0;cursor:zoom-out}#vcMode{background:#1b1b20;color:#f1efe9;border:1px solid #444;border-radius:6px;padding:2px 4px;font:inherit}
@@ -194,7 +196,7 @@ body.carMode{overflow:hidden}
     <div class="req">
       <form id="form">
         <label>Il tuo nome<input type="text" id="fName" maxlength="40" autocomplete="nickname" required></label>
-        <label>Vuoi chiedere una canzone? <small>(passa entro mezz'ora)</small><select id="fBrano"><option value="">— Nessuna, solo la dedica —</option></select></label>
+        <label>Vuoi chiedere una canzone? <small>(passa entro mezz'ora)</small><input type="search" id="fCerca" placeholder="🔍 Cerca la canzone…" autocomplete="off"><select id="fBrano"><option value="">— Nessuna, solo la dedica —</option></select></label>
         <label>Dedica<textarea id="fMsg" maxlength="280" placeholder="Es. Per Mirco, che è in mutua"></textarea></label>
         <button class="send" id="send" type="submit">Manda alla radio</button>
         <span class="note" id="fNote">Le dediche passano un controllo automatico, poi compaiono a tutti quelli che ascoltano e le legge Svetlana in onda. Se vedi qualcosa di offensivo, tocca ⚑ Segnala.</span>
@@ -292,7 +294,8 @@ function tick(){const now=Date.now();if(!TL.length||idxAt(now)<0){ensure(now).th
  showBuf();renderList(false)}
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',start);navigator.mediaSession.setActionHandler('pause',stop);navigator.mediaSession.setActionHandler('stop',stop)}catch(e){}}
 let lock=null;
-async function wake(){try{if('wakeLock' in navigator&&!$('car').hidden&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch(e){}}
+async function wake(){try{const want=(on||!$('car').hidden)&&document.visibilityState==='visible';if(!('wakeLock' in navigator))return;if(want&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen');else if(!want&&lock&&!lock.released){lock.release();lock=null}}catch(e){}}
+setInterval(wake,4000); /* schermo sempre acceso mentre la radio suona (come nell'app 1.8.7) */
 function carOpen(){$('car').hidden=false;document.body.classList.add('carMode');wake();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}tick()}
 function carClose(){$('car').hidden=true;document.body.classList.remove('carMode');try{lock&&lock.release()}catch(e){}lock=null;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
 document.addEventListener('visibilitychange',wake);
@@ -379,7 +382,8 @@ const escD=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function showDed(d){ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160))+' '+segBtn('richieste',d._id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
 function checkNew(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=5').then(d=>{const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(x=>x&&x.ts).sort((x,y)=>x.ts-y.ts);if(!a.length)return;const nw=lastDed?a.filter(x=>x.ts>lastDed):[];lastDed=Math.max(lastDed,a[a.length-1].ts);nw.filter(okDed).forEach((x,i)=>setTimeout(()=>showDed(x),i*9000));if(nw.length)loadReq()}).catch(()=>{})}
 loadReq();setInterval(loadReq,60000);checkNew();setInterval(checkNew,20000);
-fetch('pal/brani.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const sel=$('fBrano');(j.brani||[]).forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.title+(b.notte?' (solo di notte)':'');sel.appendChild(o)})}).catch(()=>{});
+fetch('pal/brani.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const sel=$('fBrano');(j.brani||[]).forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.title+(b.notte?' (solo di notte)':'');sel.appendChild(o)});
+ const q=$('fCerca');if(q)q.oninput=()=>{const t=q.value.trim().toLowerCase();let first=null;[...sel.options].forEach((o,i)=>{if(!i)return;const ok=!t||o.textContent.toLowerCase().includes(t);o.hidden=!ok;if(ok&&!first)first=o});if(t&&first&&(!sel.value||sel.selectedOptions[0].hidden))sel.value=first.value;if(!t)sel.value=''}}).catch(()=>{});
 form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').value.trim().slice(0,40),msg=$('fMsg').value.trim().slice(0,280),brano=$('fBrano').value;if(!name){note.textContent='Scrivi il tuo nome.';return}if(!msg&&!brano){note.textContent='Scrivi una dedica o scegli una canzone.';return}try{const l=+localStorage.getItem('edtLast')||0;if(Date.now()-l<60000){note.textContent='Aspetta un minuto prima di mandarne un\'altra.';return}localStorage.setItem('edtLast',Date.now())}catch(e){}if(!okDed({name,msg:msg||'canzone'})){note.textContent='Messaggio non valido (niente link o lettere a caso).';return}send.disabled=true;
  try{localStorage.setItem('edtName',name)}catch(e){}
  note.textContent='Controllo e invio…';modx('/dedica',{name,msg,brano}).then(r=>{if(r.ok){$('fMsg').value='';$('fBrano').value='';note.textContent=r.ora?'Fatto! La tua canzone passa alle '+r.ora+' 🎵':'Mandata! Grazie.';loadReq();if(r.ora)setTimeout(loadOnda,2000)}else note.textContent=r.motivo||'Non accettata.'})
@@ -446,16 +450,16 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}}
 
 // ---- Appena passati: gli ultimi brani andati in onda ----
-(function(){const ul=document.getElementById('past');if(!ul)return;let last='';
+(function(){const ul=document.getElementById('past');if(!ul)return;let last='',tutti=false;
  function hm(ms){return new Date(ms).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'})}
  function draw(){try{const R=window.__radio;if(!R)return;const TL=R.TL();const now=Date.now();
   const past=TL.filter(x=>x.kind==='song'&&x.en<=now).slice(-8).reverse();const k=past.map(x=>x.st).join();if(k===last)return;last=k;
   if(!past.length){ul.innerHTML='<li class="note">Ancora niente: accendi la radio.</li>';return}
-  ul.innerHTML=past.map(x=>'<li><time>'+hm(x.st)+'</time><img loading="lazy" alt="" src="img/song/'+x.id+'.jpg" onerror="this.style.visibility=\'hidden\'"><span>'+x.title.replace(/</g,'&lt;')+'</span></li>').join('')}catch(e){}}
+  ul.innerHTML=past.map(x=>'<li><time>'+hm(x.st)+'</time><img loading="lazy" alt="" src="img/song/'+x.id+'.jpg" onerror="this.style.visibility=\'hidden\'"><span>'+x.title.replace(/</g,'&lt;')+'</span></li>').join('')+(all.length>4?'<li class="more"><button type="button" id="pastMore">'+(tutti?'Mostra meno':'Mostra tutti')+'</button></li>':'');const b=document.getElementById('pastMore');if(b)b.onclick=()=>{tutti=!tutti;last='';draw()}}catch(e){}}
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612042110';let newV=null;
+const VER='202612051145';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

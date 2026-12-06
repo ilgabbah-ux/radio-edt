@@ -431,21 +431,32 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);if(segnalati.has('vocali'+id))continue;q.push({...v,_id:id})}playNext()}).catch(()=>{});
  setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
 
-/* Riascolta: ultimo TG, Classifica del weekend, ultimi vocali (la diretta si zittisce mentre riascolti) */
-{const box=$('rias');if(box){const pl=new Audio();let cur=null,queue=[];
+/* Riascolta: ultimo TG, Classifica del weekend, Barzellette di Maggie, vocali tutti insieme (la diretta si zittisce mentre riascolti) */
+{const box=$('rias');if(box){const pl=new Audio();let cur=null,queue=[],onIt=null;
  const day=o=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date(Date.now()-o*864e5));
- const stop=()=>{pl.pause();queue=[];if(cur)cur.textContent='▶';cur=null;if(window.edtDuck)edtDuck(1)};
- const next=()=>{if(!queue.length){stop();return}pl.src=queue.shift();pl.play().catch(stop)};
+ const quando=(o,d)=>o===0?'di oggi':o===1?'di ieri':'di '+new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short'})+' '+d.slice(8)+'/'+d.slice(5,7);
+ const stop=()=>{pl.pause();queue=[];if(cur){cur.textContent='▶';if(cur._end)cur._end()}cur=null;onIt=null;if(window.edtDuck)edtDuck(1)};
+ const next=()=>{if(!queue.length){stop();return}const x=queue.shift();if(onIt)onIt(x.i);pl.src=x.f;pl.play().catch(next)};
  pl.onended=next;pl.onerror=next;
- const row=(t,s,files)=>{const d=document.createElement('div');d.className='ri';d.innerHTML='<button aria-label="Ascolta">▶</button><div><b>'+escD(t)+'</b><small>'+escD(s)+'</small></div>';
-  const b=d.querySelector('button');b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.textContent='⏸';if(window.edtDuck)edtDuck(0);queue=files.slice();next()};box.appendChild(d)};
+ const row=(t,s,files,opt)=>{opt=opt||{};const d=document.createElement('div');d.className='ri';d.innerHTML='<button aria-label="Ascolta">▶</button><div><b>'+escD(t)+'</b><small>'+escD(s)+'</small></div>';
+  const b=d.querySelector('button'),sm=d.querySelector('small');b._end=()=>{sm.textContent=s;if(opt.end)opt.end()};
+  b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.textContent='⏸';if(window.edtDuck)edtDuck(0);queue=files.map((f,i)=>({f,i}));onIt=opt.item?(i=>opt.item(i,sm)):null;next()};box.appendChild(d);return d};
  (async()=>{box.innerHTML='';
   for(let o=0;o<3;o++){const d=day(o);const r=await fetch('tg/'+d+'.m4a',{method:'HEAD'}).catch(()=>null);if(r&&r.ok){row('Il TG del Gabbah',o?'del '+d.slice(8)+'/'+d.slice(5,7):'di oggi',['tg/'+d+'.m4a']);break}}
   const c=await fetch('tools/classifica.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
   if(c&&c.items)row('La Classifica EDT','del weekend · dal 5° al 1°',c.items.map(i=>String(i[0]).startsWith('lib/')?i[0]:'lib/'+i[0]+'.m4a'));
-  const v=await fbx('/vocali.json?orderBy=%22ts%22&limitToLast=6').catch(()=>null);
-  Object.entries(v||{}).map(([k,x])=>({...x,_id:k})).filter(x=>x&&x.a&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})&&!segnalati.has('vocali'+x._id)).sort((a,b)=>b.ts-a.ts).slice(0,5)
-   .forEach(x=>{row('🎙 Vocale di '+String(x.n).slice(0,30),new Date(x.ts).toLocaleString('it-IT',{weekday:'short',hour:'2-digit',minute:'2-digit'}),['data:'+x.m+';base64,'+x.a]);box.lastChild.insertAdjacentHTML('beforeend',segBtn('vocali',x._id))});
+  /* le barzellette dell'ultimo giorno di scuola già andate in onda */
+  for(let o=0;o<7;o++){const d=day(o);const p=await fetch('pal/'+d+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);if(!p||!p.hours)continue;
+   const f=[];for(const h of p.hours){let t=h.t;for(const it of h.items||[]){if(/Barzellette di Maggie/i.test(it[2])&&t<=Date.now())f.push(String(it[0]).includes('/')?it[0]:'lib/'+it[0]+'.m4a');t+=it[1]*1000}}
+   if(f.length){row('😂 Le Barzellette di Maggie',quando(o,d)+' · '+f.length+(f.length>1?' barzellette di fila':' barzelletta'),f,{item:(i,sm)=>sm.textContent='Barzelletta '+(i+1)+' di '+f.length});break}}
+  /* i vocali degli ascoltatori (ultimi 7 giorni) tutti in una riga: partono uno dopo l'altro, dal più recente */
+  const v=await fbx('/vocali.json?orderBy=%22ts%22&limitToLast=15').catch(()=>null);
+  const vs=Object.entries(v||{}).map(([k,x])=>({...x,_id:k})).filter(x=>x&&x.a&&x.ts>Date.now()-7*864e5&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})&&!segnalati.has('vocali'+x._id)).sort((a,b)=>b.ts-a.ts).slice(0,12);
+  if(vs.length){const nm=x=>String(x.n).slice(0,30),ora=x=>new Date(x.ts).toLocaleString('it-IT',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'});
+   let sg=null;const setSeg=x=>{sg.innerHTML=segBtn('vocali',x._id)};
+   const r=row('🎙 I vocali degli ascoltatori',vs.length===1?'1 vocale · di '+nm(vs[0])+', '+ora(vs[0]):vs.length+' vocali di fila · l\'ultimo di '+nm(vs[0])+', '+ora(vs[0]),vs.map(x=>'data:'+x.m+';base64,'+x.a),
+    {item:(i,sm)=>{sm.textContent='Ora: '+nm(vs[i])+' · '+ora(vs[i])+' ('+(i+1)+'/'+vs.length+')';setSeg(vs[i])},end:()=>setSeg(vs[0])});
+   sg=document.createElement('span');r.appendChild(sg);setSeg(vs[0])}
   if(!box.children.length)box.innerHTML='<p class="note">Ancora niente da riascoltare.</p>'})()}}
 
 /* Condividi: copertina del pezzo in onda + testo con il link (WhatsApp) */
@@ -465,7 +476,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612051800';let newV=null;
+const VER='202612060900';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

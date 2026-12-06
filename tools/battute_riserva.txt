@@ -1,7 +1,6 @@
 # Riserva battute APPROVATE dal Gabbah (5/12/2026). Formato: id | personaggio | battuta
 # Usa SOLO queste. Quando ne usi una, spostala in battute_usate.txt (data | personaggio | id | battuta).
 P1 | Paletta | Paletta aveva così paura di rovinare la moto che alla fine l'ha venduta. Problema risolto: niente moto, niente graffi.
-P2 | Paletta | Paletta adesso ha solo il T7, una moto da Dakar. Il percorso più duro che fa è casa-bar, con i colleghi, all'ora dell'aperitivo.
 P3 | Paletta | Avvistato il T7 di Paletta fuori dal bar: gomme lucide, carene immacolate, zero fango. La moto più pulita del Piemonte.
 P4 | Paletta | Paletta in fuoristrada col T7: ha preso uno sterrato di dieci metri per entrare nel parcheggio del bar. Poi è tornato indietro e l'ha lavato.
 P5 | Paletta | Consiglio di Paletta "bunny boy": se hai paura di rovinare la moto, vendila e comprane una da Dakar per andare a prendere lo spritz.
@@ -10,21 +9,16 @@ C2 | Costa | Gli esperti confermano: la maledizione del Terrano grigio colpisce 
 MT1 | Miti | Miti, il Protettore dell'E di ti, ha un nuovo incarico: protegge un lettino. Turni di notte, zero birre, GoPro sempre accesa.
 MT2 | Miti | Miti ha messo le gomme tassellate al passeggino. Dice che è per i giri easy della domenica.
 PU1 | Purcello | Purcello suona in una band rock: appena il bassista va in difficoltà, lo ingroppa e gli finisce l'assolo.
-PU2 | Purcello | Il nuovo singolo della band di Purcello si intitola "Tirami fuori dal fango, baby".
 MI1 | Mirco | Mirco va a caccia. Il cinghiale del logo E di ti ha chiesto la mutua anche lui, per sicurezza.
 MI2 | Mirco | Mirco all'appostamento dalle cinque del mattino. Ha detto "campa giù" e il cinghiale è sceso davvero… a prendersi un caffè.
 S1 | Sergio | Sergio non va in moto fino a marzo per il concorso dei pompieri. L'unico fuoco che spegne è quello della griglia di Gusta.
 S2 | Sergio | Allenamento di Sergio: corda, scala, idrante. L'unica cosa che non sa ancora spegnere è il motore della moto di Angelo, che tanto non si accende.
-A1 | Angelo | La moto di Angelo ha l'olio del 2019: secondo un enologo adesso è un vino da invecchiamento.
 A2 | Angelo | Angelo dice che la catena non va tirata perché "canta". È l'unico dell'E di ti con un coro gospel sotto la moto.
-G1 | Gusta | Mancano [N] giorni alla Christmas Madness 2 al Gusta Ranch, il 27 dicembre. Portate la birra, la giacca e una scusa per il giorno dopo. (calcola N; solo fino al 27/12)
 G2 | Gusta | Gusta ha già acceso la griglia per il 27 dicembre. Sergio è pronto a intervenire, per allenamento. (solo fino al 27/12)
-GA1 | Gabbah | Il Gabbah cammina già senza stampelle e sta preparando il prossimo giro. Il femore è nuovo: adesso le salite le fa col titanio.
 GA2 | Gabbah | Notizia dell'ultima ora: il Gabbah ha tracciato un nuovo giro. Il medico l'ha visto e ha preso le stampelle… per sé.
 LI1 | Linus | Linus ha confermato il giro di domenica. Il meteo, appena l'ha saputo, ha confermato la grandine.
 LI2 | Linus | Linus conduce Prima Marcia: è l'unico programma in cui la prima la mette lui… e poi la tiene per tutto il giro.
 R1 | Renard | Il suono più rock del mondo? Un due tempi a undicimila giri. Il secondo? Il preventivo che vi faccio dopo.
-R2 | Renard | Ho la playlist perfetta per smontare un carburatore: dura esattamente quanto ci metto a trovare la vite che mi è caduta.
 AB1 | Andrea e Brizio | Andrea e Brizio al ritrovo: due caffè, due brioche e una sola domanda, "chi ha portato la tanica?"
 AB2 | Brizio | Sondaggio E di ti: chi arriva per ultimo al ritrovo paga la birra. Brizio ha già prenotato il bar per tutti.
 T1 | Teddy, Siro, Daniel | Teddy, Siro e Daniel hanno studiato un nuovo giro: dieci chilometri di sterrato, due di asfalto e otto di "ma dove siamo?"
@@ -33,10 +27,8 @@ AM1 | Alessandro e Marco | Alessandro e Marco hanno fatto una scommessa: chi cad
 K1 | Katiusha | Meteo E di ti: domani fango ovunque. Ragazzi, stavolta le moto lavatevele da soli.
 E1 | Erika | Giacu è uscito alle otto per un giro easy. Se lo sentite passare, ditegli che la cena è alle otto… di ieri.
 TU1 | Tutti | Previsioni E di ti: possibilità di fango cento per cento, di birra centodieci, di giro easy zero.
-TU2 | Tutti | Regola numero uno dell'E di ti: quando qualcuno dice "è un giro easy", controllate di avere la pila frontale.
 LU1 | Luigi | Luigi non spegne mai la XR. Al bar la lascia accesa fuori, e quando va in bagno la tiene su di giri col telecomando.
 LU2 | Luigi | Se in salita vedete una XR accesa senza nessuno sopra, non preoccupatevi: Luigi è dietro un albero e non ha il coraggio di spegnerla.
 LU3 | Luigi | Luigi ha fatto il pieno senza spegnere il motore. Il benzinaio ha chiamato i pompieri ed è arrivato Sergio… per allenamento.
 LU4 | Luigi | Luigi si è fermato a fare una foto e la XR si è spenta. L'abbiamo ritrovato tre ore dopo, sudato, con la gamba destra più muscolosa di un ciclista.
 LU5 | Luigi | La moto più veloce della squadra è la XR di Luigi: non frena mai, per paura che si spenga.
-LU6 | Luigi | Luigi ha chiesto a Babbo Natale un solo regalo: il motorino d'avviamento. Babbo Natale ha risposto: "La pedivella è più tradizionale."

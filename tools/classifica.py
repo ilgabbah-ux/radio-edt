@@ -12,7 +12,7 @@ if sys.argv[1]=='conta':
     since=int((time.time()-7*86400)*1000)
     r=json.loads(urllib.request.urlopen(FB+f'?orderBy=%22ts%22&startAt={since}',timeout=20).read() or b'null') or {}
     items=[]
-    for f in sorted(glob.glob(os.path.join(R,'pal','20*.json')))[-10:]:
+    for f in [f for f in sorted(glob.glob(os.path.join(R,'pal','20*.json'))) if os.path.basename(f)[:10]<=datetime.date.today().isoformat()][-8:]:   # solo i giorni già andati in onda (i palinsesti futuri non hanno voti)
         for H in json.load(open(f))['hours']:
             t=H['t']
             for it in H['items']:
@@ -24,7 +24,7 @@ if sys.argv[1]=='conta':
             if a<=ts<b:
                 if it[3]=='song': votes.setdefault(it[0],{'n':0,'e':{}}); votes[it[0]]['n']+=1; votes[it[0]]['e'][v.get('e')]=votes[it[0]]['e'].get(v.get('e'),0)+1
                 break
-    top=sorted(((k,v) for k,v in votes.items() if not k.startswith('s-marocco-adventure')),key=lambda x:-x[1]['n'])[:5]
+    top=sorted(((k,v) for k,v in votes.items() if not k.startswith(('s-marocco-adventure','s-porco','s-bollo','s-costa-gay','s-speaker'))),key=lambda x:-x[1]['n'])[:5]
     # se i voti non bastano, completo con brani a caso (dichiarato nell'annuncio: "scelti dalla redazione")
     rnd=random.Random(datetime.date.today().isoformat())
     pool=[k for k,x in LIB.items() if x['kind']=='song' and k not in dict(top) and not k.startswith(('s-oggi','s-giro-easy-intro','s-porco','s-bollo','s-costa-gay','s-speaker','s-marocco-adventure'))]

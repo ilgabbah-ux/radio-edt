@@ -1,63 +1,75 @@
 {
-"from": "2026-12-02",
+"from": "2026-12-06",
 "items": [
 [
-"lib/w/classifica-2026-12-02-0.m4a",
-15.87,
+"lib/w/classifica-2026-12-06-0.m4a",
+18.6,
 "Classifica EDT – si parte!",
 "sigla"
 ],
 [
-"lib/w/classifica-2026-12-02-1.m4a",
-6.34,
+"lib/w/classifica-2026-12-06-1.m4a",
+6.82,
 "Classifica EDT: numero 5",
 "talk"
 ],
 [
-"s-angelo-potter",
-193.08,
-"#5 · Angelo Potter",
+"s-frattura-easy",
+205.12,
+"#5 · Frattura Easy!",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-02-2.m4a",
-9.86,
+"lib/w/classifica-2026-12-06-2.m4a",
+8.94,
 "Classifica EDT: numero 4",
 "talk"
 ],
 [
-"s-christmas-madness",
-210.28,
-"#4 · Christmas Madness",
+"s-bubi-bubi-dale",
+133.36,
+"#4 · Bubi Bubi Dale",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-02-3.m4a",
-6.34,
+"lib/w/classifica-2026-12-06-3.m4a",
+10.87,
 "Classifica EDT: numero 3",
 "talk"
 ],
 [
-"s-purcello-vs-paletta",
-178.6,
-"#3 · Purcello vs Paletta",
+"s-angelo",
+171.92,
+"#3 · Angelo",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-02-5.m4a",
-8.42,
+"lib/w/classifica-2026-12-06-4.m4a",
+13.16,
+"Classifica EDT: numero 2",
+"talk"
+],
+[
+"s-gas-a-martello-gusta-ranch-reloaded",
+203.0,
+"#2 · Gas a martello – Gusta Ranch Reloaded",
+"song"
+],
+[
+"lib/w/classifica-2026-12-06-5.m4a",
+11.29,
 "Classifica EDT: numero 1",
 "talk"
 ],
 [
-"s-halloween-trial-team-night",
-194.44,
-"#1 · Halloween (Trial Team Night)",
+"s-ansia-da-colonnina",
+214.88,
+"#1 · Ansia da Colonnina",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-02-6.m4a",
-14.57,
+"lib/w/classifica-2026-12-06-6.m4a",
+20.95,
 "Classifica EDT – alla prossima",
 "talk"
 ]

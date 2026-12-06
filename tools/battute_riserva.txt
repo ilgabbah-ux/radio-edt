@@ -31,7 +31,6 @@ T1 | Teddy, Siro, Daniel | Teddy, Siro e Daniel hanno studiato un nuovo giro: di
 T2 | Daniel | Daniel ha montato il navigatore E di ti Nav. Ora sa sempre dov'è, ma purtroppo il resto del gruppo no.
 AM1 | Alessandro e Marco | Alessandro e Marco hanno fatto una scommessa: chi cade per primo offre la cena. Sono quattro giri che mangiano a casa propria.
 K1 | Katiusha | Meteo E di ti: domani fango ovunque. Ragazzi, stavolta le moto lavatevele da soli.
-IS1 | Irina e Svetlana | Il segreto per sopportare un endurista? Lo spritz doppio, e le ferie quando lui va in Marocco.
 E1 | Erika | Giacu è uscito alle otto per un giro easy. Se lo sentite passare, ditegli che la cena è alle otto… di ieri.
 TU1 | Tutti | Previsioni E di ti: possibilità di fango cento per cento, di birra centodieci, di giro easy zero.
 TU2 | Tutti | Regola numero uno dell'E di ti: quando qualcuno dice "è un giro easy", controllate di avere la pila frontale.

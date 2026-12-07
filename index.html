@@ -385,14 +385,14 @@ function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=40').then(d
  .catch(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ora, riprova tra poco.</li>'})}
 let lastDed=0;const ban=document.createElement('div');ban.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9999;max-width:min(560px,92vw);background:#e0262bf2;color:#fff;padding:12px 18px;border-radius:14px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px #0008;transition:transform .35s;cursor:pointer';ban.onclick=()=>ban.style.transform='translate(-50%,-140%)';document.body.appendChild(ban);
 const escD=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function showDed(d){ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160))+' '+segBtn('richieste',d._id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
+/* "la tua canzone parte tra 1 minuto": fascia in alto + notifica del browser (se permessa), anche dopo aver ricaricato la pagina */ window.edtAvvisoCanzone=(st,tit,salva)=>{if(!st||st-60000<Date.now()-30000)return;if(salva)try{localStorage.setItem('edtMia',JSON.stringify({st,tit}))}catch(e){} setTimeout(()=>{const t='🎵 Tra un minuto parte la tua canzone'+(tit?': '+tit:'')+'!';ban.innerHTML='<b>'+escD(t)+'</b>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000);try{if(window.Notification&&Notification.permission==='granted')new Notification('Radio EDT',{body:t,icon:'img/icon-192.png'})}catch(e){}try{localStorage.removeItem('edtMia')}catch(e){}},Math.max(0,st-60000-Date.now()))}; try{const m=JSON.parse(localStorage.getItem('edtMia')||'null');if(m)edtAvvisoCanzone(m.st,m.tit)}catch(e){} function showDed(d){ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160))+' '+segBtn('richieste',d._id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
 function checkNew(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=5').then(d=>{const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(x=>x&&x.ts).sort((x,y)=>x.ts-y.ts);if(!a.length)return;const nw=lastDed?a.filter(x=>x.ts>lastDed):[];lastDed=Math.max(lastDed,a[a.length-1].ts);nw.filter(okDed).forEach((x,i)=>setTimeout(()=>showDed(x),i*9000));if(nw.length)loadReq()}).catch(()=>{})}
 loadReq();setInterval(loadReq,60000);checkNew();setInterval(checkNew,20000);
 fetch('pal/brani.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const sel=$('fBrano');(j.brani||[]).forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.title+(b.notte?' (solo di notte)':'');sel.appendChild(o)});
  const q=$('fCerca');if(q)q.oninput=()=>{const t=q.value.trim().toLowerCase();let first=null;[...sel.options].forEach((o,i)=>{if(!i)return;const ok=!t||o.textContent.toLowerCase().includes(t);o.hidden=!ok;if(ok&&!first)first=o});if(t&&first&&(!sel.value||sel.selectedOptions[0].hidden))sel.value=first.value;if(!t)sel.value=''}}).catch(()=>{});
 form.addEventListener('submit',e=>{e.preventDefault();const name=$('fName').value.trim().slice(0,40),msg=$('fMsg').value.trim().slice(0,280),brano=$('fBrano').value;if(!name){note.textContent='Scrivi il tuo nome.';return}if(!msg&&!brano){note.textContent='Scrivi una dedica o scegli una canzone.';return}try{const l=+localStorage.getItem('edtLast')||0;if(Date.now()-l<60000){note.textContent='Aspetta un minuto prima di mandarne un\'altra.';return}localStorage.setItem('edtLast',Date.now())}catch(e){}if(!okDed({name,msg:msg||'canzone'})){note.textContent='Messaggio non valido (niente link o lettere a caso).';return}send.disabled=true;
  try{localStorage.setItem('edtName',name)}catch(e){}
- note.textContent='Controllo e invio…';modx('/dedica',{name,msg,brano}).then(r=>{if(r.ok){$('fMsg').value='';$('fBrano').value='';note.textContent=r.ora?'Fatto! La tua canzone passa alle '+r.ora+' 🎵':'Mandata! Grazie.';loadReq();if(r.ora)setTimeout(loadOnda,2000)}else note.textContent=r.motivo||'Non accettata.'})
+ note.textContent='Controllo e invio…';const bTit=brano&&$('fBrano').selectedOptions[0]?String($('fBrano').selectedOptions[0].textContent).replace(/\s*\(solo di notte\)\s*$/,''):'';modx('/dedica',{name,msg,brano}).then(r=>{if(r.ok){if(r.st&&window.edtAvvisoCanzone){edtAvvisoCanzone(r.st,bTit,1);try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}$('fMsg').value='';$('fBrano').value='';note.textContent=r.ora?'Fatto! La tua canzone passa alle '+r.ora+' 🎵 (ti avviso un minuto prima)':'Mandata! Grazie.';loadReq();if(r.ora)setTimeout(loadOnda,2000)}else note.textContent=r.motivo||'Non accettata.'})
  .finally(()=>{send.disabled=false})});
 
 /* banner "Installa l'app" per chi apre il sito da Android */
@@ -402,7 +402,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
 {const seen=new Set();let since=Date.now()-5000,lastR=0;
  const fly=e=>{const L=$('rlayer');if(!L)return;const i=document.createElement('i');i.textContent=e;i.style.left=(10+Math.random()*80)+'%';i.style.setProperty('--dx',((Math.random()-.5)*120)+'px');L.appendChild(i);setTimeout(()=>i.remove(),3100)};
  document.querySelectorAll('#reacts button[data-e]').forEach(b=>b.onclick=()=>{const e=b.dataset.e;fly(e);b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),400);if(Date.now()-lastR<1500)return;lastR=Date.now();
-  fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(r=>r&&seen.add(r.name)).catch(()=>{})});
+  modx('/reazione',{e}).then(r=>{if(r&&r.name)seen.add(r.name);else if(r&&r.motivo==='indirizzo sconosciuto')fbx('/reazioni.json',{method:'POST',body:JSON.stringify({e,ts:{'.sv':'timestamp'}})}).then(x=>x&&seen.add(x.name)).catch(()=>{})})});
  const poll=()=>fbx('/reazioni.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;let k=0;for(const [id,r] of Object.entries(o)){if(r.ts>since)since=r.ts;if(seen.has(id))continue;seen.add(id);if(k<12)setTimeout(()=>fly(r.e),180*k++)}}).catch(()=>{});
  setInterval(()=>{if(!document.hidden)poll()},8000);}
 
@@ -428,7 +428,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
   let ok=true;const done=()=>{if(!ok)return;ok=false;busyV=false;if(window.edtDuck)edtDuck(1);setTimeout(playNext,1500)};
   const go=()=>{intro.onended=null;pl.src='data:'+v.m+';base64,'+v.a;pl.onended=done;pl.onerror=done;pl.play().catch(done)};
   intro.currentTime=0;intro.onended=go;intro.onerror=go;intro.play().catch(go);setTimeout(()=>{pl.pause();done()},25000)};
- const pollV=()=>fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);if(segnalati.has('vocali'+id))continue;q.push({...v,_id:id})}playNext()}).catch(()=>{});
+ const pollV=()=>(since=Math.max(since,Date.now()-120000),fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);if(segnalati.has('vocali'+id))continue;q.push({...v,_id:id})}playNext()}).catch(()=>{}));
  setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
 
 /* Riascolta: ultimo TG, Classifica del weekend, Barzellette di Maggie, vocali tutti insieme (la diretta si zittisce mentre riascolti) */
@@ -476,7 +476,7 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  draw();setInterval(draw,20000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612060900';let newV=null;
+const VER='202612071800';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

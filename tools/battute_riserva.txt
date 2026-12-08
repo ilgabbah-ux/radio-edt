@@ -1,13 +1,7 @@
 # Riserva battute APPROVATE dal Gabbah (5/12/2026). Formato: id | personaggio | battuta
 # Usa SOLO queste. Quando ne usi una, spostala in battute_usate.txt (data | personaggio | id | battuta).
-P1 | Paletta | Paletta aveva così paura di rovinare la moto che alla fine l'ha venduta. Problema risolto: niente moto, niente graffi.
 P3 | Paletta | Avvistato il T7 di Paletta fuori dal bar: gomme lucide, carene immacolate, zero fango. La moto più pulita del Piemonte.
-P4 | Paletta | Paletta in fuoristrada col T7: ha preso uno sterrato di dieci metri per entrare nel parcheggio del bar. Poi è tornato indietro e l'ha lavato.
 P5 | Paletta | Consiglio di Paletta "bunny boy": se hai paura di rovinare la moto, vendila e comprane una da Dakar per andare a prendere lo spritz.
 MI1 | Mirco | Mirco va a caccia. Il cinghiale del logo E di ti ha chiesto la mutua anche lui, per sicurezza.
-S2 | Sergio | Allenamento di Sergio: corda, scala, idrante. L'unica cosa che non sa ancora spegnere è il motore della moto di Angelo, che tanto non si accende.
-LI1 | Linus | Linus ha confermato il giro di domenica. Il meteo, appena l'ha saputo, ha confermato la grandine.
-LU1 | Luigi | Luigi non spegne mai la XR. Al bar la lascia accesa fuori, e quando va in bagno la tiene su di giri col telecomando.
-LU2 | Luigi | Se in salita vedete una XR accesa senza nessuno sopra, non preoccupatevi: Luigi è dietro un albero e non ha il coraggio di spegnerla.
 LU3 | Luigi | Luigi ha fatto il pieno senza spegnere il motore. Il benzinaio ha chiamato i pompieri ed è arrivato Sergio… per allenamento.
 LU4 | Luigi | Luigi si è fermato a fare una foto e la XR si è spenta. L'abbiamo ritrovato tre ore dopo, sudato, con la gamba destra più muscolosa di un ciclista.

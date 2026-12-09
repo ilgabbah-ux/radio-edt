@@ -1,6 +1,7 @@
 // Radio EDT – controllo automatico di vocali e dediche (Cloudflare Worker + Workers AI)
 // POST /vocale  {n, a(base64), m, u}   → trascrive, controlla, se ok lo scrive in /vocali
 // POST /dedica  {name, msg, u, brano?} → controlla, se ok la scrive in /richieste; con brano prenota la canzone (vedi prenota)
+// GET  /quando?brano=ID&u=…           → anteprima: a che ora passerebbe la canzone se la dedica partisse adesso (non prenota)
 // GET  /onda?d=AAAA-MM-GG             → canzoni richieste già prenotate quel giorno (sito e app le mettono al posto dei pezzi previsti)
 // POST /segnala {t:'vocali'|'richieste', id, u} → 3 segnalazioni da reti diverse = tolto (e notifica al Gabbah con "Annulla");
 //                                                 il mittente è bloccato solo al secondo contenuto tolto
@@ -87,6 +88,16 @@ export default {
         ctx.waitUntil(cache.put(ck, hit.clone()));
       }
       return new Response(hit.body, { headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    // a che ora passerebbe la canzone se la dedica partisse adesso (anteprima: non prenota niente)
+    if (req.method === 'GET' && url.pathname === '/quando') {
+      const fb = new FB(env), now = Date.now(), id = String(url.searchParams.get('brano') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 80);
+      const u = String(url.searchParams.get('u') || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
+      const B = ((await pagina(ctx, 'pal/brani.json'))?.brani || []).find(b => b.id === id);
+      if (!B) return out({ ok: false, motivo: 'Questo pezzo non si può chiedere.' });
+      if (u && await fb.get(`onda_u/${giorno(now)}/${u}`).catch(() => null)) return out({ ok: false, motivo: 'Oggi hai già chiesto una canzone: domani puoi chiederne un\'altra!' });
+      const P = await prenota1(fb, ctx, B, '', u, '', now, true);
+      return out(P.errore ? { ok: false, motivo: P.errore } : { ok: true, st: P.st, ora: ora(P.st) });
     }
     if (req.method === 'GET' && url.pathname === '/annulla') return annulla(env, url);
     if (req.method !== 'POST') return out({ ok: false, motivo: 'solo POST' }, 405);

@@ -162,6 +162,7 @@ export default {
         await segnaLimiti();
         await fb.post('richieste', { name, msg: B && !msg.startsWith('🎵') ? `🎵 ${B.title} · ${msg}` : msg, u, ts: { '.sv': 'timestamp' } });
         ctx.waitUntil(avvisa(env, `💌 Dedica da ${name}`, (B ? `🎵 ${B.title} alle ${ora(P.st)} · ` : '') + msg));
+        if (SPILLA_RE.test(msg)) ctx.waitUntil(spillaCheck(env, fb, ctx, name, now).catch(() => { }));   // spilla Very Ignorant Person: notifica a parte se ha vinto
         return out({ ok: true, st: P?.st, ora: P ? ora(P.st) : undefined });
       }
 
@@ -189,6 +190,25 @@ export default {
     }
   },
 };
+
+// SPILLA VERY IGNORANT PERSON · chi manda una dedica con "così si fa" entro 15 minuti dal richiamo in onda vince la spilla (una per nome)
+const SPILLA_RE = /cos[iìí]'?\s*si\s*fa/i;
+async function spillaCheck(env, fb, ctx, name, now) {
+  const dd = new Date(now).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+  const pal = await pagina(ctx, `pal/${dd}.json`); if (!pal || !pal.hours) return;
+  let r = 0;
+  for (const H of pal.hours) { let q = H.t; for (const it of H.items) { if (it[0] === 'j-spilla-richiamo' && now >= q && now <= q + 15 * 60e3) r = q; q += (it.length > 4 ? it[4] : it[1]) * 1000; } }
+  if (!r) return;
+  const k = String(name).toLowerCase().replace(/[^a-z0-9àèéìòù]/g, '').slice(0, 40) || 'anonimo';
+  if (await fb.get(`spilla/vincitori/${k}`)) return;   // l'ha già vinta
+  const tutti = (await fb.get('spilla/vincitori', '?shallow=true')) || {}, n = Object.keys(tutti).length + 1;
+  await fb.put(`spilla/vincitori/${k}`, { name, ts: now, richiamo: r, n });
+  if (!env.NTFY_TOPIC) return;
+  await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    topic: env.NTFY_TOPIC, title: `🏆 SPILLA VINTA: ${name}`, priority: 5, tags: ['trophy', 'radio'],
+    message: `${name} ha mandato «così si fa» ${Math.round((now - r) / 60e3)} min dopo il richiamo delle ${ora(r)}. Vincitore n. ${n} dalla radio. Siiiii così si fa!`,
+    click: 'https://ilgabbah-ux.github.io/radio-edt/admin.html' }) }).catch(() => { });
+}
 
 // notifica al Gabbah sul telefono (app ntfy, canale segreto NTFY_TOPIC); se manca il segreto non fa niente
 async function avvisa(env, titolo, testo, click, actions) {

@@ -1510,5 +1510,14 @@
   "src": "WA Purcello canzone 6",
   "xmas": false,
   "xf": 0.9
+ },
+ {
+  "id": "s-gusta-ranch-purcello-chitarra",
+  "title": "Gusta Ranch – Purcello alla chitarra",
+  "kind": "song",
+  "dur": 257.96,
+  "src": "VID-20261203-WA0042.mp4",
+  "xmas": false,
+  "xf": 1.5
  }
 ]

@@ -39,6 +39,7 @@ Ogni nuova versione dell'app di prova va pubblicata in `app/RadioEDT-prova.apk` 
 le app di prova installate la scaricano da sole all'apertura. L'APK va firmato sempre con la stessa chiave di debug
 (copia sul Mac in "Radio EDT/app/firma (NON PERDERE)/debug.keystore"), altrimenti l'aggiornamento non si installa.
 
+- Pronto Purcello (11–12): blocco fisso alle 11:30 con v-tsm-intro-1..4 (Purcello presenta) + 2 cover s-tsm-* di fila, chiusura fissa 11:54 con s-gusta-ranch-purcello-chitarra (gira solo lì). È nel codice di palinsesto.py.
 - Spot The Sound Machine (v-spot-tsm-1..4, concerto 22/1/2027 al Paddock Kafe di Poirino): voci in lib_extra.json con campi from/to, si spengono da sole dal 23/1; non toglierli prima.
 - Spot pubblicitari fissi in tools/lib_extra.json (non toglierli): Visionottica Testa (v-spot-visionottica, Svetlana/Katiusha/Irina) alle ~8:50, 13:50, 18:50 tutti i giorni.
 - Ascoltatori: `python3 tools/ascolti.py 7` (dati anonimi Firebase /ascolti) → riporta nel riepilogo della domenica ascoltatori al giorno e programmi più seguiti.

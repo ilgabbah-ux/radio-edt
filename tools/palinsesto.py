@@ -68,6 +68,8 @@ for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
 SONGS=[x['id'] for x in LIB if x['kind']=='song']
 GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|set(XMAS)|INTRO]
+SOLO_PURCELLO={'s-gusta-ranch-purcello-chitarra'}   # chiusura fissa di Pronto Purcello (11:54), non gira altrove
+GEN_DAY=[s for s in GEN_DAY if s not in SOLO_PURCELLO]
 JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id'] and not x['id'].startswith('j-pub-') and 'spilla' not in x['id']]
 SLOG=[x['id'] for x in LIB if x['id'].startswith('j-slogan-')]   # slogan della radio: inizio di ogni ora + metà dei jingle
 PUBS=[x['id'] for x in LIB if x['kind']=='pub' and 'spilla' not in x['id']]
@@ -133,6 +135,15 @@ def make_day(d, tg=None, recent=None):
             if _it[3]=='song': LASTT[_it[0]]=T0+_q; dc[_it[0]]=dc.get(_it[0],0)+1; recent.append(_it[0])
             _q+=PL(_it)
         blk={x[0] for x in CLF['items'] if x[3]=='song'} if (CLF and d.weekday()>=5 and 8<=h<=11 and d.isoformat()>=CLF['from']) else set()   # brani della classifica: non prima né subito dopo
+        if p=='purcello':   # Pronto Purcello: blocco fisso "The Sound Machine live" alle 11:30 (Purcello presenta 2 cover di fila) e chiusura con Purcello alla chitarra
+            tsm=[x for x in POOL['purcello'] if x.startswith('s-tsm-') and x in M]
+            pair=sorted(tsm,key=lambda s:(dc.get(s,0),LASTT.get(s,-1e9),rnd.random()))[:2]
+            for k,sid in enumerate(pair): dc[sid]=dc.get(sid,0)+1; LASTT[sid]=T0+1800+k*240; recent.append(sid)
+            if pair and 'v-tsm-intro-1' in VOCI: spec.append((1800,[V(f'v-tsm-intro-{d.toordinal()%4+1}','Purcello presenta: The Sound Machine live')]+[S(x) for x in pair]))
+            if 's-gusta-ranch-purcello-chitarra' in M:
+                g='s-gusta-ranch-purcello-chitarra'; dc[g]=dc.get(g,0)+1; LASTT[g]=T0+3200; spec.append((3200,S(g)))
+            spec.sort(key=lambda x:x[0])
+            blk=blk|(set(tsm)-set(pair))   # le altre cover della band non escono sparse nell'ora: solo nel blocco
         allp=GEN_DAY+(POOL['notte'] if p=='notte' else [])
         nextp={prog_of((h+k)%24) for k in (1,2,3)}-{p}
         mx=lambda s: CAPN if s in NOVITA else CAP

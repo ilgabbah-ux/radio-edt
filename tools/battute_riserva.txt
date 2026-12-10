@@ -1,7 +1,2 @@
 # Riserva battute APPROVATE dal Gabbah (5/12/2026). Formato: id | personaggio | battuta
 # Usa SOLO queste. Quando ne usi una, spostala in battute_usate.txt (data | personaggio | id | battuta).
-P5 | Paletta | Consiglio di Paletta "bunny boy": se hai paura di rovinare la moto, vendila e comprane una da Dakar per andare a prendere lo spritz.
-MI1 | Mirco | Mirco va a caccia. Il cinghiale del logo E di ti ha chiesto la mutua anche lui, per sicurezza.
-LU4 | Luigi | Luigi si è fermato a fare una foto e la XR si è spenta. L'abbiamo ritrovato tre ore dopo, sudato, con la gamba destra più muscolosa di un ciclista.
-PR1 | Paletta | Paletta ha montato le borse sul T7 per un viaggio impegnativo: il bar nuovo, quello dall'altra parte della piazza.
-PR10 | Sergio | Sergio si allena per il concorso dei pompieri salendo sulla scala tutti i giorni. In moto, invece, sale solo sul cavalletto.

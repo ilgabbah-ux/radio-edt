@@ -32,6 +32,12 @@ onAuthStateChanged(auth,u=>{user=u;$('login').textContent=u?'Esci':'Accedi con G
  $('who').textContent='Collegato come '+u.email+(u.email!=='ilgabbah@gmail.com'?' — questo account non può cancellare.':'');$('pan').hidden=false;load()});
 async function del(path,li){if(!confirm('Cancellare davvero? Sparisce subito da sito e app.'))return;const tok=await user.getIdToken();
  const r=await fetch(FB+'/'+path+'.json?auth='+tok,{method:'DELETE'});if(r.ok)li.remove();else alert('Non riuscito ('+r.status+')')}
+/* spilla Very Ignorant Person: orari in cui è passato il richiamo (dal palinsesto dei giorni delle dediche) */
+const spillaDed=v=>/cos[iìí]'?\s*si\s*fa/i.test(String(v&&v.msg||''));
+async function richiami(tss){const days=[...new Set(tss.map(t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'})))],out=[];
+ for(const ds of days){const p=await fetch('pal/'+ds+'.json?'+Date.now()).then(r=>r.json()).catch(()=>null);if(!p)continue;
+  for(const H of p.hours){let q=H.t;for(const it of H.items){if(it[0]==='j-spilla-richiamo')out.push(q);q+=(it.length>4?it[4]:it[1])*1000}}}
+ return out}
 async function load(){
  const v=await fetch(FB+'/vocali.json?orderBy=%22ts%22&limitToLast=30').then(r=>r.json()).catch(()=>null)||{};
  const vl=Object.entries(v).filter(([,x])=>x&&x.ts).sort((a,b)=>b[1].ts-a[1].ts);$('voc').innerHTML=vl.length?'':'<li class="empty">Nessun vocale.</li>';
@@ -39,6 +45,8 @@ async function load(){
   li.querySelector('.pl').onclick=()=>{pl.src='data:'+(x.m||'audio/mp4')+';base64,'+x.a;pl.play()};li.querySelector('.del').onclick=()=>del('vocali/'+id,li);$('voc').appendChild(li)}
  const d=await fetch(FB+'/richieste.json?orderBy=%22ts%22&limitToLast=40').then(r=>r.json()).catch(()=>null)||{};
  const dl=Object.entries(d).filter(([,x])=>x&&x.ts).sort((a,b)=>b[1].ts-a[1].ts);$('ded').innerHTML=dl.length?'':'<li class="empty">Nessuna dedica.</li>';
- for(const[id,x]of dl){const li=document.createElement('li');li.innerHTML='<div class="t"><b>'+esc(x.name)+'</b>: '+esc(x.msg)+'<small>'+when(x.ts)+'</small></div><button class="del">Cancella</button>';
+ const rich=await richiami(dl.map(([,x])=>x.ts)),vinti=new Set(),esito={};
+ for(const[id,x]of dl.slice().reverse()){if(!spillaDed(x))continue;const n=String(x.name||'').trim().toLowerCase(),r=rich.find(t=>x.ts>=t&&x.ts<=t+15*60e3);esito[id]=!r?'❌ SPILLA: nessun richiamo nei 15 minuti prima':vinti.has(n)?'⚠️ SPILLA: '+esc(x.name)+' l\'ha già vinta':(vinti.add(n),'✅ SPILLA VINTA · richiamo delle '+new Date(r).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}))}
+ for(const[id,x]of dl){const li=document.createElement('li');li.innerHTML='<div class="t"><b>'+esc(x.name)+'</b>: '+esc(x.msg)+'<small>'+when(x.ts)+'</small>'+(esito[id]?'<small><b>'+esito[id]+'</b></small>':'')+'</div><button class="del">Cancella</button>';
   li.querySelector('.del').onclick=()=>del('richieste/'+id,li);$('ded').appendChild(li)}}
 </script></body></html>

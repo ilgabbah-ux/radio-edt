@@ -1456,5 +1456,59 @@
   "dur": 17.5,
   "src": "p-pub-spilla-linus.mp3",
   "xmas": false
+ },
+ {
+  "id": "s-tsm-learn-to-fly",
+  "title": "Learn to Fly – The Sound Machine (cover Foo Fighters)",
+  "kind": "song",
+  "dur": 235.45,
+  "src": "WA Purcello canzone 1",
+  "xmas": false,
+  "xf": 0.9
+ },
+ {
+  "id": "s-tsm-rockin-in-the-free-world",
+  "title": "Rockin' in the Free World – The Sound Machine (cover Neil Young)",
+  "kind": "song",
+  "dur": 338.57,
+  "src": "WA Purcello canzone 2",
+  "xmas": false,
+  "xf": 0.9
+ },
+ {
+  "id": "s-tsm-thunderstruck",
+  "title": "Thunderstruck – The Sound Machine (cover AC/DC)",
+  "kind": "song",
+  "dur": 225.44,
+  "src": "WA Purcello canzone 3",
+  "xmas": false,
+  "xf": 0.9
+ },
+ {
+  "id": "s-tsm-no-surrender",
+  "title": "No Surrender – The Sound Machine (cover Bruce Springsteen)",
+  "kind": "song",
+  "dur": 266.14,
+  "src": "WA Purcello canzone 4",
+  "xmas": false,
+  "xf": 0.9
+ },
+ {
+  "id": "s-tsm-long-way-to-the-top",
+  "title": "Long Way to the Top – The Sound Machine (cover AC/DC)",
+  "kind": "song",
+  "dur": 167.45,
+  "src": "WA Purcello canzone 5",
+  "xmas": false,
+  "xf": 0.9
+ },
+ {
+  "id": "s-tsm-hammer-to-fall",
+  "title": "Hammer to Fall – The Sound Machine (cover Queen)",
+  "kind": "song",
+  "dur": 154.33,
+  "src": "WA Purcello canzone 6",
+  "xmas": false,
+  "xf": 0.9
  }
 ]

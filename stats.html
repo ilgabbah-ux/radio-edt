@@ -26,7 +26,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 </main>
 <script>
 const FB='https://radio-edt-default-rtdb.europe-west1.firebasedatabase.app',$=id=>document.getElementById(id);
-const PROG=[['Notte Ignorante',0,6],['Sveglia Easy',6,9],['Prima Marcia',9,11],['Officina Rock',11,12],['Trattoria Gusta Ranch',12,14],["L'Ora degli Opossum",14,17],['Donne & Spritz',17,19],['Pronto Purcello',19,21],['Gabbah Night',21,23],['Notte Ignorante',23,24]];
+const PROG=[['Notte Ignorante',0,6],['Sveglia Easy',6,9],['Prima Marcia',9,11],['Pronto Purcello',11,12],['Trattoria Gusta Ranch',12,14],["L'Ora degli Opossum",14,17],['Donne & Spritz',17,19],['Officina Rock',19,21],['Gabbah Night',21,23],['Notte Ignorante',23,24]];
 const iso=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(d);
 const days=[...Array(14)].map((_,i)=>iso(new Date(Date.now()-(13-i)*864e5)));
 const count=(o)=>o?Object.keys(o).length:0;

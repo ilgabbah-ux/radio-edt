@@ -27,7 +27,7 @@ Il TG del Gabbah è giornaliero: vedi `tools/TG.md`.
 
 Voci ElevenLabs (model_id eleven_v4, generations_count 1): Costa d5aq7SPPlFdLuBivODyV, Miti ehDo2S3O4QrHlbEmoaoA, Linus pmEPcOoVpj60IczsK1Mt,
 Angelo P6fExca9aUjiGSYEmuvr, Gusta FU3Z2wRTFlYUCtPTYooS, Erika A0fYvjG1BzKZpMZH7Orb, Sergione 9TAAE2PIfUmJnOyCPFQu, Mirco zOKyCJJpDxRyDqKSdptk,
-Svetlana h9lZ6idL2GeKKarend4L, Katiusha 6Q6pz5rSDEoPiYWAGxZb, Irina pg6wvUIFOFVwycShHpZP, Purcello gjPPpOqtyRozWhl7Loww, Renard Y1h2sg7p1f4pG3xQNkL0 (Officina Rock 11–12, base tools/beds/rock.m4a),
+Svetlana h9lZ6idL2GeKKarend4L, Katiusha 6Q6pz5rSDEoPiYWAGxZb, Irina pg6wvUIFOFVwycShHpZP, Purcello gjPPpOqtyRozWhl7Loww, Renard Y1h2sg7p1f4pG3xQNkL0 (Officina Rock 19–21, base tools/beds/rock.m4a),
 Gabbah eZvVH4Fw9PHd2RmA5XnA, Casco Parlante s2wvuS7SwITYg8dqsJdn, Maggie m8F8F2jyrUFZrIlGrm0e.
 
 Regole testi: PRIMA leggi `tools/BATTUTE.md` e `tools/battute_usate.txt` e aggiornalo dopo (vale per tutti i parlati, anche quelli di metà settimana); italiano, goliardico EDT; "EDT" si scrive "E di ti"; niente battute sulla moglie di Angelo; battute su Renard e Linus
@@ -53,7 +53,7 @@ Solo il punto 3 (parlati), con 6 slot diversi da quelli rifatti domenica (guarda
 - Pubblicità in blocchi a :20 (60% delle ore) e :50 (Visionottica), con jingle j-pub-in / j-pub-out se esistono.
 - Spot delle maglie: la copertina è img/song/<id spot>.jpg (640x640, foto della maglia dal sito EDT); per uno spot nuovo di una maglia aggiungi la sua immagine, poi rigenera il palinsesto.
 - Rotazione v2 (3/12/2026): stesso brano mai entro 2 ore (GAP in palinsesto.py; in Officina Rock può scendere a 75 min per restare nel genere), versioni dello stesso brano (II, III, Irish, ska, Edition) a 2 ore; tetto 6 passaggi/giorno, 7 per NOVITA (tenere al massimo ~8 novità, le più recenti). L'ultimo brano dell'ora non viene più troncato: il generatore incastra 1–2 brani interi e chiude con jingle/spot. 75% dei brani pescati dal genere del programma; i brani di un programma in arrivo nelle 3 ore successive vengono tenuti da parte. I brani in classifica non passano nelle ore attorno alla Classifica.
-- Nomi dei programmi dal 3/12/2026: Notte Ignorante, Sveglia Easy, Prima Marcia (ex Giro Easy, Linus 9–11), Officina Rock (ex Rock+, Renard 11–12), Trattoria Gusta Ranch (ex Pranzo Ignorante), L'Ora degli Opossum, Donne & Spritz (ex Aperitivo EDT), Pronto Purcello (ex Soccorso Purcello), Gabbah Night (ex Battle & Festa), Classifica EDT. Le chiavi interne (giro, rock, pranzo, aperitivo, purcello, battle) e gli id dei parlati (v-giro-*, v-rock-* ...) restano uguali. "Giro Easy" resta il nome dei brani e del gioco.
+- Nomi dei programmi dal 3/12/2026: Notte Ignorante, Sveglia Easy, Prima Marcia (ex Giro Easy, Linus 9–11), Officina Rock (ex Rock+, Renard 19–21 dal 11/12), Trattoria Gusta Ranch (ex Pranzo Ignorante), L'Ora degli Opossum, Donne & Spritz (ex Aperitivo EDT), Pronto Purcello (ex Soccorso Purcello, 11–12 dal 11/12), Gabbah Night (ex Battle & Festa), Classifica EDT. Le chiavi interne (giro, rock, pranzo, aperitivo, purcello, battle) e gli id dei parlati (v-giro-*, v-rock-* ...) restano uguali. "Giro Easy" resta il nome dei brani e del gioco.
 
 ## Moderazione automatica (dal 4/12/2026)
 Vocali e dediche NON si scrivono più direttamente su Firebase: passano dal Worker Cloudflare `radio-edt-moderazione`

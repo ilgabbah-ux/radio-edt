@@ -263,10 +263,10 @@
   ]
  },
  {
-  "id": "v-annuncio-rock",
-  "title": "Tra poco: Officina Rock",
+  "id": "v-annuncio-purcello",
+  "title": "Tra poco: Pronto Purcello",
   "kind": "talk",
-  "dur": 8.5,
+  "dur": 8.9,
   "prog": "giro",
   "hour": 10,
   "at": 3300
@@ -276,7 +276,7 @@
   "title": "Tra poco: Trattoria Gusta Ranch",
   "kind": "talk",
   "dur": 9.2,
-  "prog": "rock",
+  "prog": "purcello",
   "hour": 11,
   "at": 3300
  },
@@ -299,10 +299,10 @@
   "at": 3300
  },
  {
-  "id": "v-annuncio-purcello",
-  "title": "Tra poco: Pronto Purcello",
+  "id": "v-annuncio-rock",
+  "title": "Tra poco: Officina Rock",
   "kind": "talk",
-  "dur": 8.9,
+  "dur": 8.5,
   "prog": "aperitivo",
   "hour": 18,
   "at": 3300
@@ -312,7 +312,7 @@
   "title": "Tra poco: Gabbah Night",
   "kind": "talk",
   "dur": 8.2,
-  "prog": "purcello",
+  "prog": "rock",
   "hour": 20,
   "at": 3300
  },
@@ -326,10 +326,10 @@
   "at": 3300
  },
  {
-  "id": "v-annuncio-rock",
-  "title": "Tra poco: Officina Rock",
+  "id": "v-annuncio-purcello",
+  "title": "Tra poco: Pronto Purcello",
   "kind": "talk",
-  "dur": 8.5,
+  "dur": 8.9,
   "prog": "classifica",
   "hour": 10,
   "at": 3300,

@@ -43,7 +43,7 @@ TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spe
  'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Donne & Spritz – sigla','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Pronto Purcello – sigla',
  'v-purcello-chiamata':'Pronto Purcello: la chiamata','v-battle-sigla':'Gabbah Night – sigla','v-battle-dedica':'La dedica del Gabbah','v-edt-news':'EDT News',
  'v-maggie-1':'Le Barzellette di Maggie','v-maggie-2':'Le Barzellette di Maggie','v-maggie-3':'Le Barzellette di Maggie'}
-def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'rock' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'purcello' if h<21 else 'battle'
+def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'purcello' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'rock' if h<21 else 'battle'   # dal 11/12/2026 Pronto Purcello alle 11 (Purcello la sera non può), Officina Rock 19-21
 NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speaker-test','s-valkyrie-kick','s-notturna',
  's-same-blood','s-kick-up-the-dust','s-mud-monster','s-the-mud-critter','s-stan-del-gabbah-sad-to-mad','s-hell-can-wait','s-ethereal-hammer'}  # hardcore/hardstyle: solo notte
 XMAS=['s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness','s-panettonata-nel-fango','s-panettonata-nel-fango-ii','s-christmas-madness-2','s-christmas-madness-2-irish']

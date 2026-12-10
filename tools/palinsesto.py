@@ -114,7 +114,7 @@ def make_day(d, tg=None, recent=None):
         if h==8: spec.append((3420,V('v-sveglia-passaggio',TITLES['v-sveglia-passaggio'])))
         if h==13: spec.append((1800,V('v-pranzo-sfogo-erika',TITLES['v-pranzo-sfogo-erika'])))
         for e in EXTRA:
-            if e.get('prog')==p and e.get('hour',h)==h and e.get('days',[d.weekday()]).count(d.weekday()):
+            if e.get('prog')==p and e.get('hour',h)==h and e.get('days',[d.weekday()]).count(d.weekday()) and e.get('from','0000')<=d.isoformat()<=e.get('to','9999'):   # from/to: spot a tempo (es. concerti)
                 if e.get('rot'):   # spot a rotazione: ogni fascia e ogni giorno una versione diversa
                     r=e['rot'][(d.toordinal()+e.get('rotk',0))%len(e['rot'])]; it=[r[0],r[1],r[2],e.get('kind','talk')]; spec.append((e.get('at',2100),BLOCCO(rnd,it) if r[0].startswith('v-spot') else it))
                 else: spec.append((e.get('at',2100),[e['id'],e['dur'],e['title'],e.get('kind','talk')]))

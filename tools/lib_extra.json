@@ -337,5 +337,335 @@
    5,
    6
   ]
+ },
+ {
+  "id": "v-spot-tsm-3",
+  "title": "Spot – The Sound Machine live (Svetlana)",
+  "kind": "talk",
+  "dur": 17.84,
+  "prog": "purcello",
+  "hour": 11,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2026-12-11",
+  "to": "2026-12-31",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-3",
+  "title": "Spot – The Sound Machine live (Svetlana)",
+  "kind": "talk",
+  "dur": 17.84,
+  "prog": "rock",
+  "hour": 19,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2026-12-11",
+  "to": "2026-12-31",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-1",
+  "title": "Spot – The Sound Machine live (Purcello)",
+  "kind": "talk",
+  "dur": 23.8,
+  "prog": "sveglia",
+  "hour": 8,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-1",
+    23.8,
+    "Spot – The Sound Machine live (Purcello)"
+   ],
+   [
+    "v-spot-tsm-2",
+    21.06,
+    "Spot – The Sound Machine live (Gabbah)"
+   ],
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-01",
+  "to": "2027-01-21",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-1",
+  "title": "Spot – The Sound Machine live (Purcello)",
+  "kind": "talk",
+  "dur": 23.8,
+  "prog": "purcello",
+  "hour": 11,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-1",
+    23.8,
+    "Spot – The Sound Machine live (Purcello)"
+   ],
+   [
+    "v-spot-tsm-2",
+    21.06,
+    "Spot – The Sound Machine live (Gabbah)"
+   ],
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 1,
+  "from": "2027-01-01",
+  "to": "2027-01-21",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-1",
+  "title": "Spot – The Sound Machine live (Purcello)",
+  "kind": "talk",
+  "dur": 23.8,
+  "prog": "opossum",
+  "hour": 15,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-1",
+    23.8,
+    "Spot – The Sound Machine live (Purcello)"
+   ],
+   [
+    "v-spot-tsm-2",
+    21.06,
+    "Spot – The Sound Machine live (Gabbah)"
+   ],
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 2,
+  "from": "2027-01-01",
+  "to": "2027-01-21",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-1",
+  "title": "Spot – The Sound Machine live (Purcello)",
+  "kind": "talk",
+  "dur": 23.8,
+  "prog": "aperitivo",
+  "hour": 17,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-1",
+    23.8,
+    "Spot – The Sound Machine live (Purcello)"
+   ],
+   [
+    "v-spot-tsm-2",
+    21.06,
+    "Spot – The Sound Machine live (Gabbah)"
+   ],
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 3,
+  "from": "2027-01-01",
+  "to": "2027-01-21",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-1",
+  "title": "Spot – The Sound Machine live (Purcello)",
+  "kind": "talk",
+  "dur": 23.8,
+  "prog": "rock",
+  "hour": 20,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-1",
+    23.8,
+    "Spot – The Sound Machine live (Purcello)"
+   ],
+   [
+    "v-spot-tsm-2",
+    21.06,
+    "Spot – The Sound Machine live (Gabbah)"
+   ],
+   [
+    "v-spot-tsm-3",
+    17.84,
+    "Spot – The Sound Machine live (Svetlana)"
+   ]
+  ],
+  "rotk": 4,
+  "from": "2027-01-01",
+  "to": "2027-01-21",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "giro",
+  "hour": 9,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "purcello",
+  "hour": 11,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "pranzo",
+  "hour": 13,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "opossum",
+  "hour": 15,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "aperitivo",
+  "hour": 17,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "rock",
+  "hour": 19,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-spot-tsm-4",
+  "title": "Spot – The Sound Machine: è stasera!",
+  "kind": "talk",
+  "dur": 7.96,
+  "prog": "battle",
+  "hour": 21,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-tsm-4",
+    7.96,
+    "Spot – The Sound Machine: è stasera!"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2027-01-22",
+  "to": "2027-01-22",
+  "nota": "concerto The Sound Machine 22/1/2027"
  }
 ]

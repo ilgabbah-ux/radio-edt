@@ -39,6 +39,7 @@ Ogni nuova versione dell'app di prova va pubblicata in `app/RadioEDT-prova.apk` 
 le app di prova installate la scaricano da sole all'apertura. L'APK va firmato sempre con la stessa chiave di debug
 (copia sul Mac in "Radio EDT/app/firma (NON PERDERE)/debug.keystore"), altrimenti l'aggiornamento non si installa.
 
+- Spot The Sound Machine (v-spot-tsm-1..4, concerto 22/1/2027 al Paddock Kafe di Poirino): voci in lib_extra.json con campi from/to, si spengono da sole dal 23/1; non toglierli prima.
 - Spot pubblicitari fissi in tools/lib_extra.json (non toglierli): Visionottica Testa (v-spot-visionottica, Svetlana/Katiusha/Irina) alle ~8:50, 13:50, 18:50 tutti i giorni.
 - Ascoltatori: `python3 tools/ascolti.py 7` (dati anonimi Firebase /ascolti) → riporta nel riepilogo della domenica ascoltatori al giorno e programmi più seguiti.
 - Dopo ogni `make_pages3.py` controlla la sintassi prima del push: `python3 -c "import re;open('/tmp/all.js','w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',open('index.html').read(),re.S)))" && node --check /tmp/all.js` (un errore blocca tutta la radio sul sito).

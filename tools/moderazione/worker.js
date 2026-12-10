@@ -192,7 +192,7 @@ export default {
 };
 
 // SPILLA VERY IGNORANT PERSON · chi manda una dedica con "così si fa" entro 15 minuti dal richiamo in onda vince la spilla (una per nome)
-const SPILLA_RE = /cos[iìí]'?\s*si\s*fa/i;
+const SPILLA_RE = /cos[iìí].?\s*si\s*fa/i;
 async function spillaCheck(env, fb, ctx, name, now) {
   const dd = new Date(now).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
   const pal = await pagina(ctx, `pal/${dd}.json`); if (!pal || !pal.hours) return;
@@ -201,7 +201,7 @@ async function spillaCheck(env, fb, ctx, name, now) {
   if (!r) return;
   const k = String(name).toLowerCase().replace(/[^a-z0-9àèéìòù]/g, '').slice(0, 40) || 'anonimo';
   if (await fb.get(`spilla/vincitori/${k}`)) return;   // l'ha già vinta
-  const tutti = (await fb.get('spilla/vincitori', '?shallow=true')) || {}, n = Object.keys(tutti).length + 1;
+  const tutti = (await fb.get('spilla/vincitori', '&shallow=true')) || {}, n = Object.keys(tutti).length + 1;
   await fb.put(`spilla/vincitori/${k}`, { name, ts: now, richiamo: r, n });
   if (!env.NTFY_TOPIC) return;
   await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({

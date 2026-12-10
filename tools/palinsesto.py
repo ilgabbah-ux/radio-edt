@@ -68,9 +68,10 @@ for _k in POOL:
     if _k!='notte': POOL[_k]=[s for s in POOL[_k] if s not in NIGHT_ONLY]
 SONGS=[x['id'] for x in LIB if x['kind']=='song']
 GEN_DAY=[s for s in SONGS if s not in NIGHT_ONLY|set(XMAS)|INTRO]
-JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id'] and not x['id'].startswith('j-pub-')]
+JING=[x['id'] for x in LIB if x['kind']=='jingle' and 'natale' not in x['id'] and 'notteignorante' not in x['id'] and 'chiusura' not in x['id'] and 'slogan' not in x['id'] and not x['id'].startswith('j-pub-') and 'spilla' not in x['id']]
 SLOG=[x['id'] for x in LIB if x['id'].startswith('j-slogan-')]   # slogan della radio: inizio di ogni ora + metà dei jingle
-PUBS=[x['id'] for x in LIB if x['kind']=='pub']
+PUBS=[x['id'] for x in LIB if x['kind']=='pub' and 'spilla' not in x['id']]
+SPILLA_PUBS=[x['id'] for x in LIB if x['kind']=='pub' and 'spilla' in x['id']]   # spot della spilla: solo nel blocco delle :20, massimo 5 al giorno (7-22)
 JOLLY=['v-giro-consiglio','v-giro-bollettino','v-giro-collezione','v-purcello-chiamata','v-aperitivo-regola','v-pranzo-ricetta','v-battle-dedica','v-rock-playlist','v-rock-volume','v-pranzo-sfogo-erika','v-promo-dediche']
 JOLLY=[x for x in JOLLY if x in VOCI]
 XJ=[x['id'] for x in LIB if 'natale' in x['id'] and x['kind']=='jingle']   # jingle di Natale (solo a dicembre)
@@ -86,7 +87,9 @@ for _k,_v in POOL.items():
     for _s in _v: HOME.setdefault(_s,set()).add(_k)
 GAP=120; FGAP=120; CAP=6; CAPN=7   # minuti minimi tra due passaggi dello stesso brano / tra due versioni; tetto al giorno (normale / novità)
 TLAST={}   # parlato -> ultimo giorno in cui è andato in onda
+SPILLA_H={}   # giorno -> ore in cui passa il richiamo della spilla
 def make_day(d, tg=None, recent=None):
+    _r=random.Random('spilla'+d.isoformat()); SPILLA_H[d.isoformat()]={_r.randint(9,12),_r.randint(14,17),_r.randint(19,22)}   # mattina, pomeriggio, sera: mai due richiami vicini
     rnd=random.Random(d.isoformat()); recent=recent if recent is not None else []
     start=datetime.datetime(d.year,d.month,d.day,tzinfo=TZ); nxt=start+datetime.timedelta(days=1)
     hours=[]; t=start; tc={}; lasth={}; dc={}   # dc: quante volte è già passato ogni brano oggi (max 6)
@@ -119,7 +122,8 @@ def make_day(d, tg=None, recent=None):
         if 7<=h<=22 and p not in ('rock','classifica') and not any(2100<=x[0]<=2900 for x in spec):   # un parlato in più verso :40
             jc=[x for x in JOLLY if x not in P['talk'] and tc.get(x,0)<2 and lasth.get(x,-9)<h-3]
             if jc: jj=rnd.choice(jc); tc[jj]=tc.get(jj,0)+1; lasth[jj]=h; spec.append((2400+rnd.randint(-90,90),V(jj,TITLES.get(jj,'Radio EDT'))))
-        if PUBS and rnd.random()<0.6 and not any(x[0]==1200 for x in spec): spec.append((1200,BLOCCO(rnd,S(rnd.choice(PUBS)))))   # pubblicità alle :20
+        if h in SPILLA_H.get(d.isoformat(),()) and 'j-spilla-richiamo' in M: spec.append((rnd.choice((600,1500,2400,3000))+rnd.randint(-120,120),S('j-spilla-richiamo')))   # spilla Very Ignorant Person: richiamo 3 volte al giorno (9-22), poi 15 minuti per la dedica
+        if PUBS and rnd.random()<0.6 and not any(x[0]==1200 for x in spec): spec.append((1200,BLOCCO(rnd,S(SPILLA_PUBS[(d.toordinal()+dc.get('_spilla',0))%len(SPILLA_PUBS)] if SPILLA_PUBS and 7<=h<=22 and dc.get('_spilla',0)<5 and rnd.random()<0.6 and not dc.__setitem__('_spilla',dc.get('_spilla',0)+1) else rnd.choice(PUBS)))))   # pubblicità alle :20
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']
         if p=='rock': gen=pool[:]   # Officina Rock (ex Rock+): solo rock

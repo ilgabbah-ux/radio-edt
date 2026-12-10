@@ -1408,5 +1408,53 @@
   "src": "Panettonata nel Fango (versione 2).mp3",
   "xmas": true,
   "xf": 0.9
+ },
+ {
+  "id": "j-spilla-richiamo",
+  "title": "Il richiamo della spilla Very Ignorant Person",
+  "kind": "jingle",
+  "dur": 11.8,
+  "src": "j-spilla-richiamo.mp3",
+  "xmas": false
+ },
+ {
+  "id": "p-pub-spilla-gabbah",
+  "title": "Spilla Very Ignorant Person – il Gabbah",
+  "kind": "pub",
+  "dur": 27.2,
+  "src": "p-pub-spilla-gabbah.mp3",
+  "xmas": false
+ },
+ {
+  "id": "p-pub-spilla-svetlana",
+  "title": "Spilla Very Ignorant Person – Svetlana",
+  "kind": "pub",
+  "dur": 18.8,
+  "src": "p-pub-spilla-svetlana.mp3",
+  "xmas": false
+ },
+ {
+  "id": "p-pub-spilla-katiusha",
+  "title": "Spilla Very Ignorant Person – Katiusha",
+  "kind": "pub",
+  "dur": 20.0,
+  "src": "p-pub-spilla-katiusha.mp3",
+  "xmas": false
+ },
+ {
+  "id": "p-pub-spilla-angelo",
+  "title": "Spilla Very Ignorant Person – Angelo",
+  "kind": "pub",
+  "dur": 14.0,
+  "src": "p-pub-spilla-angelo.mp3",
+  "xmas": false
+ },
+ {
+  "id": "p-pub-spilla-linus",
+  "title": "Spilla Very Ignorant Person – Linus",
+  "kind": "pub",
+  "dur": 17.5,
+  "src": "p-pub-spilla-linus.mp3",
+  "xmas": false
  }
 ]

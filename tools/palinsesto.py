@@ -19,7 +19,7 @@ def S(i):
     if x['kind']=='song' and x.get('xf',0)>=0.2: it.append(round(x['dur']-x['xf'],2))   # dissolvenza: il pezzo dopo parte sulla coda (sfumata) del brano
     return it
 PL=lambda it: it[4] if len(it)>4 else it[1]
-NOVITA={'s-il-re-dell-ignoranza','s-christmas-madness-2','s-christmas-madness-2-irish','s-turbo-purcello','s-salvatore-da-dietro','s-the-saviour','s-spinta-divina','s-febbre-a-quaranta'}   # brani nuovi: girano di più per 3-4 settimane, poi togli da qui
+NOVITA={'s-panettonata-nel-fango','s-panettonata-nel-fango-ii','s-il-re-dell-ignoranza','s-christmas-madness-2','s-christmas-madness-2-irish','s-turbo-purcello','s-salvatore-da-dietro','s-the-saviour','s-spinta-divina','s-febbre-a-quaranta'}   # brani nuovi: girano di più per 3-4 settimane, poi togli da qui
 def BLOCCO(rnd,spot):   # blocco pubblicità come in radio: jingle di apertura, spot, jingle di chiusura
     J=[x for x in ('j-pub-in','j-pub-out') if x in M]
     a=S('j-pub-in') if 'j-pub-in' in J else S(rnd.choice(JING)); b=S('j-pub-out') if 'j-pub-out' in J else S(rnd.choice(SLOG or JING))
@@ -46,7 +46,7 @@ TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spe
 def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'rock' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'purcello' if h<21 else 'battle'
 NIGHT_ONLY={'s-porco-dio','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-speaker-test','s-valkyrie-kick','s-notturna',
  's-same-blood','s-kick-up-the-dust','s-mud-monster','s-the-mud-critter','s-stan-del-gabbah-sad-to-mad','s-hell-can-wait','s-ethereal-hammer'}  # hardcore/hardstyle: solo notte
-XMAS=['s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness','s-panettonata-fango','s-christmas-madness-2','s-christmas-madness-2-irish']
+XMAS=['s-jingle-brap','s-all-i-want-for-xmas-is-edt','s-christmas-madness','s-panettonata-nel-fango','s-panettonata-nel-fango-ii','s-christmas-madness-2','s-christmas-madness-2-irish']
 INTRO=set()   # dal 3/12/2026 'Oggi Giro Easy – intro 26' e 'Giro Easy Extended' girano come brani normali (di casa in Giro Easy)
 POOL={
  'notte':['s-same-blood','s-stan-del-gabbah-sad-to-mad','s-notturna','s-edt-assietta-rock','s-marocco-adventure-hook-sabbia','s-valkyrie-kick','s-hell-can-wait','s-ethereal-hammer','s-porco-dio','s-speaker-test','s-bollo-addio-pieno-porco-dio','s-costa-gay','s-gas-a-martello-gusta-ranch-reloaded','s-fango-senza-pieta','s-mud-monster','s-the-mud-critter','s-euro-zero-inferno','s-i-re-dell-ignoranza-4x4','s-supereroi-contro-le-gev','s-kick-up-the-dust','s-hackerato','s-marocco-adventure-dune-run','s-marocco-adventure-gas-aperto','s-la-solitudine-della-t7','s-camomilla-vibes'],

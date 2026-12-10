@@ -1390,5 +1390,23 @@
   "src": "Brindisi tra i Filari (Motovigna 2026 - Cap. 4) (2).m4a",
   "xmas": false,
   "xf": 1.0
+ },
+ {
+  "id": "s-panettonata-nel-fango",
+  "title": "Panettonata nel Fango",
+  "kind": "song",
+  "dur": 187.6,
+  "src": "Panettonata nel Fango.mp3",
+  "xmas": true,
+  "xf": 0.9
+ },
+ {
+  "id": "s-panettonata-nel-fango-ii",
+  "title": "Panettonata nel Fango II",
+  "kind": "song",
+  "dur": 203.8,
+  "src": "Panettonata nel Fango (versione 2).mp3",
+  "xmas": true,
+  "xf": 0.9
  }
 ]

@@ -68,6 +68,7 @@ h2{font-size:30px;margin-bottom:14px}
 .lcd{background:#1d1a08;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 2px #000,inset 0 0 26px rgba(255,210,31,.12);font-family:"Share Tech Mono",monospace;color:var(--lcd);text-shadow:0 0 8px rgba(255,210,31,.55);overflow:hidden}
 .lcd .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.85;white-space:nowrap}
 .lcd .row span:first-child{overflow:hidden;text-overflow:ellipsis}
+.stm{display:inline-block;margin:2px 0 6px;padding:5px 12px;border-radius:999px;background:#1db954;color:#06140a;font-weight:700;font-size:14px;text-decoration:none}.stm:hover{filter:brightness(1.1)}
 .now{font-size:clamp(20px,3.6vw,32px);line-height:1.15;margin:8px 0 4px;white-space:nowrap;overflow:hidden}
 .now span{display:inline-block}.now.scroll span{animation:marq 9s ease-in-out infinite alternate}
 @keyframes marq{0%,25%{transform:translateX(0)}75%,100%{transform:translateX(var(--d,0px))}}
@@ -153,6 +154,7 @@ body.carMode{overflow:hidden}
         <div class="row"><span id="hourLbl">RADIO EDT</span><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span id="clock">--:--</span></div>
         <div class="now" id="now"><span id="nowT">Premi play per andare in onda</span></div>
         <div class="next" id="next">&nbsp;</div>
+        <a class="stm" id="stm" hidden target="_blank" rel="noopener">🎧 Ti piace? <b>Salvala su Spotify</b></a>
         <div class="bar"><i id="prog"></i></div>
       </div>
     </div>
@@ -287,6 +289,7 @@ function tick(){const now=Date.now();if(!TL.length||idxAt(now)<0){ensure(now).th
  const i=on&&ci>=0?ci:idxAt(now),c=TL[i],n=TL[i+1];const clock=hhmm(now);
  const lbl=progName(c.prog).toUpperCase();$('hourLbl').textContent=lbl;$('clock').textContent=clock;
  marquee($('now'),$('nowT'),c.title);const nx=on?(n?'Dopo: '+n.title:''):'In onda ora su '+progName(c.prog)+(progHosts(c.prog)?' con '+progHosts(c.prog):'')+(gArmed?' · clicca ovunque per accendere':' · premi play');$('next').textContent=nx;
+ {const u=STM[c.id]&&STM[c.id].u,e=$('stm');if(u){if(e.href!==u)e.href=u;e.hidden=false}else e.hidden=true}
  const pr=Math.min(100,Math.max(0,(now-c.st)/(c.en-c.st)*100))+'%';$('prog').style.width=pr;
  if($('car')&&!$('car').hidden){$('cClock').textContent=clock;$('cHour').textContent=progName(c.prog);$('cNow').textContent=c.title;$('cNext').textContent=nx;$('cProg').style.width=pr}
  const art=coverOf(c);if(artP!==art){artP=art;$('cover').src=art}if(lastP!==c.prog){lastP=c.prog;selH=null;renderAll(true)}
@@ -322,6 +325,8 @@ function vcFineMk(){let lag=.8,rate=1,seekAt=0,rates=null;
   if(Math.abs(d)>1.5){setR(P,1);P.seekTo(Math.max(0,el+lag),true);seekAt=now;return}
   const a=Math.abs(d);if(rate!==1&&a<.05){setR(P,1);return}if(a<.12&&rate===1)return;
   setR(P,d>.5?1.5:d>0?1.25:d<-.5?.5:.75)}}}
+/* link alle piattaforme (smart link Ditto) dei brani usciti */ let STM={};fetch('pal/streaming.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{STM=j||{}}).catch(()=>{});
+window.edtStm=t=>{for(const k in STM)if(STM[k].t===t)return STM[k].u;return null};
 const VF=vcFineMk();
 let VC={},yt=null,ytReady=false,vcCur=null,vcDone=null;
 fetch('pal/videoclip.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{VC=j}).catch(()=>{});
@@ -387,7 +392,7 @@ function loadReq(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=40').then(d
  .catch(()=>{list.innerHTML='<li class="note">Le richieste non si caricano ora, riprova tra poco.</li>'})}
 let lastDed=0;const ban=document.createElement('div');ban.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9999;max-width:min(560px,92vw);background:#e0262bf2;color:#fff;padding:12px 18px;border-radius:14px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px #0008;transition:transform .35s;cursor:pointer';ban.onclick=()=>ban.style.transform='translate(-50%,-140%)';document.body.appendChild(ban);
 const escD=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* "la tua canzone parte tra 1 minuto": fascia in alto + notifica del browser (se permessa), anche dopo aver ricaricato la pagina */ window.edtAvvisoCanzone=(st,tit,salva)=>{if(!st||st-60000<Date.now()-30000)return;if(salva)try{localStorage.setItem('edtMia',JSON.stringify({st,tit}))}catch(e){} setTimeout(()=>{const t='🎵 Tra un minuto parte la tua canzone'+(tit?': '+tit:'')+'!';ban.innerHTML='<b>'+escD(t)+'</b>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000);try{if(window.Notification&&Notification.permission==='granted')new Notification('Radio EDT',{body:t,icon:'img/icon-192.png'})}catch(e){}try{localStorage.removeItem('edtMia')}catch(e){}},Math.max(0,st-60000-Date.now()))}; try{const m=JSON.parse(localStorage.getItem('edtMia')||'null');if(m)edtAvvisoCanzone(m.st,m.tit)}catch(e){} function showDed(d){if(spillaDed(d))return;ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160))+' '+segBtn('richieste',d._id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
+/* "la tua canzone parte tra 1 minuto": fascia in alto + notifica del browser (se permessa), anche dopo aver ricaricato la pagina */ window.edtAvvisoCanzone=(st,tit,salva)=>{if(!st||st-60000<Date.now()-30000)return;if(salva)try{localStorage.setItem('edtMia',JSON.stringify({st,tit}))}catch(e){} setTimeout(()=>{const t='🎵 Tra un minuto parte la tua canzone'+(tit?': '+tit:'')+'!';ban.innerHTML='<b>'+escD(t)+'</b>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',12000);try{if(window.Notification&&Notification.permission==='granted')new Notification('Radio EDT',{body:t,icon:'img/icon-192.png'})}catch(e){}try{localStorage.removeItem('edtMia')}catch(e){}},Math.max(0,st-60000-Date.now()));setTimeout(()=>{const u=window.edtStm&&edtStm(tit);if(!u)return;ban.innerHTML='🎧 <b>Ti piace «'+escD(tit)+'»?</b><br><a href="'+u+'" target="_blank" rel="noopener" style="color:#1db954;font-weight:700">Salvala su Spotify e nelle tue playlist</a>';ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',15000)},Math.max(0,st+90000-Date.now()))}; try{const m=JSON.parse(localStorage.getItem('edtMia')||'null');if(m)edtAvvisoCanzone(m.st,m.tit)}catch(e){} function showDed(d){if(spillaDed(d))return;ban.innerHTML='📩 <b>Nuova dedica da '+escD(String(d.name).slice(0,40))+'</b><br>'+escD(String(d.msg).slice(0,160))+' '+segBtn('richieste',d._id);ban.style.transform='translate(-50%,0)';clearTimeout(ban._t);ban._t=setTimeout(()=>ban.style.transform='translate(-50%,-140%)',8000)}
 function checkNew(){fbx('/richieste.json?orderBy=%22ts%22&limitToLast=5').then(d=>{const a=Object.entries(d||{}).map(([k,v])=>({...v,_id:k})).filter(x=>x&&x.ts).sort((x,y)=>x.ts-y.ts);if(!a.length)return;const nw=lastDed?a.filter(x=>x.ts>lastDed):[];lastDed=Math.max(lastDed,a[a.length-1].ts);nw.filter(okDed).forEach((x,i)=>setTimeout(()=>showDed(x),i*9000));if(nw.length)loadReq()}).catch(()=>{})}
 loadReq();setInterval(loadReq,60000);checkNew();setInterval(checkNew,20000);
 fetch('pal/brani.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const sel=$('fBrano');(j.brani||[]).forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.title+(b.notte?' (solo di notte)':'');sel.appendChild(o)});
@@ -484,7 +489,7 @@ sb.onclick=()=>{const m=$('fMsg'),n=$('fName');m.value='SIIII così si fa! 🏆'
 setInterval(()=>{const now=Date.now();let r=null;for(const it of TL)if(it.id==='j-spilla-richiamo'&&now>=it.st&&now<it.st+9e5)r=it;if(!r){sb.style.display='none';return}const l=Math.floor((r.st+9e5-now)/1000);sb.querySelector('.t').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');sb.style.display='flex'},1000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612111320';let newV=null;
+const VER='202612111730';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

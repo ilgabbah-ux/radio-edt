@@ -667,5 +667,66 @@
   "from": "2027-01-22",
   "to": "2027-01-22",
   "nota": "concerto The Sound Machine 22/1/2027"
+ },
+ {
+  "id": "v-stm-linus",
+  "title": "Linus: la playlist della radio su Spotify",
+  "kind": "talk",
+  "dur": 11.32,
+  "prog": "giro",
+  "hour": 9,
+  "at": 1200,
+  "nota": "parlati Spotify 11/12"
+ },
+ {
+  "id": "v-stm-costa",
+  "title": "Costa: le canzoni sono anche su Spotify",
+  "kind": "talk",
+  "dur": 10.04,
+  "prog": "pranzo",
+  "hour": 12,
+  "at": 1200,
+  "nota": "parlati Spotify 11/12"
+ },
+ {
+  "id": "v-stm-katiusha",
+  "title": "Katiusha: il tasto verde",
+  "kind": "talk",
+  "dur": 9.08,
+  "prog": "opossum",
+  "hour": 14,
+  "at": 2100,
+  "nota": "parlati Spotify 11/12"
+ },
+ {
+  "id": "v-stm-angelo",
+  "title": "Angelo: salvala su Spotify",
+  "kind": "talk",
+  "dur": 9.56,
+  "prog": "opossum",
+  "hour": 16,
+  "at": 1200,
+  "nota": "parlati Spotify 11/12"
+ },
+ {
+  "id": "v-stm-svetlana",
+  "title": "Svetlana: IlGabbah su Spotify",
+  "kind": "talk",
+  "dur": 11.72,
+  "prog": "aperitivo",
+  "hour": 17,
+  "at": 1200,
+  "nota": "parlati Spotify 11/12"
+ },
+ {
+  "id": "v-stm-irina",
+  "title": "Irina: Christmas Madness Irish in anteprima",
+  "kind": "talk",
+  "dur": 12.28,
+  "prog": "battle",
+  "hour": 22,
+  "at": 1200,
+  "nota": "parlati Spotify 11/12",
+  "to": "2026-12-21"
  }
 ]

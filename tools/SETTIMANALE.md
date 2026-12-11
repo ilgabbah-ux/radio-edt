@@ -71,3 +71,5 @@ Nel riepilogo della domenica aggiungi la sezione "Richieste" con `python3 tools/
 divisi tra già usciti su Spotify (pal/streaming.json) e NON ancora usciti = candidati da pubblicare con Ditto (li sceglie il Gabbah).
 `pal/streaming.json` = {id brano: {u: smart link ditto.fm, t: titolo}}: sito e app mostrano «Ti piace? Salvala su Spotify» sul brano in onda
 e dopo una canzone richiesta. Quando un brano nuovo esce su Ditto, aggiungi qui il suo smart link (dashboard Ditto › uscita › Get Your SmartLink).
+Parlati Spotify fissi (lib/v-stm-*.m4a, testi approvati dal Gabbah l'11/12, `tools/stm_parlati.py`): Linus 9:20, Costa 12:20, Katiusha 14:35, Angelo 16:20, Svetlana 17:20;
+Irina (anteprima e pre-save Christmas Madness Irish) 22:20 fino al 21/12. Sono in lib_extra.json: non toglierli.

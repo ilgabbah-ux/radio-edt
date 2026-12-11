@@ -56,99 +56,117 @@
  },
  {
   "id": "v-spot-visionottica",
-  "title": "Spot – Visionottica Testa",
+  "title": "Spot – Visionottica Testa (Il sorpasso)",
   "kind": "talk",
-  "dur": 29.1,
+  "dur": 34.0,
   "prog": "sveglia",
   "hour": 8,
   "at": 3000,
   "rot": [
    [
     "v-spot-visionottica",
-    29.1,
-    "Spot – Visionottica Testa"
+    34.0,
+    "Spot – Visionottica Testa (Il sorpasso)"
    ],
    [
     "v-spot-visionottica-2",
-    34.6,
+    32.9,
     "Spot – Visionottica Testa (Il navigatore)"
    ],
    [
     "v-spot-visionottica-3",
-    31.1,
-    "Spot – Visionottica Testa (Occhiali da sole)"
+    33.0,
+    "Spot – Visionottica Testa (Controsole)"
    ],
    [
     "v-spot-visionottica-4",
-    32.1,
+    32.2,
     "Spot – Visionottica Testa (La lavagna del bar)"
+   ],
+   [
+    "v-spot-visionottica-5",
+    33.1,
+    "Spot – Visionottica Testa (L'ottico)"
    ]
   ],
-  "rotk": 0
+  "rotk": 0,
+  "nota": "spot nuovi 11/12 (sconto 20%, Ci vedi o ci fai?)"
  },
  {
   "id": "v-spot-visionottica",
-  "title": "Spot – Visionottica Testa",
+  "title": "Spot – Visionottica Testa (Il sorpasso)",
   "kind": "talk",
-  "dur": 29.1,
+  "dur": 34.0,
   "prog": "pranzo",
   "hour": 13,
   "at": 3000,
   "rot": [
    [
     "v-spot-visionottica",
-    29.1,
-    "Spot – Visionottica Testa"
+    34.0,
+    "Spot – Visionottica Testa (Il sorpasso)"
    ],
    [
     "v-spot-visionottica-2",
-    34.6,
+    32.9,
     "Spot – Visionottica Testa (Il navigatore)"
    ],
    [
     "v-spot-visionottica-3",
-    31.1,
-    "Spot – Visionottica Testa (Occhiali da sole)"
+    33.0,
+    "Spot – Visionottica Testa (Controsole)"
    ],
    [
     "v-spot-visionottica-4",
-    32.1,
+    32.2,
     "Spot – Visionottica Testa (La lavagna del bar)"
+   ],
+   [
+    "v-spot-visionottica-5",
+    33.1,
+    "Spot – Visionottica Testa (L'ottico)"
    ]
   ],
-  "rotk": 1
+  "rotk": 1,
+  "nota": "spot nuovi 11/12 (sconto 20%, Ci vedi o ci fai?)"
  },
  {
   "id": "v-spot-visionottica",
-  "title": "Spot – Visionottica Testa",
+  "title": "Spot – Visionottica Testa (Il sorpasso)",
   "kind": "talk",
-  "dur": 29.1,
+  "dur": 34.0,
   "prog": "aperitivo",
   "hour": 18,
   "at": 3000,
   "rot": [
    [
     "v-spot-visionottica",
-    29.1,
-    "Spot – Visionottica Testa"
+    34.0,
+    "Spot – Visionottica Testa (Il sorpasso)"
    ],
    [
     "v-spot-visionottica-2",
-    34.6,
+    32.9,
     "Spot – Visionottica Testa (Il navigatore)"
    ],
    [
     "v-spot-visionottica-3",
-    31.1,
-    "Spot – Visionottica Testa (Occhiali da sole)"
+    33.0,
+    "Spot – Visionottica Testa (Controsole)"
    ],
    [
     "v-spot-visionottica-4",
-    32.1,
+    32.2,
     "Spot – Visionottica Testa (La lavagna del bar)"
+   ],
+   [
+    "v-spot-visionottica-5",
+    33.1,
+    "Spot – Visionottica Testa (L'ottico)"
    ]
   ],
-  "rotk": 2
+  "rotk": 2,
+  "nota": "spot nuovi 11/12 (sconto 20%, Ci vedi o ci fai?)"
  },
  {
   "id": "v-vota",

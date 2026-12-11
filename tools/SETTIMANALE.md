@@ -65,3 +65,9 @@ bloccati insulti pesanti seri, razzismo/odio, sesso esplicito, minacce, dati per
 Tasto "⚑ Segnala" su sito e app: 2 segnalazioni da reti diverse = tolto per tutti + mittente bloccato (/bloccati).
 Nel riepilogo della domenica aggiungi una riga "Moderazione" dai numeri di `curl https://radio-edt-moderazione.radio-edt.workers.dev/riepilogo?giorni=7`
 (vocali/dediche passati e bloccati, tolti per segnalazioni, motivi). Il Gabbah non deve moderare a mano; admin.html resta solo per emergenze.
+
+## Canzoni richieste e streaming (dall'11/12/2026)
+Nel riepilogo della domenica aggiungi la sezione "Richieste" con `python3 tools/richieste.py 7`: brani più richiesti con le dediche,
+divisi tra già usciti su Spotify (pal/streaming.json) e NON ancora usciti = candidati da pubblicare con Ditto (li sceglie il Gabbah).
+`pal/streaming.json` = {id brano: {u: smart link ditto.fm, t: titolo}}: sito e app mostrano «Ti piace? Salvala su Spotify» sul brano in onda
+e dopo una canzone richiesta. Quando un brano nuovo esce su Ditto, aggiungi qui il suo smart link (dashboard Ditto › uscita › Get Your SmartLink).

@@ -11,7 +11,4 @@ Q8 | Sergio | Sergio ha detto che non va in moto fino a marzo. Al ritrovo però 
 Q9 | Angelo | Angelo ha trovato il libretto di manutenzione della sua moto. L'ultima pagina compilata ha ancora il timbro della lira.
 Q10 | Luigi | Luigi ha messo la XR in garage in discesa, col muso verso la porta. Dice che è il suo piano di evacuazione.
 Q11 | Purcello | La band di Purcello ha una regola alle prove: chi stona paga la birra. Purcello ha già offerto tre giri al batterista.
-Q12 | Gusta | Al Gusta Ranch per la Christmas Madness 2 la griglia è così grande che Sergio l'ha segnata come esercitazione.
 Q13 | Gabbah | Il Gabbah ha messo il femore di titanio sotto la protezione di Miti. Ora ha anche lui un Protettore personale.
-Q14 | Linus | Linus ha scritto il programma del giro di domenica: partenza alle nove, arrivo "dipende".
-Q15 | Renard | Renard ha messo un cartello in officina: "Se la moto fa un rumore strano, prima alzate la musica. Se lo sentite ancora, entrate".

@@ -262,6 +262,15 @@
   "xf": 0.3
  },
  {
+  "id": "s-brrr-que-frio",
+  "title": "BRRR (Qué Frío)",
+  "kind": "song",
+  "dur": 135.6,
+  "src": "BRRR (Qué Frío).mp3",
+  "xmas": false,
+  "xf": 0.3
+ },
+ {
   "id": "j-jingle-12-gabbah",
   "title": "Radio EDT",
   "kind": "jingle",

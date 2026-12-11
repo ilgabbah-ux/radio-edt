@@ -253,6 +253,15 @@
   "xf": 1.05
  },
  {
+  "id": "s-edt-battle-luigi-vs-albo",
+  "title": "EDT Battle – Luigi vs Albo",
+  "kind": "song",
+  "dur": 216.0,
+  "src": "EDT BATTLE - LUIGI VS ALBO.mp3",
+  "xmas": false,
+  "xf": 0.3
+ },
+ {
   "id": "j-jingle-12-gabbah",
   "title": "Radio EDT",
   "kind": "jingle",

@@ -9,6 +9,7 @@ RUB = os.path.join(R, 'img', 'rub'); SONG = os.path.join(R, 'img', 'song'); PROG
 
 # id (o slot del parlato settimanale) -> chiave dell'immagine in img/rub/  (le regole sono in ordine)
 RULES = [
+    (r'oroscopo', 'oroscopo'),   # Le Stelle di Katiusha (giorno/AAAA-MM-GG/oroscopo.m4a)
     (r'^v-opossum-(nav|quiz|mutua|riunione|meteo|spesa|protettore|meccanica|foto|ritrovo|gara|salvataggio)$', lambda m: 'opo-' + m.group(1)),
     (r'^(v-notte-fango|v-notte-ascolto|j-slogan-casco|j-jingle-11-casco)$', 'casco'),
     (r'^v-sveglia-(colazione|check|passaggio)$', 'costamiti'),
@@ -32,6 +33,7 @@ RULES = [
 ]
 # parlati del giorno (giorno/...) e classifica (lib/w/classifica...): dal titolo
 TITLE_RULES = [
+    (r'Stelle di Katiusha', 'oroscopo'),
     (r'meteo', 'meteo'), (r'dedich', 'dediche'), (r'Casco', 'casco'), (r'Linus', 'linus'), (r'Renard', 'renard'),
     (r'Gusta', 'gusta'), (r'Erika', 'erika'), (r'Purcello', 'purcello'), (r'Opossum|Mirco|Sergione', 'opossum'),
     (r'Costa|Miti', 'costamiti'), (r'Grazie|Svetlana|Katiusha|Irina', 'tregrazie'), (r'Gabbah', 'dedica'),

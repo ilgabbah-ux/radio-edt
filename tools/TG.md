@@ -39,6 +39,16 @@ Voce Maggie m8F8F2jyrUFZrIlGrm0e (eleven_v4, generations_count 1). Poi, per ognu
 `python3 tools/clip.py AAAA-MM-GG 8 5 "Le Barzellette di Maggie" b3.mp3 --al-posto-di v-maggie-3`
 (fai prima le barzellette e poi gli altri parlati: devono essere pronte entro le 7:10).
 
+## Le Stelle di Katiusha – l'oroscopo del giorno (ogni giorno, rubrica approvata dal Gabbah il 12/12)
+Se `giorno/AAAA-MM-GG/oroscopo.m4a` esiste già, salta. Altrimenti scrivi un oroscopo NUOVO per tutti i 12 segni (~1:40 di voce, ~280 parole):
+parodia dell'astrologo da TV, Katiusha seria e drammatica ma con previsioni assurde (pianeti che trovano parcheggio, spritz, capi, messaggi non letti…).
+Apertura «Buongiorno, anime inquiete. Sono Katiusha, e le stelle oggi mi hanno parlato…» con una battuta diversa ogni giorno; chiusura
+«Le stelle hanno parlato…» + battuta + «Radio E di ti, se non la ascolti sei gheiòver!». Una frase (max due) per segno, battute mai ripetute:
+leggi e aggiorna `tools/oroscopo_usate.txt` (una riga per battuta). NIENTE battute sugli amici EDT (scelta del Gabbah: così il testo non va approvato ogni giorno),
+niente malattie, morti, politica. Tag ElevenLabs ammessi: [mysterious] [dramatic] [pause] [whispering] [softly] [excited].
+Voce Katiusha 6Q6pz5rSDEoPiYWAGxZb (eleven_v4, generations_count 1) → /tmp/oroscopo.mp3, poi `python3 tools/oroscopo.py AAAA-MM-GG /tmp/oroscopo.mp3`
+(va in onda 8:40, 12:50, 16:40, 21:40 e finisce in Riascolta). Salva il testo in `giorno/AAAA-MM-GG/oroscopo.txt`. Committa anche lib/x-giorno-*-oroscopo.m4a e img/song/.
+
 ## Pronuncia
 Nei testi per la voce scrivi sempre "E di ti" (mai EDT) e "gev" in minuscolo (mai GEV, altrimenti la legge lettera per lettera; in inglese, es. "Fuck the GEV", scrivi "Fuck the jev").
 

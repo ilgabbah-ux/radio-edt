@@ -13,7 +13,7 @@
 <style>
 .reacts{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
 .past{list-style:none;margin:0;padding:0;display:grid;gap:6px}.past li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.past time{font-family:"Share Tech Mono",monospace;color:#ffd21f;min-width:44px}.past span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.past img{width:36px;height:36px;border-radius:6px;object-fit:cover}
-.rias{display:grid;gap:10px}.rias .ri{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.rias .ri b{display:block}.rias .ri small{color:var(--mut)}.rias .ri div{flex:1;min-width:0}.rias button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid #e0262b;background:#1d1d22;color:#ffd21f;font-size:18px;cursor:pointer}
+.rias{display:grid;gap:10px}.rias .ri{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.rias .ri b{display:block}.rias .ri small{color:var(--mut)}.rias .ri div{flex:1;min-width:0}.rias .ri button.shr{border-radius:10px;min-width:0;min-height:38px;font-size:.8rem;padding:4px 10px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}.rias button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid #e0262b;background:#1d1d22;color:#ffd21f;font-size:18px;cursor:pointer}
 .send.voc{background:#1d1d22;border:2px solid #e0262b;color:#fff}
 .reacts .rnote{flex-basis:100%;text-align:center;color:#9a968e;font-size:12px}
 .reacts span{color:#cfc6b8;font-size:14px;margin-right:4px}
@@ -439,7 +439,12 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  const pollV=()=>(since=Math.max(since,Date.now()-120000),fbx('/vocali.json?orderBy=%22ts%22&startAt='+since).then(o=>{if(!o)return;for(const[id,v]of Object.entries(o)){if(v.ts>=since)since=v.ts+1;if(seen.has(id)||!v.a||String(v.n).startsWith('ztest')||!okDed({name:v.n,msg:'vocale'}))continue;seen.add(id);if(segnalati.has('vocali'+id))continue;q.push({...v,_id:id})}playNext()}).catch(()=>{}));
  setInterval(()=>{if(!document.hidden||(window.edtOn&&edtOn()))pollV()},15000);}
 
-/* Riascolta: ultimo TG, Classifica del weekend, Barzellette di Maggie, vocali tutti insieme (la diretta si zittisce mentre riascolti) */
+/* condividi un riascolto: link alla pagina riascolta.html (si apre anche senza app) */
+window.edtShareRias=async(t,sub,files,c,btn)=>{const u=new URL('riascolta.html',location.href);u.search='';u.searchParams.set('t',t.replace(/^\W+\s*/u,''));if(sub)u.searchParams.set('s',sub);u.searchParams.set('f',files.join(','));if(c)u.searchParams.set('c',c);
+ const link=u.toString(),txt='🎧 '+t.replace(/^\W+\s*/u,'')+(sub?' ('+sub+')':'')+' su Radio EDT';
+ try{if(navigator.share){await navigator.share({title:txt,text:txt,url:link});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(txt+' '+link);if(btn){const o=btn.textContent;btn.textContent='✅ Link copiato';setTimeout(()=>btn.textContent=o,2500)}}catch(e){prompt('Copia il link:',link)}};
+/* Riascolta: ultimo TG, Classifica del weekend, Barzellette di Maggie, oroscopo di Katiusha, vocali tutti insieme (la diretta si zittisce mentre riascolti) */
 {const box=$('rias');if(box){const pl=new Audio();let cur=null,queue=[],onIt=null;
  const day=o=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date(Date.now()-o*864e5));
  const quando=(o,d)=>o===0?'di oggi':o===1?'di ieri':'di '+new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short'})+' '+d.slice(8)+'/'+d.slice(5,7);
@@ -448,15 +453,21 @@ try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standal
  pl.onended=next;pl.onerror=next;
  const row=(t,s,files,opt)=>{opt=opt||{};const d=document.createElement('div');d.className='ri';d.innerHTML='<button aria-label="Ascolta">▶</button><div><b>'+escD(t)+'</b><small>'+escD(s)+'</small></div>';
   const b=d.querySelector('button'),sm=d.querySelector('small');b._end=()=>{sm.textContent=s;if(opt.end)opt.end()};
-  b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.textContent='⏸';if(window.edtDuck)edtDuck(0);queue=files.map((f,i)=>({f,i}));onIt=opt.item?(i=>opt.item(i,sm)):null;next()};box.appendChild(d);return d};
+  b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.textContent='⏸';if(window.edtDuck)edtDuck(0);queue=files.map((f,i)=>({f,i}));onIt=opt.item?(i=>opt.item(i,sm)):null;next()};
+  if(opt.share){const x=document.createElement('button');x.className='shr';x.textContent='🔗 Condividi';x.title='Condividi questo riascolto';x.onclick=()=>edtShareRias(t,opt.share.s,files,opt.share.c,x);d.appendChild(x)}box.appendChild(d);return d};
+ const dm=d=>d.slice(8)+'/'+d.slice(5,7);
  (async()=>{box.innerHTML='';
-  for(let o=0;o<3;o++){const d=day(o);const r=await fetch('tg/'+d+'.m4a',{method:'HEAD'}).catch(()=>null);if(r&&r.ok){row('Il TG del Gabbah',o?'del '+d.slice(8)+'/'+d.slice(5,7):'di oggi',['tg/'+d+'.m4a']);break}}
+  for(let o=0;o<3;o++){const d=day(o);const r=await fetch('tg/'+d+'.m4a',{method:'HEAD'}).catch(()=>null);if(r&&r.ok){row('Il TG del Gabbah',o?'del '+d.slice(8)+'/'+d.slice(5,7):'di oggi',['tg/'+d+'.m4a'],{share:{s:'del '+dm(d),c:'img/prog/tg.jpg'}});break}}
   const c=await fetch('tools/classifica.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
-  if(c&&c.items)row('La Classifica EDT','del weekend · dal 5° al 1°',c.items.map(i=>String(i[0]).startsWith('lib/')?i[0]:'lib/'+i[0]+'.m4a'));
+  if(c&&c.items)row('La Classifica EDT','del weekend · dal 5° al 1°',c.items.map(i=>String(i[0]).startsWith('lib/')?i[0]:'lib/'+i[0]+'.m4a'),{share:{s:'del weekend · dal 5° al 1°',c:'img/prog/classifica.jpg'}});
   /* le barzellette dell'ultimo giorno di scuola già andate in onda */
   for(let o=0;o<7;o++){const d=day(o);const p=await fetch('pal/'+d+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);if(!p||!p.hours)continue;
    const f=[];for(const h of p.hours){let t=h.t;for(const it of h.items||[]){if(/Barzellette di Maggie/i.test(it[2])&&t<=Date.now())f.push(String(it[0]).includes('/')?it[0]:'lib/'+it[0]+'.m4a');t+=it[1]*1000}}
-   if(f.length){row('😂 Le Barzellette di Maggie',quando(o,d)+' · '+f.length+(f.length>1?' barzellette di fila':' barzelletta'),f,{item:(i,sm)=>sm.textContent='Barzelletta '+(i+1)+' di '+f.length});break}}
+   if(f.length){row('😂 Le Barzellette di Maggie',quando(o,d)+' · '+f.length+(f.length>1?' barzellette di fila':' barzelletta'),f,{item:(i,sm)=>sm.textContent='Barzelletta '+(i+1)+' di '+f.length,share:{s:'del '+dm(d),c:'img/prog/maggie.jpg'}});break}}
+  /* l'oroscopo di Katiusha: l'ultimo già andato in onda (fino a 7 giorni indietro) */
+  for(let o=0;o<7;o++){const d=day(o);const p=await fetch('pal/'+d+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);if(!p||!p.hours)continue;
+   let f=null;for(const h of p.hours){let t=h.t;for(const it of h.items||[]){if(!f&&/Stelle di Katiusha/i.test(it[2])&&t<=Date.now())f=String(it[0]).includes('/')?it[0]:'lib/'+it[0]+'.m4a';t+=it[1]*1000}}
+   if(f){row('🔮 Le Stelle di Katiusha','l\'oroscopo '+quando(o,d)+' · tutti i 12 segni',[f],{share:{s:'l\'oroscopo del '+dm(d),c:'img/rub/oroscopo.jpg'}});break}}
   /* i vocali degli ascoltatori (ultimi 7 giorni) tutti in una riga: partono uno dopo l'altro, dal più recente */
   const v=await fbx('/vocali.json?orderBy=%22ts%22&limitToLast=15').catch(()=>null);
   const vs=Object.entries(v||{}).map(([k,x])=>({...x,_id:k})).filter(x=>x&&x.a&&x.ts>Date.now()-7*864e5&&!String(x.n).startsWith('ztest')&&okDed({name:x.n,msg:'vocale'})&&!segnalati.has('vocali'+x._id)).sort((a,b)=>b.ts-a.ts).slice(0,12);
@@ -489,7 +500,7 @@ sb.onclick=()=>{const m=$('fMsg'),n=$('fName');m.value='SIIII così si fa! 🏆'
 setInterval(()=>{const now=Date.now();let r=null;for(const it of TL)if(it.id==='j-spilla-richiamo'&&now>=it.st&&now<it.st+9e5)r=it;if(!r){sb.style.display='none';return}const l=Math.floor((r.st+9e5-now)/1000);sb.querySelector('.t').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');sb.style.display='flex'},1000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612120930';let newV=null;
+const VER='202612121010';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

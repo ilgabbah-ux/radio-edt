@@ -1,158 +1,162 @@
 {
-"s-christmas-madness-2": {
-"u": "https://ditto.fm/christmas-madness-two",
-"t": "Christmas Madness 2"
-},
-"s-frattura-easy": {
-"u": "https://ditto.fm/frattura-easy",
-"t": "Frattura Easy!"
-},
-"s-palincana": {
-"u": "https://ditto.fm/palincana",
-"t": "Palincana"
-},
-"s-da-domani": {
-"u": "https://ditto.fm/da-domani",
-"t": "Da Domani!"
-},
-"s-jingle-brap": {
-"u": "https://ditto.fm/jingle-brap",
-"t": "Jingle Brap!"
-},
-"s-hell-can-wait": {
-"u": "https://ditto.fm/hell-can-wait",
-"t": "Hell Can Wait"
-},
-"s-bollo-addio-pieno-porco-dio": {
-"u": "https://ditto.fm/bollo-addio-pieno-porco-dio",
-"t": "Bollo addio! Pieno? P. Dio!"
-},
-"s-l-ultimo-e-poi-andiamo": {
-"u": "https://ditto.fm/l-ultimo-e-poi-andiamo",
-"t": "L'ultimo e poi andiamo!"
-},
-"s-halloween-trial-team-night": {
-"u": "https://ditto.fm/fango-da-paura-halloween-night",
-"t": "Fango da Paura"
-},
-"s-suka-suka": {
-"u": "https://ditto.fm/suka-suka-ilgabbah",
-"t": "Suka Suka"
-},
-"s-same-blood": {
-"u": "https://ditto.fm/same-blood-ilgabbah",
-"t": "Same Blood"
-},
-"s-kick-up-the-dust": {
-"u": "https://ditto.fm/kick-up-the-dust",
-"t": "Kick Up the Dust"
-},
-"s-non-voglio-tornare": {
-"u": "https://ditto.fm/non-voglio-tornare-noi-balliamo-ancora",
-"t": "Non Voglio Tornare"
-},
-"s-edt-battle-sergione-vs-renard": {
-"u": "https://ditto.fm/edt-battle-rap-sergione-vs-renard",
-"t": "EDT Battle – Sergione vs Renard"
-},
-"s-caldo-africano": {
-"u": "https://ditto.fm/caldo-africano-ci-squaglia",
-"t": "Caldo Africano"
-},
-"s-sardegna-mare-i-haos": {
-"u": "https://ditto.fm/sardegna-mare-si-haos",
-"t": "Sardegna, Mare și Haos"
-},
-"s-che-calor": {
-"u": "https://ditto.fm/che-calor",
-"t": "Che Calor"
-},
-"s-ti-fa-male-la-gamba-trial-team-4x4": {
-"u": "https://ditto.fm/ti-fa-male-la-gamba-ilgabbah",
-"t": "Ti Fa Male La Gamba? – Trial Team 4x4"
-},
-"s-prosecco-e-spritz": {
-"u": "https://ditto.fm/prosecco-e-spritz-ilgabbah",
-"t": "Prosecco e Spritz"
-},
-"s-mamma-ho-detto-no": {
-"u": "https://ditto.fm/mamma-ho-detto-no",
-"t": "Mamma ho detto no!"
-},
-"s-fibra-coraz-n": {
-"u": "https://ditto.fm/fibra-and-corazon",
-"t": "Fibra & Corazón"
-},
-"s-l-enduro-non-e-reato": {
-"u": "https://ditto.fm/l-enduro-non-e-reato-ilgabbah",
-"t": "L'enduro non è reato"
-},
-"s-supereroi-contro-le-gev": {
-"u": "https://ditto.fm/supereroi-contro-le-g-e-v-ilgabbah",
-"t": "Supereroi contro le GEV!"
-},
-"s-lulu-che-fastidio": {
-"u": "https://ditto.fm/lulu-che-fastidio-ilgabbah",
-"t": "Lulù (Che fastidio)"
-},
-"s-sardo-disco-2026": {
-"u": "https://ditto.fm/sardo-disco-ilgabbah",
-"t": "Sardo-disco 2026"
-},
-"s-leventino-2026": {
-"u": "https://ditto.fm/leventino-ilgabbah",
-"t": "Leventino 2026"
-},
-"s-costa-vs-linus": {
-"u": "https://ditto.fm/edt-battle-rap-costa-vs-linus",
-"t": "Costa vs Linus"
-},
-"s-mirco-vs-miti": {
-"u": "https://ditto.fm/edt-battle-rap-mirco-vs-miti",
-"t": "Mirco vs Miti"
-},
-"s-angelo-vs-gabbah": {
-"u": "https://ditto.fm/edt-battle-rap-gabbah-vs-angelo",
-"t": "Angelo vs Gabbah"
-},
-"s-purcello-vs-paletta": {
-"u": "https://ditto.fm/edt-battle-rap-purcello-vs-paletta",
-"t": "Purcello vs Paletta"
-},
-"s-i-re-dell-ignoranza-4x4": {
-"u": "https://ditto.fm/i-re-dell-ignoranza-ilgabbah",
-"t": "I Re dell'Ignoranza 4x4"
-},
-"s-gusta-ranch": {
-"u": "https://ditto.fm/gusta-ranch-ilgabbah",
-"t": "Gusta Ranch"
-},
-"s-angelo-potter": {
-"u": "https://ditto.fm/angelo-potter-ilgabbah",
-"t": "Angelo Potter"
-},
-"s-orto-bio": {
-"u": "https://ditto.fm/orto-bio",
-"t": "Orto bio!!"
-},
-"s-bubi-bubi-dale": {
-"u": "https://ditto.fm/bubi-bubi-dale",
-"t": "Bubi Bubi Dale"
-},
-"s-hackerato": {
-"u": "https://ditto.fm/hackerato",
-"t": "Hackerato"
-},
-"s-christmas-madness-2-irish": {
-"u": "https://ditto.fm/christmas-madness-irish",
-"t": "Christmas Madness Irish"
-},
-"s-ansia-da-colonnina": {
-"u": "https://ditto.fm/ansia-da-ricarica",
-"t": "Ansia da Colonnina"
-},
-"s-euro-zero-inferno": {
-"u": "https://ditto.fm/euro-zero-orgoglio-vero-ilgabbah",
-"t": "Euro Zero Inferno"
-}
+ "s-christmas-madness-2": {
+  "u": "https://ditto.fm/christmas-madness-two",
+  "t": "Christmas Madness 2"
+ },
+ "s-frattura-easy": {
+  "u": "https://ditto.fm/frattura-easy",
+  "t": "Frattura Easy!"
+ },
+ "s-palincana": {
+  "u": "https://ditto.fm/palincana",
+  "t": "Palincana"
+ },
+ "s-da-domani": {
+  "u": "https://ditto.fm/da-domani",
+  "t": "Da Domani!"
+ },
+ "s-jingle-brap": {
+  "u": "https://ditto.fm/jingle-brap",
+  "t": "Jingle Brap!"
+ },
+ "s-hell-can-wait": {
+  "u": "https://ditto.fm/hell-can-wait",
+  "t": "Hell Can Wait"
+ },
+ "s-bollo-addio-pieno-porco-dio": {
+  "u": "https://ditto.fm/bollo-addio-pieno-porco-dio",
+  "t": "Bollo addio! Pieno? P. Dio!"
+ },
+ "s-l-ultimo-e-poi-andiamo": {
+  "u": "https://ditto.fm/l-ultimo-e-poi-andiamo",
+  "t": "L'ultimo e poi andiamo!"
+ },
+ "s-halloween-trial-team-night": {
+  "u": "https://ditto.fm/fango-da-paura-halloween-night",
+  "t": "Fango da Paura"
+ },
+ "s-suka-suka": {
+  "u": "https://ditto.fm/suka-suka-ilgabbah",
+  "t": "Suka Suka"
+ },
+ "s-same-blood": {
+  "u": "https://ditto.fm/same-blood-ilgabbah",
+  "t": "Same Blood"
+ },
+ "s-kick-up-the-dust": {
+  "u": "https://ditto.fm/kick-up-the-dust",
+  "t": "Kick Up the Dust"
+ },
+ "s-non-voglio-tornare": {
+  "u": "https://ditto.fm/non-voglio-tornare-noi-balliamo-ancora",
+  "t": "Non Voglio Tornare"
+ },
+ "s-edt-battle-sergione-vs-renard": {
+  "u": "https://ditto.fm/edt-battle-rap-sergione-vs-renard",
+  "t": "EDT Battle – Sergione vs Renard"
+ },
+ "s-caldo-africano": {
+  "u": "https://ditto.fm/caldo-africano-ci-squaglia",
+  "t": "Caldo Africano"
+ },
+ "s-sardegna-mare-i-haos": {
+  "u": "https://ditto.fm/sardegna-mare-si-haos",
+  "t": "Sardegna, Mare și Haos"
+ },
+ "s-che-calor": {
+  "u": "https://ditto.fm/che-calor",
+  "t": "Che Calor"
+ },
+ "s-ti-fa-male-la-gamba-trial-team-4x4": {
+  "u": "https://ditto.fm/ti-fa-male-la-gamba-ilgabbah",
+  "t": "Ti Fa Male La Gamba? – Trial Team 4x4"
+ },
+ "s-prosecco-e-spritz": {
+  "u": "https://ditto.fm/prosecco-e-spritz-ilgabbah",
+  "t": "Prosecco e Spritz"
+ },
+ "s-mamma-ho-detto-no": {
+  "u": "https://ditto.fm/mamma-ho-detto-no",
+  "t": "Mamma ho detto no!"
+ },
+ "s-fibra-coraz-n": {
+  "u": "https://ditto.fm/fibra-and-corazon",
+  "t": "Fibra & Corazón"
+ },
+ "s-l-enduro-non-e-reato": {
+  "u": "https://ditto.fm/l-enduro-non-e-reato-ilgabbah",
+  "t": "L'enduro non è reato"
+ },
+ "s-supereroi-contro-le-gev": {
+  "u": "https://ditto.fm/supereroi-contro-le-g-e-v-ilgabbah",
+  "t": "Supereroi contro le GEV!"
+ },
+ "s-lulu-che-fastidio": {
+  "u": "https://ditto.fm/lulu-che-fastidio-ilgabbah",
+  "t": "Lulù (Che fastidio)"
+ },
+ "s-sardo-disco-2026": {
+  "u": "https://ditto.fm/sardo-disco-ilgabbah",
+  "t": "Sardo-disco 2026"
+ },
+ "s-leventino-2026": {
+  "u": "https://ditto.fm/leventino-ilgabbah",
+  "t": "Leventino 2026"
+ },
+ "s-costa-vs-linus": {
+  "u": "https://ditto.fm/edt-battle-rap-costa-vs-linus",
+  "t": "Costa vs Linus"
+ },
+ "s-mirco-vs-miti": {
+  "u": "https://ditto.fm/edt-battle-rap-mirco-vs-miti",
+  "t": "Mirco vs Miti"
+ },
+ "s-angelo-vs-gabbah": {
+  "u": "https://ditto.fm/edt-battle-rap-gabbah-vs-angelo",
+  "t": "Angelo vs Gabbah"
+ },
+ "s-purcello-vs-paletta": {
+  "u": "https://ditto.fm/edt-battle-rap-purcello-vs-paletta",
+  "t": "Purcello vs Paletta"
+ },
+ "s-i-re-dell-ignoranza-4x4": {
+  "u": "https://ditto.fm/i-re-dell-ignoranza-ilgabbah",
+  "t": "I Re dell'Ignoranza 4x4"
+ },
+ "s-gusta-ranch": {
+  "u": "https://ditto.fm/gusta-ranch-ilgabbah",
+  "t": "Gusta Ranch"
+ },
+ "s-angelo-potter": {
+  "u": "https://ditto.fm/angelo-potter-ilgabbah",
+  "t": "Angelo Potter"
+ },
+ "s-orto-bio": {
+  "u": "https://ditto.fm/orto-bio",
+  "t": "Orto bio!!"
+ },
+ "s-bubi-bubi-dale": {
+  "u": "https://ditto.fm/bubi-bubi-dale",
+  "t": "Bubi Bubi Dale"
+ },
+ "s-hackerato": {
+  "u": "https://ditto.fm/hackerato",
+  "t": "Hackerato"
+ },
+ "s-christmas-madness-2-irish": {
+  "u": "https://ditto.fm/christmas-madness-irish",
+  "t": "Christmas Madness Irish"
+ },
+ "s-ansia-da-colonnina": {
+  "u": "https://ditto.fm/ansia-da-ricarica",
+  "t": "Ansia da Colonnina"
+ },
+ "s-euro-zero-inferno": {
+  "u": "https://ditto.fm/euro-zero-orgoglio-vero-ilgabbah",
+  "t": "Euro Zero Inferno"
+ },
+ "s-il-bosco-dell-ignoranza": {
+  "u": "https://ditto.fm/il-bosco-dell-ignoranza",
+  "t": "Il Bosco dell'Ignoranza"
+ }
 }

@@ -68,7 +68,7 @@ h2{font-size:30px;margin-bottom:14px}
 .lcd{background:#1d1a08;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 2px #000,inset 0 0 26px rgba(255,210,31,.12);font-family:"Share Tech Mono",monospace;color:var(--lcd);text-shadow:0 0 8px rgba(255,210,31,.55);overflow:hidden}
 .lcd .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.85;white-space:nowrap}
 .lcd .row span:first-child{overflow:hidden;text-overflow:ellipsis}
-.stm{display:inline-block;margin:2px 0 6px;padding:5px 12px;border-radius:999px;background:#1db954;color:#06140a;font-weight:700;font-size:14px;text-decoration:none}.stm:hover{filter:brightness(1.1)}
+.stm{display:inline-block;margin:2px 0 6px;padding:5px 12px;border-radius:999px;background:#1db954;color:#06140a;font-weight:700;font-size:14px;text-decoration:none}.stm[hidden]{display:none}.stm:hover{filter:brightness(1.1)}
 .now{font-size:clamp(20px,3.6vw,32px);line-height:1.15;margin:8px 0 4px;white-space:nowrap;overflow:hidden}
 .now span{display:inline-block}.now.scroll span{animation:marq 9s ease-in-out infinite alternate}
 @keyframes marq{0%,25%{transform:translateX(0)}75%,100%{transform:translateX(var(--d,0px))}}
@@ -489,7 +489,7 @@ sb.onclick=()=>{const m=$('fMsg'),n=$('fName');m.value='SIIII così si fa! 🏆'
 setInterval(()=>{const now=Date.now();let r=null;for(const it of TL)if(it.id==='j-spilla-richiamo'&&now>=it.st&&now<it.st+9e5)r=it;if(!r){sb.style.display='none';return}const l=Math.floor((r.st+9e5-now)/1000);sb.querySelector('.t').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');sb.style.display='flex'},1000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612111730';let newV=null;
+const VER='202612120930';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

@@ -473,7 +473,7 @@
  },
  {
   "id": "s-edt-manele-3",
-  "title": "EDT Manele 3",
+  "title": "Manele dell'Enduro",
   "kind": "song",
   "dur": 281.92,
   "src": "EDT manele 3.mp3",
@@ -553,7 +553,7 @@
  },
  {
   "id": "s-edt-manele-4",
-  "title": "EDT Manele 4",
+  "title": "Manele della Birra",
   "kind": "song",
   "dur": 257.84,
   "src": "EDT manele 4.mp3",
@@ -879,7 +879,7 @@
  },
  {
   "id": "s-4x4-festa-rock-ii",
-  "title": "4x4 Festa Rock II",
+  "title": "Ridotte e Birra",
   "kind": "song",
   "dur": 160.7,
   "src": "4x4 Festa Rock (2).m4a",
@@ -915,7 +915,7 @@
  },
  {
   "id": "s-edt-assietta-rock-ii",
-  "title": "EDT Assietta Rock II",
+  "title": "Strada dell'Assietta",
   "kind": "song",
   "dur": 239.4,
   "src": "EDT ASSIETTA ROCK (2).m4a",
@@ -924,7 +924,7 @@
  },
  {
   "id": "s-edt-assietta-rock-iii",
-  "title": "EDT Assietta Rock III",
+  "title": "Assietta Sprint",
   "kind": "song",
   "dur": 161.7,
   "src": "EDT ASSIETTA ROCK.m4a",
@@ -1303,7 +1303,7 @@
  },
  {
   "id": "s-giro-isi",
-  "title": "Ragazzi oggi è un giro ISI!",
+  "title": "Giro ISI – Intro",
   "kind": "song",
   "dur": 63.97,
   "src": "Ragazzi oggi e un giro ISI!.m4a",
@@ -1312,7 +1312,7 @@
  },
  {
   "id": "s-giro-isi-ii",
-  "title": "Ragazzi oggi è un giro ISI! II",
+  "title": "Ragazzi oggi è un giro ISI!",
   "kind": "song",
   "dur": 91.57,
   "src": "Ragazzi oggi e un giro ISI! (1).m4a",
@@ -1321,7 +1321,7 @@
  },
  {
   "id": "s-giro-isi-iii",
-  "title": "Ragazzi oggi è un giro ISI! III",
+  "title": "Giro ISI – Torniamo per Cena",
   "kind": "song",
   "dur": 92.21,
   "src": "Ragazzi oggi e un giro ISI! (2).m4a",
@@ -1330,7 +1330,7 @@
  },
  {
   "id": "s-giro-isi-iv",
-  "title": "Ragazzi oggi è un giro ISI! IV",
+  "title": "Giro ISI – Ultimo Tornante",
   "kind": "song",
   "dur": 79.97,
   "src": "Ragazzi oggi e un giro ISI! (3).m4a",
@@ -1348,7 +1348,7 @@
  },
  {
   "id": "s-heavy-drum-stomp-ii",
-  "title": "Heavy Drum Stomp II",
+  "title": "Tamburi nel Fango",
   "kind": "song",
   "dur": 131.81,
   "src": "(Heavy Drum Stomp) (1).m4a",
@@ -1402,7 +1402,7 @@
  },
  {
   "id": "s-brindisi-tra-i-filari-ii",
-  "title": "Brindisi tra i Filari II (Motovigna 2026 – Cap. 4)",
+  "title": "Cin Cin a Motovigna",
   "kind": "song",
   "dur": 145.97,
   "src": "Brindisi tra i Filari (Motovigna 2026 - Cap. 4) (2).m4a",

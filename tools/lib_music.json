@@ -271,6 +271,15 @@
   "xf": 0.3
  },
  {
+  "id": "s-ho-ho-ho-ate-o-chao",
+  "title": "HO HO HO (Até o Chão)",
+  "kind": "song",
+  "dur": 145.9,
+  "src": "HO HO HO (Até o Chão).mp3",
+  "xmas": true,
+  "xf": 0.3
+ },
+ {
   "id": "j-jingle-12-gabbah",
   "title": "Radio EDT",
   "kind": "jingle",

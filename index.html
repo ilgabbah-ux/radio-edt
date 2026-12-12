@@ -106,7 +106,7 @@ input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focu
 .msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .msgs li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lcd);border-radius:12px;padding:12px 14px}
 .msgs b{display:block}.msgs small{color:var(--mut)}
-.msgs li.more,.past li.more{background:none;border:0;padding:4px 0;justify-content:center;text-align:center}.more button{background:#1d1d22;color:#ffd21f;border:1px solid var(--line);border-radius:999px;padding:9px 20px;font:600 14px Inter,sans-serif;cursor:pointer}.more button:hover{border-color:#ffd21f}
+.sched li.more{display:block;padding:10px 0;text-align:center;border-bottom:0}.msgs li.more,.past li.more{background:none;border:0;padding:4px 0;justify-content:center;text-align:center}.more button{background:#1d1d22;color:#ffd21f;border:1px solid var(--line);border-radius:999px;padding:9px 20px;font:600 14px Inter,sans-serif;cursor:pointer}.more button:hover{border-color:#ffd21f}
 @media(min-width:701px){.req.wide{grid-template-columns:minmax(0,1fr)}.req.wide .msgs{grid-template-columns:1fr 1fr}.req.wide .msgs li.more{grid-column:1/-1}}
 .note{font-size:14px;color:var(--mut)}
 footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
@@ -279,10 +279,13 @@ function showBuf(){const b=$('buf');if(!b)return;if(!on){b.textContent='';return
 function dayHours(){const d=romeDate(Date.now());const j=DAYS.get(d);return j?j.hours:[]}
 function renderTabs(curProg){const hs=dayHours();const seen=[];hs.forEach(H=>{if(!seen.find(s=>s.p===H.prog&&s.last===H.h-1)){seen.push({p:H.prog,t:H.t,h:H.h,last:H.h})}else seen.find(s=>s.p===H.prog&&s.last===H.h-1).last=H.h});
  $('tabs').innerHTML=seen.map(s=>`<button data-t="${s.t}" aria-pressed="${selH===null?(s.p===curProg&&Date.now()>=s.t&&Date.now()<s.t+(s.last-s.h+1)*3600e3):selH===s.t}"><img src="img/prog/${s.p}.jpg" alt="">${String(s.h).padStart(2,'0')}–${String((s.last+1)%24).padStart(2,'0')} ${esc(progName(s.p))}</button>`).join('')}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;selH=selH===t?null:t;lastKey='';renderAll(true)});
-function renderList(force){const now=Date.now(),i=idxAt(now),cur=TL[i];const ht=selH??(cur?cur.ht:null);if(ht===null)return;const key=ht+':'+i;if(!force&&key===lastKey)return;lastKey=key;
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;selH=selH===t?null:t;schedAll=false;lastKey='';renderAll(true)});
+/* scaletta corta: il pezzo in onda + i prossimi 6, il resto con «Mostra tutta» */
+let schedAll=false;window.edtSchedAll=m=>{schedAll=!!m;lastKey='';renderList(true);if(!m)$('list').scrollIntoView({block:'nearest'})};
+function renderList(force){const now=Date.now(),i=idxAt(now),cur=TL[i];const ht=selH??(cur?cur.ht:null);if(ht===null)return;const key=ht+':'+i+':'+schedAll;if(!force&&key===lastKey)return;lastKey=key;
  const rows=TL.map((x,k)=>[x,k]).filter(([x])=>x.ht===ht);
- $('list').innerHTML=rows.map(([x,k])=>`<li class="${k===i?'on':k<i?'past':''}"><span class="t">${hhmm(x.st)}</span><span>${esc(x.title)}</span><span class="k">${KIND[x.kind]||''}</span></li>`).join('')}
+ let from=rows.findIndex(([,k])=>k>=i);if(from<0)from=0;const vis=schedAll?rows:rows.slice(from,from+7),hid=rows.length-vis.length;
+ $('list').innerHTML=vis.map(([x,k])=>`<li class="${k===i?'on':k<i?'past':''}"><span class="t">${hhmm(x.st)}</span><span>${esc(x.title)}</span><span class="k">${KIND[x.kind]||''}</span></li>`).join('')+(hid>0?`<li class="more"><button type="button" onclick="edtSchedAll(1)">Mostra tutta (${hid})</button></li>`:schedAll&&rows.length>7?`<li class="more"><button type="button" onclick="edtSchedAll(0)">Mostra meno</button></li>`:'')}
 function renderAll(force){const i=idxAt(Date.now());renderTabs(TL[i]?.prog);renderList(force)}
 function marquee(w,s,t){if(s.textContent===t)return;s.textContent=t;const sw=s.offsetWidth,cw=w.clientWidth;w.classList.remove('scroll');if(sw>cw){w.style.setProperty('--d',(cw-sw)+'px');void w.offsetWidth;w.classList.add('scroll')}}
 function tick(){const now=Date.now();if(!TL.length||idxAt(now)<0){ensure(now).then(()=>{if(TL.length&&idxAt(Date.now())>=0)tick()});return}
@@ -500,7 +503,7 @@ sb.onclick=()=>{const m=$('fMsg'),n=$('fName');m.value='SIIII così si fa! 🏆'
 setInterval(()=>{const now=Date.now();let r=null;for(const it of TL)if(it.id==='j-spilla-richiamo'&&now>=it.st&&now<it.st+9e5)r=it;if(!r){sb.style.display='none';return}const l=Math.floor((r.st+9e5-now)/1000);sb.querySelector('.t').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');sb.style.display='flex'},1000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-const VER='202612121010';let newV=null;
+const VER='202612121030';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

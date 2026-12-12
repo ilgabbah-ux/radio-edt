@@ -799,7 +799,7 @@
  },
  {
   "id": "s-speaker-test",
-  "title": "Speaker Test",
+  "title": "Spacca le Casse",
   "kind": "song",
   "dur": 119.48,
   "src": "SPEAKER TEST.mp3",
@@ -933,7 +933,7 @@
  },
  {
   "id": "s-notturna",
-  "title": "Notturna",
+  "title": "Fari nella Notte",
   "kind": "song",
   "dur": 212.0,
   "src": "notturna.m4a",
@@ -951,7 +951,7 @@
  },
  {
   "id": "s-sergione-day-3",
-  "title": "Sergione Day 3",
+  "title": "Il Giorno di Sergione",
   "kind": "song",
   "dur": 133.4,
   "src": "sergione day3.m4a",
@@ -1125,7 +1125,7 @@
  },
  {
   "id": "s-stadium-hook",
-  "title": "Stadium Hook",
+  "title": "Coro da Stadio EDT",
   "kind": "song",
   "dur": 136.9,
   "src": "Stadium Hook.m4a",
@@ -1134,7 +1134,7 @@
  },
  {
   "id": "s-rock-2-life",
-  "title": "Rock 2 Life",
+  "title": "Rock fino alla Fine",
   "kind": "song",
   "dur": 127.4,
   "src": "rock 2 life.m4a",
@@ -1285,7 +1285,7 @@
  },
  {
   "id": "s-edt2",
-  "title": "EDT2",
+  "title": "EDT a Tutto Gas",
   "kind": "song",
   "dur": 104.37,
   "src": "EDT2.m4a",
@@ -1294,7 +1294,7 @@
  },
  {
   "id": "s-siglarock",
-  "title": "Siglarock",
+  "title": "Accendi il Motore",
   "kind": "song",
   "dur": 99.41,
   "src": "SIGLAROCK.m4a",

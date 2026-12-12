@@ -1,6 +1,6 @@
 """«Le Stelle di Katiusha» – l'oroscopo del giorno (rubrica approvata dal Gabbah il 12/12/2026).
 Uso: python3 tools/oroscopo.py AAAA-MM-GG /tmp/oroscopo_voce.mp3
- - Monta la voce di Katiusha sulla base mistica (tools/beds/oroscopo.m4a: sigla di 2,5 s, poi base bassa, chiusura).
+ - Monta la voce di Katiusha sulla base lounge anni '70 da TV (tools/beds/oroscopo.m4a: sigla di 2,5 s, poi base bassa, chiusura).
  - Salva giorno/AAAA-MM-GG/oroscopo.m4a e la copia lib/x-giorno-AAAA-MM-GG-oroscopo.m4a (id senza "/").
  - Lo mette nel palinsesto alle 8:40, 12:50, 16:40 e 21:40 (stesso file); salta le ore già passate e quelle dove c'è già.
  - Copertina img/song/<id>.jpg da img/rub/oroscopo.jpg. In Riascolta (sito e app) si trova dal titolo «Le Stelle di Katiusha»."""
@@ -14,8 +14,8 @@ bed = os.path.join(R, 'tools', 'beds', 'oroscopo.m4a')
 tmp = '/tmp/oroscopo_voce.wav'
 subprocess.run(['ffmpeg','-v','error','-y','-i',voice,'-af','aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=44100',tmp],check=True)
 V = dur(tmp); IN = 2.6; D = IN + V + 3.2
-# base: sigla piena nei primi 2,4 s, poi sotto la voce (0.17), poi risale e sfuma alla fine
-vol = f"if(lt(t,2.2),0.9,if(lt(t,{IN}),0.9-(t-2.2)/{IN-2.2}*0.73,if(lt(t,{IN+V}),0.17,0.17+(t-{IN+V})*0.25)))"
+# base lounge anni '70: sigla nei primi 2,4 s, poi bassissima sotto la voce (0.10), poi risale e sfuma alla fine
+vol = f"if(lt(t,2.2),0.7,if(lt(t,{IN}),0.7-(t-2.2)/{IN-2.2}*0.6,if(lt(t,{IN+V}),0.10,0.10+(t-{IN+V})*0.18)))"   # base bassa: si sente appena (scelta del Gabbah)
 f2 = (f"[0:a]adelay={int(IN*1000)}|{int(IN*1000)},apad=whole_dur={D}[v];"
       f"[1:a]aresample=44100,aformat=channel_layouts=stereo,aloop=loop=-1:size=2e9,atrim=0:{D},asetpts=N/SR/TB,volume='{vol}':eval=frame,afade=t=out:st={D-2.2}:d=2.2[b];"
       f"[v][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[o]")

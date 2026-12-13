@@ -6,13 +6,9 @@ A2 | Paletta | Paletta ha fatto il primo fuoristrada col T7: il parcheggio sterr
 A3 | Costa | Il Terrano grigio di Costa è partito al primo colpo. Costa si è spaventato e l'ha portato dal meccanico.
 A4 | Costa | Costa ha regalato al Terrano grigio un deodorante a forma di pino. Il meccanico dice che è l'unico pezzo che funziona.
 A5 | Miti | Miti ha messo il paraschiena alla bimba per il primo giro in passeggino. Protettore di nome e di fatto.
-A6 | Miti | Miti ha imparato a dormire in piedi. Dice che gli tornerà utile ai ritrovi delle sette di mattina.
 A7 | Purcello | La band di Purcello ha un nuovo pezzo: un assolo di chitarra lungo quanto la salita infame. Il pubblico è ancora lì che aspetta la fine.
 A8 | Purcello | Purcello ha chiesto un camerino al concerto. Gli hanno dato il furgone delle moto, con dentro anche il fango.
-A9 | Mirco | Mirco ha comprato un richiamo per cinghiali. Al primo tentativo si è presentato Sergio con il furgone.
 A10 | Mirco | Mirco all'appostamento ha portato thermos, panino e birra. Il cinghiale è passato e si è fermato a fare merenda con lui.
-A11 | Sergio | Sergio si allena per il concorso dei pompieri: corre su per le scale con la tuta da moto, così almeno la usa.
 A12 | Angelo | Angelo ha cambiato l'olio della moto. Quello vecchio l'hanno chiesto in prestito al museo dell'automobile.
-A13 | Angelo | La catena della moto di Angelo canta così bene che Purcello l'ha messa nella band come seconda voce.
 A14 | Luigi | Luigi ha comprato una XR nuova con l'avviamento elettrico. Non la usa: ha paura che si spenga lo stesso.
 A15 | Gusta | Al Gusta Ranch per la Christmas Madness 2 il menù ha già un piatto speciale: la grigliata del pilota, servita al ventisette.

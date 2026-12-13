@@ -1,55 +1,51 @@
 [
  {
-  "id": "s-ansia-da-colonnina",
-  "title": "Ansia da Colonnina",
-  "voti": 11,
+  "id": "s-tsm-long-way-to-the-top",
+  "title": "Long Way to the Top – The Sound Machine (cover AC/DC)",
+  "voti": 4,
   "emoji": {
-   "😂": 3,
-   "🔥": 2,
-   "🤘": 3,
-   "🍺": 3
-  }
- },
- {
-  "id": "s-gas-a-martello-gusta-ranch-reloaded",
-  "title": "Gas a martello – Gusta Ranch Reloaded",
-  "voti": 8,
-  "emoji": {
-   "🤘": 4,
-   "🍺": 2,
    "🔥": 1,
-   "😂": 1
-  }
- },
- {
-  "id": "s-angelo",
-  "title": "Angelo",
-  "voti": 8,
-  "emoji": {
-   "🤘": 2,
-   "😂": 6
-  }
- },
- {
-  "id": "s-bubi-bubi-dale",
-  "title": "Bubi Bubi Dale",
-  "voti": 5,
-  "emoji": {
-   "😂": 1,
-   "🔥": 2,
    "🍺": 1,
+   "😂": 1,
    "🤘": 1
   }
  },
  {
-  "id": "s-frattura-easy",
-  "title": "Frattura Easy!",
-  "voti": 5,
+  "id": "s-la-ballata-di-paletta",
+  "title": "La Ballata di Paletta",
+  "voti": 3,
   "emoji": {
-   "🤘": 2,
-   "🔥": 1,
+   "🍺": 1,
+   "🤘": 1,
+   "😂": 1
+  }
+ },
+ {
+  "id": "s-spinta-divina",
+  "title": "Spinta Divina",
+  "voti": 3,
+  "emoji": {
+   "🤘": 1,
    "😂": 1,
-   "🍺": 1
+   "🔥": 1
+  }
+ },
+ {
+  "id": "s-tsm-thunderstruck",
+  "title": "Thunderstruck – The Sound Machine (cover AC/DC)",
+  "voti": 2,
+  "emoji": {
+   "🤘": 1,
+   "🔥": 1
+  }
+ },
+ {
+  "id": "s-stadium-hook",
+  "title": "Coro da Stadio EDT",
+  "voti": 2,
+  "emoji": {
+   "🤘": 1,
+   "😂": 1
   }
  }
 ]

@@ -1,9 +1,4 @@
 # Riserva battute APPROVATE dal Gabbah (5/12/2026). Formato: id | personaggio | battuta
 # Usa SOLO queste. Quando ne usi una, spostala in battute_usate.txt (data | personaggio | id | battuta).
 # Approvate dal Gabbah il 13/12/2026 (ex proposte P1-P15 del 12/12, rinumerate A1-A15)
-A2 | Paletta | Paletta ha fatto il primo fuoristrada col T7: il parcheggio sterrato del bar. Ha chiamato tutti per raccontarlo.
 A4 | Costa | Costa ha regalato al Terrano grigio un deodorante a forma di pino. Il meccanico dice che è l'unico pezzo che funziona.
-A5 | Miti | Miti ha messo il paraschiena alla bimba per il primo giro in passeggino. Protettore di nome e di fatto.
-A8 | Purcello | Purcello ha chiesto un camerino al concerto. Gli hanno dato il furgone delle moto, con dentro anche il fango.
-A10 | Mirco | Mirco all'appostamento ha portato thermos, panino e birra. Il cinghiale è passato e si è fermato a fare merenda con lui.
-A14 | Luigi | Luigi ha comprato una XR nuova con l'avviamento elettrico. Non la usa: ha paura che si spenga lo stesso.

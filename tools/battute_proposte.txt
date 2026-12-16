@@ -1,17 +1,2 @@
 # Battute PROPOSTE (da approvare dal Gabbah: NON usarle prima). Formato: id | personaggio | battuta
-# Proposte del 14/12/2026 (la riserva è scesa sotto 10)
-P1 | Paletta | Paletta ha montato le borse laterali sul T7. Dentro ci tiene solo il panino per la pausa caffè.
-P2 | Paletta | Paletta ha fatto il tagliando al T7: il meccanico ha trovato le gomme ancora con i peli di gomma nuova.
-P3 | Costa | Costa ha installato un navigatore sul Terrano grigio. La prima destinazione impostata: "officina più vicina".
-P4 | Costa | Il Terrano grigio di Costa ha superato la revisione. Costa ha fatto una foto al foglio e l'ha appesa in salotto.
-P5 | Miti | Miti ha montato una GoPro sul passeggino: il video più visto è la bimba che dorme durante una salita.
-P6 | Miti | Miti fa il giro dell'isolato col passeggino in modalità enduro: scalini presi in piedi e curva in derapata (piano).
-P7 | Purcello | Purcello ha chiamato la band "Fuori Giri". Il fonico dice che il nome è perfetto: nessuno sta mai a tempo.
-P8 | Purcello | Purcello ha fatto stage diving al concerto. Il pubblico era di tre persone: lo ha preso il batterista.
-P9 | Mirco | Mirco ha costruito un capanno da caccia così comodo che ci ha portato la stufa, la tv e la moto.
-P10 | Mirco | Mirco ha mimetizzato il furgone per la caccia. Adesso non lo trova più neanche lui.
-P11 | Sergio | Sergio si allena per il concorso dei pompieri con la scala: l'unica cosa che ha scalato quest'anno, la salita la fa a piedi.
-P12 | Angelo | Angelo ha cercato la pressione delle gomme sul libretto. Il libretto dice "gonfiare a fiato".
-P13 | Luigi | Luigi parcheggia la XR solo in salita, col motore acceso, e va al bar a guardarla dalla finestra.
-P14 | Gusta | Al Gusta Ranch per la Christmas Madness 2 hanno già prenotato il parcheggio: per le moto c'è il prato, per chi cade il divano.
-P15 | Gabbah | Il Gabbah ha fatto i primi cento metri senza stampelle. Ha chiesto subito il cronometro e la classifica.
+# (vuoto: le proposte del 14/12 sono state approvate il 16/12 e spostate nella riserva come B1-B15)

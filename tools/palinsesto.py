@@ -12,7 +12,7 @@ CLF=os.path.join(R,'tools','classifica.json'); CLF=json.load(open(CLF)) if os.pa
 M={x['id']:x for x in LIB}
 OVR=os.path.join(R,'tools','settimana.json'); OVR=json.load(open(OVR)) if os.path.exists(OVR) else {}
 # sigle che dicono l'ora: versione giusta per ogni ora del programma
-SIGLA_ORA={('v-aperitivo-sigla',18):'v-aperitivo-sigla-18',('v-rock-sigla',19):'v-rock-sigla-19',('v-rock-sigla',20):'v-rock-sigla-20'}
+SIGLA_ORA={('v-aperitivo-sigla',18):'v-aperitivo-sigla-18',('v-rock-sigla',19):'v-rock-sigla-19',('v-rock-sigla',20):'v-rock-sigla-20',('v-pranzo-sigla',13):'v-pranzo-sigla-13'}
 
 def V(i,t,k='talk'):
     if i in OVR: return [OVR[i][0],OVR[i][1],t,k]   # parlato rinnovato della settimana
@@ -43,7 +43,7 @@ TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spe
  'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Prima Marcia – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
  'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Trattoria Gusta Ranch – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
  'v-pranzo-sfogo-erika':'Lo Sfogo di Erika','v-opossum-jingle':'Siamo molto stupidi!','v-opossum-nav':'Opossum: la navigazione','v-opossum-quiz':'Opossum: il quiz',
- 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Donne & Spritz – sigla','v-aperitivo-sigla-18':'Donne & Spritz – sigla delle 18','v-rock-sigla-19':'Officina Rock – sigla delle 19','v-rock-sigla-20':'Officina Rock – sigla delle 20','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Pronto Purcello – sigla',
+ 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Donne & Spritz – sigla','v-aperitivo-sigla-18':'Donne & Spritz – sigla delle 18','v-pranzo-sigla-13':'Trattoria Gusta Ranch – sigla delle 13','v-rock-sigla-19':'Officina Rock – sigla delle 19','v-rock-sigla-20':'Officina Rock – sigla delle 20','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Pronto Purcello – sigla',
  'v-purcello-chiamata':'Pronto Purcello: la chiamata','v-battle-sigla':'Gabbah Night – sigla','v-battle-dedica':'La dedica del Gabbah','v-edt-news':'EDT News',
  'v-maggie-1':'Le Barzellette di Maggie','v-maggie-2':'Le Barzellette di Maggie','v-maggie-3':'Le Barzellette di Maggie'}
 def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'purcello' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'rock' if h<21 else 'battle'   # dal 11/12/2026 Pronto Purcello alle 11 (Purcello la sera non può), Officina Rock 19-21

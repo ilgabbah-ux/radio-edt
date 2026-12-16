@@ -1,4 +1,3 @@
 # Riserva battute APPROVATE dal Gabbah (5/12/2026). Formato: id | personaggio | battuta
 # Usa SOLO queste. Quando ne usi una, spostala in battute_usate.txt (data | personaggio | id | battuta).
 # Approvate dal Gabbah il 13/12/2026 (ex proposte P1-P15 del 12/12, rinumerate A1-A15)
-A4 | Costa | Costa ha regalato al Terrano grigio un deodorante a forma di pino. Il meccanico dice che è l'unico pezzo che funziona.

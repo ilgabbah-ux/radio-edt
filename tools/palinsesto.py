@@ -40,7 +40,7 @@ TITLES={'v-opossum-meteo':'Opossum: il meteo','v-opossum-spesa':'Opossum: la spe
  'v-sveglia-check':'Costa e Miti: il check prima del giro','v-sveglia-passaggio':'Costa passa la linea a Linus','v-giro-sigla':'Prima Marcia – sigla','v-giro-bollettino':'Linus: bollettino infortuni',
  'v-giro-consiglio':'Il consiglio di Linus','v-giro-collezione':'Linus e le radiografie','v-pranzo-sigla':'Trattoria Gusta Ranch – sigla','v-pranzo-ricetta':'Gusta: la ricetta del giro',
  'v-pranzo-sfogo-erika':'Lo Sfogo di Erika','v-opossum-jingle':'Siamo molto stupidi!','v-opossum-nav':'Opossum: la navigazione','v-opossum-quiz':'Opossum: il quiz',
- 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Donne & Spritz – sigla','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Pronto Purcello – sigla',
+ 'v-opossum-mutua':'Mirco in diretta dalla mutua','v-aperitivo-sigla':'Donne & Spritz – sigla','v-aperitivo-sigla-18':'Donne & Spritz – sigla delle 18','v-aperitivo-regola':'Le Tre Grazie: la regola d\'oro','v-purcello-sigla':'Pronto Purcello – sigla',
  'v-purcello-chiamata':'Pronto Purcello: la chiamata','v-battle-sigla':'Gabbah Night – sigla','v-battle-dedica':'La dedica del Gabbah','v-edt-news':'EDT News',
  'v-maggie-1':'Le Barzellette di Maggie','v-maggie-2':'Le Barzellette di Maggie','v-maggie-3':'Le Barzellette di Maggie'}
 def prog_of(h): return 'notte' if h<6 or h==23 else 'sveglia' if h<9 else 'giro' if h<11 else 'purcello' if h<12 else 'pranzo' if h<14 else 'opossum' if h<17 else 'aperitivo' if h<19 else 'rock' if h<21 else 'battle'   # dal 11/12/2026 Pronto Purcello alle 11 (Purcello la sera non può), Officina Rock 19-21
@@ -101,7 +101,7 @@ def make_day(d, tg=None, recent=None):
         L=(t2-t).total_seconds(); p=prog_of(h); P=PROG[p]
         clf = CLF and d.weekday()>=5 and h==10 and d.isoformat()>=CLF['from']
         if clf: p='classifica'; P=PROG[p]
-        items=[V(f'v-ora-{h:02d}',f'Segnale orario – ore {h}','ora')]+([list(x) for x in CLF['items']] if clf else ([V(P['sigla'],TITLES[P['sigla']],'sigla')] if P['sigla'] else []))
+        items=[V(f'v-ora-{h:02d}',f'Segnale orario – ore {h}','ora')]+([list(x) for x in CLF['items']] if clf else ([V(P['sigla']+('-18' if P['sigla']=='v-aperitivo-sigla' and h==18 else ''),TITLES[P['sigla']+('-18' if P['sigla']=='v-aperitivo-sigla' and h==18 else '')],'sigla')] if P['sigla'] else []))
         if SLOG: items.append(S(rnd.choice(SLOG)))
         spec=[]  # (secondi target, item)
         nt=P.get('nt',2)   # parlati del programma per ora

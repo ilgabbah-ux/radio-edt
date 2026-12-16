@@ -16,8 +16,8 @@
 16.89
 ],
 "v-rock-assolo": [
-"lib/w/v-rock-assolo-2026-12-06.m4a",
-20.31
+"lib/w/v-rock-assolo-2026-12-16.m4a",
+24.76
 ],
 "v-giro-consiglio": [
 "lib/w/v-giro-consiglio-2026-12-13.m4a",
@@ -48,8 +48,8 @@
 18.52
 ],
 "v-sveglia-colazione": [
-"lib/w/v-sveglia-colazione-2026-12-09.m4a",
-23.15
+"lib/w/v-sveglia-colazione-2026-12-16.m4a",
+26.2
 ],
 "v-sveglia-check": [
 "lib/w/v-sveglia-check-2026-12-12.m4a",
@@ -86,5 +86,21 @@
 "v-opossum-riunione": [
 "lib/w/v-opossum-riunione-2026-12-13.m4a",
 23.85
+],
+"v-giro-bollettino": [
+"lib/w/v-giro-bollettino-2026-12-16.m4a",
+29.31
+],
+"v-giro-collezione": [
+"lib/w/v-giro-collezione-2026-12-16.m4a",
+20.97
+],
+"v-opossum-meteo": [
+"lib/w/v-opossum-meteo-2026-12-16.m4a",
+21.37
+],
+"v-opossum-gara": [
+"lib/w/v-opossum-gara-2026-12-16.m4a",
+17.26
 ]
 }

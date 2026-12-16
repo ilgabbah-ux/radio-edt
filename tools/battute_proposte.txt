@@ -1,17 +1,2 @@
 # Battute PROPOSTE (da approvare dal Gabbah: NON usarle prima). Formato: id | personaggio | battuta
-# Proposte del 16/12/2026 (lista nuova chiesta dal Gabbah)
-P1 | Paletta | Paletta ha messo l'antifurto al T7 parcheggiato davanti al bar. Suona ogni volta che qualcuno passa con una tazzina.
-P2 | Paletta | Paletta ha comprato le gomme tassellate per il T7. Le tiene in salotto: sono troppo belle per sporcarle.
-P3 | Costa | Costa ha dato un nome al Terrano grigio: "Domani". Perché parte sempre domani.
-P4 | Costa | Il meccanico di Costa gli ha mandato gli auguri di Natale. Con il preventivo allegato.
-P5 | Miti | Miti ha studiato il manuale del seggiolino più di quello della moto: il seggiolino lo smonta a occhi chiusi, la moto ancora no.
-P6 | Miti | La bimba di Miti si addormenta solo col rumore del motore: Miti fa il giro del cortile in prima, alle tre di notte, in pantofole.
-P7 | Purcello | Purcello ha scritto una ballata romantica. Dura otto minuti, sette sono di assolo.
-P8 | Purcello | Al soundcheck Purcello chiede sempre "più chitarra nelle spie". Il fonico gli ha dato un'altra chitarra.
-P9 | Mirco | Mirco ha passato la notte nel capanno: all'alba ha visto un cinghiale, un capriolo e Sergio che faceva jogging.
-P10 | Mirco | Mirco ha messo il richiamo per cinghiali come suoneria. Al ritrovo, quando gli squilla il telefono, scappano tutti.
-P11 | Sergio | Sergio fa le flessioni ogni mattina per il concorso dei pompieri. Il casco da moto intanto fa da cesto per le arance.
-P12 | Angelo | Angelo ha finalmente comprato l'olio nuovo. È nel bagagliaio da ottobre, ancora sigillato.
-P13 | Luigi | Luigi conta i calci alla pedivella come le pecore. Di solito si addormenta prima che la XR parta.
-P14 | Gusta | Per la grigliata della Christmas Madness 2 Gusta ha preso così tanta legna che i vicini gli hanno chiesto se apre una segheria.
-P15 | Gabbah | Il Gabbah ha appeso il poster della sua moto davanti al letto: la chiama fisioterapia motivazionale.
+# (vuoto: le proposte del 16/12 sono state approvate il 16/12 e spostate nella riserva come C1-C15)

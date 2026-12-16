@@ -17,3 +17,19 @@ B12 | Angelo | Angelo ha cercato la pressione delle gomme sul libretto. Il libre
 B13 | Luigi | Luigi parcheggia la XR solo in salita, col motore acceso, e va al bar a guardarla dalla finestra.
 B14 | Gusta | Al Gusta Ranch per la Christmas Madness 2 hanno già prenotato il parcheggio: per le moto c'è il prato, per chi cade il divano.
 B15 | Gabbah | Il Gabbah ha fatto i primi cento metri senza stampelle. Ha chiesto subito il cronometro e la classifica.
+# Approvate dal Gabbah il 16/12/2026 (proposte P1-P15 del 16/12, rinumerate C1-C15)
+C1 | Paletta | Paletta ha messo l'antifurto al T7 parcheggiato davanti al bar. Suona ogni volta che qualcuno passa con una tazzina.
+C2 | Paletta | Paletta ha comprato le gomme tassellate per il T7. Le tiene in salotto: sono troppo belle per sporcarle.
+C3 | Costa | Costa ha dato un nome al Terrano grigio: "Domani". Perché parte sempre domani.
+C4 | Costa | Il meccanico di Costa gli ha mandato gli auguri di Natale. Con il preventivo allegato.
+C5 | Miti | Miti ha studiato il manuale del seggiolino più di quello della moto: il seggiolino lo smonta a occhi chiusi, la moto ancora no.
+C6 | Miti | La bimba di Miti si addormenta solo col rumore del motore: Miti fa il giro del cortile in prima, alle tre di notte, in pantofole.
+C7 | Purcello | Purcello ha scritto una ballata romantica. Dura otto minuti, sette sono di assolo.
+C8 | Purcello | Al soundcheck Purcello chiede sempre "più chitarra nelle spie". Il fonico gli ha dato un'altra chitarra.
+C9 | Mirco | Mirco ha passato la notte nel capanno: all'alba ha visto un cinghiale, un capriolo e Sergio che faceva jogging.
+C10 | Mirco | Mirco ha messo il richiamo per cinghiali come suoneria. Al ritrovo, quando gli squilla il telefono, scappano tutti.
+C11 | Sergio | Sergio fa le flessioni ogni mattina per il concorso dei pompieri. Il casco da moto intanto fa da cesto per le arance.
+C12 | Angelo | Angelo ha finalmente comprato l'olio nuovo. È nel bagagliaio da ottobre, ancora sigillato.
+C13 | Luigi | Luigi conta i calci alla pedivella come le pecore. Di solito si addormenta prima che la XR parta.
+C14 | Gusta | Per la grigliata della Christmas Madness 2 Gusta ha preso così tanta legna che i vicini gli hanno chiesto se apre una segheria.
+C15 | Gabbah | Il Gabbah ha appeso il poster della sua moto davanti al letto: la chiama fisioterapia motivazionale.

@@ -7,6 +7,10 @@
 //                                                 il mittente è bloccato solo al secondo contenuto tolto
 // GET  /annulla?t=&id=&k=             → link della notifica: rimette il contenuto tolto e toglie il "punto" al mittente
 // POST /reazione {e, u}               → reazioni 🔥🍺😂🤘 (solo queste, una ogni 1,5 s): le scrive il Worker, non più i telefoni
+// POST /chat {name, msg, u, su?, k?}   → chat degli ascoltatori: filtro veloce (niente AI), 1 messaggio ogni 5 s, restano 24 ore;
+//                                       il nome "Gabbah" è riservato (chiave k, arriva al Gabbah con una notifica); notifica solo
+//                                       quando la chat si riaccende dopo 30 minuti di silenzio
+// POST /chat/via {id, k}              → il Gabbah cancella un messaggio · POST /chat/chi {k} → la chiave è del Gabbah?
 // Livello scelto dal Gabbah (A): parolacce e bestemmie passano; si bloccano insulti pesanti
 // a persone, razzismo/odio, contenuti sessuali, minacce, dati personali, pubblicità/link.
 
@@ -14,6 +18,8 @@ const ALLOW_ORIGIN = 'https://ilgabbah-ux.github.io';
 const SOGLIA_SEGNALAZIONI = 3, PUNTI_BLOCCO = 2, REAZIONI = ['🔥', '🍺', '😂', '🤘'];
 const MAX_IP_MINUTO = 5, MAX_CANZONI_IP_GIORNO = 4;   // le reti mobili hanno lo stesso indirizzo per tante persone: limiti larghi per rete, stretti per telefono
 const _reaz = new Map();   // ultimo invio di reazione per persona/rete (memoria del Worker)
+const _chat = new Map();   // chat: ultimo messaggio per telefono e conteggio per rete (memoria del Worker)
+const CHAT_ORE = 24, CHAT_PAUSA = 30 * 60e3, CHAT_OGNI = 5000, CHAT_IP_MINUTO = 15;
 
 const REGOLE = `Sei il moderatore di Radio EDT, una web radio goliardica di amici enduristi piemontesi (Enduro Drinking Team).
 Il tono della radio è volgare e scherzoso: parolacce, bestemmie, prese in giro tra amici e battute pesanti sono AMMESSE.
@@ -45,7 +51,8 @@ export default {
       const via = Object.fromEntries(Object.keys(v).map(k => [k, null]));
       if (Object.keys(via).length) await fb.req(nodo, 'PATCH', via).catch(() => { });
     }
-    for (const t of ['vocali', 'richieste']) {
+    await pulisciChat(fb).catch(() => { });
+    for (const t of ['vocali', 'richieste', 'chat']) {
       const v = (await fb.get(`tolti/${t}`).catch(() => null)) || {};
       for (const [k, x] of Object.entries(v)) if (!(x && x.tolto > Date.now() - 30 * 864e5)) await fb.del(`tolti/${t}/${k}`).catch(() => { });
     }
@@ -120,9 +127,17 @@ export default {
         return out({ ok: true, name: r && r.name });
       }
 
+      if (url.pathname === '/chat/chi') return out({ ok: true, gabbah: await chiaveOk(env, body.k) });
+      if (url.pathname === '/chat/via') {
+        if (!await chiaveOk(env, body.k)) return out({ ok: false, motivo: 'Solo il Gabbah può cancellare.' }, 403);
+        const id = String(body.id || '').replace(/[.#$\[\]\/]/g, '').slice(0, 40);
+        if (id) await fb.del(`chat/${id}`);
+        return out({ ok: true });
+      }
       // mittente bloccato (per id o per rete)
       const [bu, bi] = await Promise.all([fb.get(`bloccati/u/${u}`), fb.get(`bloccati/ip/${ip}`)]);
       if (bu || bi) return out({ ok: false, motivo: 'Non puoi più mandare messaggi alla radio.' });
+      if (url.pathname === '/chat') return out(await chat(env, fb, ctx, body, u, ip));
 
       const prova = body.prova === true;   // solo verdetto: niente scrittura, niente limiti, niente log
       if (prova) fb.log = async () => { };
@@ -221,7 +236,7 @@ async function avvisa(env, titolo, testo, click, actions) {
 }
 
 async function segnala(env, fb, body, u, ip) {
-  const t = body.t === 'vocali' ? 'vocali' : body.t === 'richieste' ? 'richieste' : null;
+  const t = ['vocali', 'richieste', 'chat'].includes(body.t) ? body.t : null;
   const id = String(body.id || '').replace(/[.#$\[\]\/]/g, '').slice(0, 40);
   if (!t || !id) return { ok: false, motivo: 'segnalazione non valida' };
   const item = await fb.get(`${t}/${id}`);
@@ -246,7 +261,7 @@ async function segnala(env, fb, body, u, ip) {
   await fb.log({ tipo: 'segnalato', nome: item.name || item.n || '', testo: item.msg || '(vocale)', ok: false, motivo: `tolto dopo ${n} segnalazioni`, u: item.u || '' });
   const k = await hash((env.SALT || '') + 'annulla:' + t + ':' + id);
   const link = `https://radio-edt-moderazione.radio-edt.workers.dev/annulla?t=${t}&id=${encodeURIComponent(id)}&k=${k}`;
-  await avvisa(env, `⚑ Tolto ${t === 'vocali' ? 'un vocale' : 'una dedica'} di ${item.name || item.n || '?'}`,
+  await avvisa(env, `⚑ Tolto ${t === 'vocali' ? 'un vocale' : t === 'chat' ? 'un messaggio della chat' : 'una dedica'} di ${item.name || item.n || '?'}`,
     (t === 'vocali' ? '(vocale)' : item.msg || '') + `\n${n} segnalazioni.` + (bloccato ? ' Mittente bloccato (2° contenuto tolto).' : '') + '\nTocca "Annulla" se era tutto a posto.',
     link, [{ action: 'view', label: 'Annulla', url: link, clear: true }]);
   return { ok: true, tolto: true };
@@ -256,7 +271,7 @@ async function segnala(env, fb, body, u, ip) {
 async function annulla(env, url) {
   const page = (txt, s = 200) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;background:#0b0b0d;color:#f1efe9;padding:24px"><h2>Radio EDT</h2><p>${txt}</p>`, { status: s, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   const t = url.searchParams.get('t'), id = String(url.searchParams.get('id') || '').replace(/[.#$\[\]\/]/g, '').slice(0, 40);
-  if (!['vocali', 'richieste'].includes(t) || !id) return page('Link non valido.', 400);
+  if (!['vocali', 'richieste', 'chat'].includes(t) || !id) return page('Link non valido.', 400);
   if (url.searchParams.get('k') !== await hash((env.SALT || '') + 'annulla:' + t + ':' + id)) return page('Link non valido.', 403);
   const fb = new FB(env), item = await fb.get(`tolti/${t}/${id}`);
   if (!item) return page('Già rimesso (o troppo vecchio).');
@@ -269,7 +284,80 @@ async function annulla(env, url) {
     if (p < PUNTI_BLOCCO) await fb.del(`bloccati/u/${su}`);
   }
   await fb.log({ tipo: 'annullato', nome: item.name || item.n || '', testo: item.msg || '(vocale)', ok: true, motivo: 'rimesso dal Gabbah', u: item.u || '' });
-  return page(`✅ Rimesso: ${t === 'vocali' ? 'il vocale' : 'la dedica'} di ${(item.name || item.n || '').replace(/[<>&]/g, '')} è di nuovo visibile e il mittente non è bloccato.`);
+  return page(`✅ Rimesso: ${t === 'vocali' ? 'il vocale' : t === 'chat' ? 'il messaggio' : 'la dedica'} di ${(item.name || item.n || '').replace(/[<>&]/g, '')} è di nuovo visibile e il mittente non è bloccato.`);
+}
+
+// ---------- chat degli ascoltatori ----------
+// filtro veloce scelto dal Gabbah (niente AI, il messaggio compare subito): stesso elenco di insulti del sito e dell'app,
+// niente link/contatti/numeri di telefono; il resto lo gestisce "Segnala" (3 persone = tolto, notifica con Annulla)
+const CHAT_BAD = /\b(negr[oaie]|frocio|froci|ricchion[ei]|terrone|zingar[oaie]|ti\s+ammazzo|ti\s+uccido)\b/i;
+const CHAT_LINK = /(https?:|www\.|\.(com|it|net|org|ru|io|me)\b|@[a-z0-9._-]+\.[a-z]|t\.me\/)/i;
+const CHAT_TEL = /(\+?\d[\d\s.\-]{7,}\d)/;
+const nomeGabbah = n => /^\s*(il\s*)?gab+ah\b/i.test(n) || /gab+ah/i.test(n.replace(/[^a-z]/gi, '')) && n.replace(/[^a-z]/gi, '').length <= 10;
+async function chiaveGabbah(env) { return hash((env.SALT || '') + 'gabbah-chat'); }
+async function chiaveOk(env, k) { return !!k && String(k) === await chiaveGabbah(env); }
+
+async function chat(env, fb, ctx, body, u, ip) {
+  const name = clean(body.name, 30), msg = clean(body.msg, 200).replace(/\s{2,}/g, ' ');
+  const su = clean(body.su, 80), now = Date.now();
+  if (!name || !msg) return { ok: false, motivo: 'Scrivi nome e messaggio.' };
+  const g = await chiaveOk(env, body.k);
+  if (!g && nomeGabbah(name)) {
+    // il nome è riservato: al Gabbah (solo a lui, canale segreto) arriva il link per scrivere da Gabbah, al massimo ogni 10 minuti
+    ctx.waitUntil(ogniTanto('gk', 600, () => mandaChiave(env)).catch(() => { }));
+    return { ok: false, motivo: 'Il nome Gabbah è riservato. Se sei tu, ti ho mandato una notifica sul telefono: aprila per scrivere da Gabbah.' };
+  }
+  if (!g) {
+    if (CHAT_LINK.test(name + ' ' + msg)) return { ok: false, motivo: 'Niente link o contatti, grazie.' };
+    if (CHAT_TEL.test(msg.replace(/\b(19|20)\d\d\b/g, ''))) return { ok: false, motivo: 'Niente numeri di telefono, grazie.' };
+    if (CHAT_BAD.test(name + ' ' + msg)) {
+      await fb.log({ tipo: 'chat', nome: name, testo: msg, ok: false, motivo: 'filtro veloce', u, ip });
+      return { ok: false, motivo: 'Messaggio non accettato: niente insulti pesanti o minacce.' };
+    }
+    const lu = _chat.get('u' + u) || { t: 0, m: '' };
+    if (now - lu.t < CHAT_OGNI) return { ok: false, motivo: 'Piano! Un messaggio ogni 5 secondi.' };
+    if (lu.m === msg.toLowerCase() && now - lu.t < 60_000) return { ok: false, motivo: 'Hai appena scritto la stessa cosa.' };
+    const li = _chat.get('i' + ip);
+    if (li && now - li.t < 60_000 && li.n >= CHAT_IP_MINUTO) return { ok: false, motivo: 'Troppi messaggi da questa rete: riprova tra un minuto.' };
+    _chat.set('u' + u, { t: now, m: msg.toLowerCase() });
+    _chat.set('i' + ip, li && now - li.t < 60_000 ? { t: li.t, n: li.n + 1 } : { t: now, n: 1 });
+    if (_chat.size > 5000) _chat.clear();
+  }
+  const r = await fb.post('chat', { name: g ? 'Gabbah' : name, msg, u, ...(su ? { su } : {}), ...(g ? { g: true } : {}), ts: { '.sv': 'timestamp' } });
+  // notifica solo quando la chat si riaccende dopo 30 minuti di silenzio (scelta del Gabbah); i suoi messaggi non la fanno scattare
+  ctx.waitUntil((async () => {
+    const ult = +(await fb.get('chat_stato/ult').catch(() => 0)) || 0;
+    await fb.put('chat_stato/ult', now);
+    if (!g && now - ult > CHAT_PAUSA) {
+      const k = await chiaveGabbah(env);
+      await avvisa(env, '💬 La chat della radio si è accesa', `${name}: ${msg}`, `${SITO}?gk=${k}#chat`,
+        [{ action: 'view', label: 'Apri sul sito', url: `${SITO}?gk=${k}#chat` }, { action: 'view', label: 'Apri nell\'app', url: `radioedt://chat?gk=${k}` }]);
+    }
+    await ogniOra('chat', () => pulisciChat(fb));
+  })().catch(() => { }));
+  return { ok: true, id: r && r.name, g };
+}
+
+async function mandaChiave(env) {
+  const k = await chiaveGabbah(env);
+  await avvisa(env, '🎙 Scrivi in chat da Gabbah', 'Tocca un tasto qui sotto: il telefono (o il sito) si ricorda che sei il Gabbah e i tuoi messaggi escono col badge 🎙 GABBAH.',
+    `${SITO}?gk=${k}#chat`, [{ action: 'view', label: 'Sul sito', url: `${SITO}?gk=${k}#chat` }, { action: 'view', label: 'Nell\'app', url: `radioedt://chat?gk=${k}` }]);
+}
+
+/** La chat tiene solo le ultime 24 ore. */
+async function pulisciChat(fb) {
+  const v = (await fb.get('chat', `&orderBy=%22ts%22&endAt=${Date.now() - CHAT_ORE * 3600e3}`)) || {};
+  const via = Object.fromEntries(Object.keys(v).map(k => [k, null]));
+  if (Object.keys(via).length) await fb.req('chat', 'PATCH', via);
+  return Object.keys(via).length;
+}
+
+/** Esegue fn al massimo una volta ogni `sec` secondi (segno nella cache del Worker). */
+async function ogniTanto(nome, sec, fn) {
+  const ck = new Request(`https://cache.radio-edt/ogni/${nome}`), cache = caches.default;
+  if (await cache.match(ck)) return;
+  await cache.put(ck, new Response('1', { headers: { 'Cache-Control': `max-age=${sec}` } }));
+  await fn();
 }
 
 /** Toglie dagli "in ascolto" chi non dà segni di vita da più di 10 minuti (app chiuse di colpo, schede del browser). */

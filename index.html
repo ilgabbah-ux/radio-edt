@@ -121,6 +121,7 @@ input:focus-visible,textarea:focus-visible,.tabs button:focus-visible,.send:focu
 .chat #cName{flex:0 0 120px;width:120px}.chat #cTxt{flex:1;min-width:140px;font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .chat .send{padding:0 18px}.chat .cn{width:100%;font-size:12px;color:var(--mut);margin:0}
 @media(max-width:700px){.chat #cName{flex:1 1 100%;width:auto}}
+.chatMini{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:10px 14px;cursor:pointer;display:grid;gap:6px}.chatMini .cmH{display:flex;justify-content:space-between;align-items:center;font-size:14px}.chatMini .cmH span{color:var(--mut);font-size:12px}.chatMini .cmL{display:grid;gap:3px;font-size:14px}.chatMini .cmL div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chatMini .cmL b{margin-right:6px}.chatMini .cmL .gb{background:#ffd21f;color:#111;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:6px}.chatMini .cmB{justify-self:start;background:var(--red);color:#fff;border:0;border-radius:999px;padding:7px 16px;font:700 14px Inter,sans-serif;cursor:pointer}
 #chatFab{position:fixed;right:14px;bottom:16px;z-index:50;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter,sans-serif;box-shadow:0 8px 20px #0007;cursor:pointer}#chatFab[hidden]{display:none}#chatFab i{font-style:normal;background:#ffd21f;color:#111;border-radius:999px;padding:0 7px;margin-left:6px;font-size:13px}
 footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
 .vbox{grid-column:1/-1;order:-1;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 8px 20px rgba(0,0,0,.5)}.vbox iframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border:0}.vtag{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.05em}.vyt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--red);text-decoration:none;cursor:pointer;z-index:2}.vyt:hover{background:var(--red)}.vbox:fullscreen{border-radius:0;cursor:zoom-out}#vcMode{background:#1b1b20;color:#f1efe9;border:1px solid #444;border-radius:6px;padding:2px 4px;font:inherit}
@@ -180,6 +181,7 @@ body.carMode{overflow:hidden}
     </div>
   </section>
   <div class="reacts" id="reacts" aria-label="Reazioni al pezzo in onda"><span>Ti piace il pezzo?</span><button data-e="🔥">🔥</button><button data-e="🍺">🍺</button><button data-e="😂">😂</button><button data-e="🤘">🤘</button><button id="shareB" title="Condividi su WhatsApp" aria-label="Condividi">📤</button><div class="rlayer" id="rlayer" aria-hidden="true"></div><small class="rnote">I tuoi voti fanno la Classifica EDT del weekend</small></div>
+  <div class="chatMini" id="chatMini" role="button" tabindex="0" aria-label="Apri la chat"><div class="cmH"><b>💬 Chat in diretta</b><span id="cmN"></span></div><div id="cmL" class="cmL"><span class="note">Caricamento…</span></div><button type="button" class="cmB">💬 Scrivi in chat</button></div>
   <p class="hint" id="hint">Diretta agganciata all’orologio, con un palinsesto vero: programmi, conduttori, segnale orario e TG del Gabbah alle 7:30, 12:30, 16:30 e 19:30.<span id="buf"></span></p>
 
   <section class="sec">
@@ -537,11 +539,13 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
  if(GK)modx('/chat/chi',{k:GK}).then(r=>{if(r&&r.gabbah){cn.value='Gabbah';cn.readOnly=true;cn.dataset.g='1';cno.textContent='🎙 Scrivi da Gabbah: i tuoi messaggi hanno il badge. Puoi cancellare quelli degli altri con 🗑.';draw()}else if(r&&r.ok){GK='';try{localStorage.removeItem('edtGk')}catch(e){}}});
  const okC=v=>v&&v.msg&&v.name&&(v.g||!(/https?:|www\.|\.(com|it|net|org|ru)\b/i.test(v.name+' '+v.msg)||BAD.test(v.name+' '+v.msg)));
  function draw(){const lim=Date.now()-24*3600e3,a=Object.entries(CH).map(([k,v])=>({...v,_id:k})).filter(v=>okC(v)&&(+v.ts||0)>=lim&&!segnalati.has('chat'+v._id)).sort((x,y)=>x.ts-y.ts).slice(-100);
-  const giu=cl.scrollHeight-cl.scrollTop-cl.clientHeight<80;
+  mini(a);const giu=cl.scrollHeight-cl.scrollTop-cl.clientHeight<80;
   if(!a.length){cl.innerHTML='<p class="note">Nessuno ha ancora scritto oggi: rompi il ghiaccio! 🍺</p>';return}
   let d0='';cl.innerHTML=a.map(v=>{const t=new Date(+v.ts),d=t.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'short'});const sep=d!==d0?(d0=d,`<div class="cday">${esc(d)}</div>`):'';const me=v.u===myId;
    return sep+`<div class="cm${me?' me':''}${v.g?' g':''}">${v.g?'<span class="gb">🎙 GABBAH</span>':`<b>${esc(v.name)}</b>`}${esc(v.msg)}<small>${t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}${v.su?' · 🎵 '+esc(v.su):''}${isG()?`<button type="button" onclick="edtChatVia('${v._id}')">🗑</button>`:me||v.g?'':`<button type="button" onclick="edtChatSegn('${v._id}',this)">⚑</button>`}</small></div>`}).join('');
   if(giu||primo)cl.scrollTop=cl.scrollHeight;primo=false}
+ function mini(a){const L=$('cmL');if(!L)return;const ul=a.slice(-2);L.innerHTML=ul.length?ul.map(v=>`<div>${v.g?'<span class="gb">🎙 GABBAH</span>':`<b>${esc(v.name)}</b>`}${esc(v.msg)}</div>`).join(''):'<span class="note">Nessuno ha ancora scritto oggi: rompi il ghiaccio! 🍺</span>';const n=a.length;$('cmN').textContent=n?(n===1?'1 messaggio oggi':n+' messaggi nelle ultime 24 ore'):''}
+ {const m=$('chatMini'),go=()=>{$('chat').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>ct.focus(),600)};m.onclick=go;m.onkeydown=e=>{if(e.key==='Enter')go()}}
  window.edtChatSegn=(id,el)=>{if(!confirm('Il messaggio è offensivo? Se lo segnalano 3 persone sparisce per tutti.'))return;edtSegnala('chat',id,null);draw()};
  window.edtChatVia=id=>{if(!confirm('Cancellare il messaggio per tutti?'))return;delete CH[id];draw();modx('/chat/via',{id,k:GK})};
  /* in tempo reale (Firebase REST streaming); se non va, ricarica ogni 10 s */
@@ -565,7 +569,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   modx('/chat',{name,msg,su,k:GK||undefined}).then(r=>{$('cSend').disabled=false;
    if(r&&r.ok){ct.value='';cno.textContent=isG()?'🎙 Scrivi da Gabbah.':'Resta 24 ore. Niente link, numeri di telefono o insulti pesanti; se vedi qualcosa di brutto tocca ⚑.';if(!es)carica();ct.focus()}
    else cno.textContent=(r&&r.motivo)||'Non sono riuscito a mandarlo, riprova.'})}}
-const VER='202612170930';let newV=null;
+const VER='202612170945';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

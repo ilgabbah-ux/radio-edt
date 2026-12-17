@@ -11,17 +11,12 @@ B6 | Miti | Miti fa il giro dell'isolato col passeggino in modalità enduro: sca
 B7 | Purcello | Purcello ha chiamato la band "Fuori Giri". Il fonico dice che il nome è perfetto: nessuno sta mai a tempo.
 B8 | Purcello | Purcello ha fatto stage diving al concerto. Il pubblico era di tre persone: lo ha preso il batterista.
 B9 | Mirco | Mirco ha costruito un capanno da caccia così comodo che ci ha portato la stufa, la tv e la moto.
-B10 | Mirco | Mirco ha mimetizzato il furgone per la caccia. Adesso non lo trova più neanche lui.
 B11 | Sergio | Sergio si allena per il concorso dei pompieri con la scala: l'unica cosa che ha scalato quest'anno, la salita la fa a piedi.
-B12 | Angelo | Angelo ha cercato la pressione delle gomme sul libretto. Il libretto dice "gonfiare a fiato".
 B13 | Luigi | Luigi parcheggia la XR solo in salita, col motore acceso, e va al bar a guardarla dalla finestra.
 B14 | Gusta | Al Gusta Ranch per la Christmas Madness 2 hanno già prenotato il parcheggio: per le moto c'è il prato, per chi cade il divano.
 B15 | Gabbah | Il Gabbah ha fatto i primi cento metri senza stampelle. Ha chiesto subito il cronometro e la classifica.
 # Approvate dal Gabbah il 16/12/2026 (proposte P1-P15 del 16/12, rinumerate C1-C15)
-C1 | Paletta | Paletta ha messo l'antifurto al T7 parcheggiato davanti al bar. Suona ogni volta che qualcuno passa con una tazzina.
 C2 | Paletta | Paletta ha comprato le gomme tassellate per il T7. Le tiene in salotto: sono troppo belle per sporcarle.
 C3 | Costa | Costa ha dato un nome al Terrano grigio: "Domani". Perché parte sempre domani.
 C6 | Miti | La bimba di Miti si addormenta solo col rumore del motore: Miti fa il giro del cortile in prima, alle tre di notte, in pantofole.
-C8 | Purcello | Al soundcheck Purcello chiede sempre "più chitarra nelle spie". Il fonico gli ha dato un'altra chitarra.
 C10 | Mirco | Mirco ha messo il richiamo per cinghiali come suoneria. Al ritrovo, quando gli squilla il telefono, scappano tutti.
-C14 | Gusta | Per la grigliata della Christmas Madness 2 Gusta ha preso così tanta legna che i vicini gli hanno chiesto se apre una segheria.

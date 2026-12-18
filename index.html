@@ -148,22 +148,61 @@ footer{padding:36px 0 40px;color:var(--mut);font-size:13px}
 @media (orientation:landscape) and (max-height:520px){.car{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}.car .cTop{grid-column:1/-1}.car .cBtns{margin:0;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.car #cPlay{grid-column:1/-1;grid-row:1}.car #cDn,.car #cUp{grid-row:2}.car button{min-height:0}.car .cNow{font-size:clamp(28px,6vw,48px);-webkit-line-clamp:2}}
 body.carMode{overflow:hidden}
 .carBtn{white-space:nowrap}.ctl{flex-wrap:wrap}.dedBtn{background:#e2553f;border-color:#e2553f;color:#fff;text-decoration:none;justify-content:center}@media(max-width:700px){.dedBtn{flex:1 1 100%;order:9}}html{scroll-behavior:smooth}@media(max-width:480px){.vol{display:none}}
-.sched li .k{white-space:nowrap}.segn{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;font:inherit;font-size:.72rem;padding:2px 8px;margin-left:6px;cursor:pointer}.segn:disabled{opacity:.6;cursor:default}#ban .segn,.ri .segn{color:inherit;border-color:currentColor}</style>
+.sched li .k{white-space:nowrap}.segn{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;font:inherit;font-size:.72rem;padding:2px 8px;margin-left:6px;cursor:pointer}.segn:disabled{opacity:.6;cursor:default}#ban .segn,.ri .segn{color:inherit;border-color:currentColor}
+/* === GRAFICA 3D + LETTORE DAB TOUCH (18/12) === */
+.hero{--tx:0;--ty:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:none}
+.gl3d #gl{display:block}.gl3d .hero .bg{display:none}
+.hero .pulse{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 40% at 82% 30%,rgba(255,30,40,.35),transparent 70%);opacity:0}
+.title{perspective:900px}
+.title>div:last-child{transform:translate3d(calc(var(--tx)*-20px),calc(var(--ty)*-14px),0) rotateY(calc(var(--tx)*14deg)) rotateX(calc(var(--ty)*-10deg));transform-style:preserve-3d}
+.title h1{text-shadow:0 1px 0 #cfcac0,0 2px 0 #b9b3a8,0 3px 0 #a39d92,0 4px 0 #8c867c,0 5px 0 #6f6a62,0 6px 0 #4d4943,0 14px 28px rgba(0,0,0,.85)}
+.title h1 b{text-shadow:0 1px 0 #f0c000,0 2px 0 #d9ad00,0 3px 0 #c29900,0 4px 0 #a88400,0 5px 0 #8a6c00,0 6px 0 #5e4a00,0 0 22px rgba(255,214,0,.4),0 14px 28px rgba(0,0,0,.85)}
+.disc{transform:perspective(800px) rotateX(calc(14deg + var(--ty)*-14deg)) rotateY(calc(var(--tx)*22deg))}
+.disc .vinyl{box-shadow:0 0 0 2px rgba(224,38,43,.9),0 0 26px rgba(224,38,43,.6),0 5px 0 #050505,0 7px 0 #2a0607,0 22px 40px rgba(0,0,0,.75)}
+.disc .dg{position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 40px 10px rgba(255,40,45,.8);opacity:0;pointer-events:none}
+.wrap .dab{--rx:0deg;--ry:0deg;--b:0;--v:1;display:block;perspective:none;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));border:0;padding:16px;border-radius:24px;background:linear-gradient(145deg,#1b1b21,#050507 60%);color:#f1efe9;box-shadow:0 0 0 1px #2c2c33,0 0 calc(12px + var(--b)*30px) rgba(224,38,43,calc(.35 + var(--b)*.5)),0 24px 44px rgba(0,0,0,.7)}
+.dab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.09),transparent 30%)}
+.dab .vbox{margin-bottom:14px}
+.dTop{display:flex;gap:14px;align-items:center}
+.dab .cover{width:96px;flex:none;border-radius:14px;box-shadow:0 10px 20px rgba(0,0,0,.6)}
+.dab .lcd{flex:1;min-width:0;background:none;box-shadow:none;padding:0;font-family:Inter,system-ui,sans-serif;color:#f1efe9;text-shadow:none}
+.dab .lcd .row{font-size:12px;color:#9a968e;opacity:1}
+.dab .lcd .now{font:700 clamp(19px,3.4vw,26px)/1.15 Inter,sans-serif;margin:3px 0 2px}
+.dab .lcd .next{color:#bbb;font-size:13px;opacity:1}
+.dab .lcd .bar{height:4px;background:rgba(255,255,255,.12);margin-top:8px}.dab .lcd .bar i{background:var(--red)}
+.dab .eq span{background:var(--red)}
+.dCtl{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,5vw,30px);margin:18px 0 14px}
+.ci{display:flex;flex-direction:column;align-items:center;gap:6px}.ci>span{font:600 12px Inter,sans-serif;color:#9a968e}
+.rb{width:54px;height:54px;border-radius:50%;border:1px solid #3a3a42;background:none;color:#f1efe9;display:grid;place-items:center;cursor:pointer}.rb svg{width:22px;height:22px}
+.dab .knob{width:74px;height:74px;border:1px solid var(--red);background:radial-gradient(circle,#2a0b0d,#0b0b0e 70%);color:#fff;box-shadow:0 0 calc(8px + var(--b)*24px) rgba(224,38,43,.8),inset 0 0 14px rgba(224,38,43,.4)}
+.dab .knob svg{width:40%;height:40%}
+.arc{position:relative;width:54px;height:54px;border-radius:50%;touch-action:none;cursor:grab;background:conic-gradient(from 225deg,var(--red) calc(var(--v)*270deg),#2a2a30 0 270deg,transparent 0)}
+.arc i{position:absolute;inset:5px;border-radius:50%;background:#0b0b0e}
+.arc:focus-visible,.rb:focus-visible{outline:3px solid var(--lcd);outline-offset:3px}
+.dBtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dab .carBtn{justify-content:center;min-height:48px;border-radius:14px;border:1px solid #33333a;background:rgba(255,255,255,.04);color:#f1efe9}
+.dab .dedBtn{background:rgba(224,38,43,.18);border-color:var(--red)}
+.dOpt{display:flex;justify-content:center;margin-top:10px}
+@media(max-width:700px){.dab .cover{width:84px}.dBtn{grid-template-columns:1fr}.reacts{gap:8px}.reacts>span{flex-basis:100%;text-align:center}.reacts button{flex:1;max-width:64px;padding:9px 0}}
+@media(max-width:420px){.dab .cover{display:block;width:72px}}
+@media(prefers-reduced-motion:reduce){.title>div:last-child,.disc,.wrap .dab{transform:none}}
+</style>
 </head>
 <body>
 <header class="hero">
-  <div class="bg" aria-hidden="true"></div><div class="haze" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div class="pulse" id="pulse" aria-hidden="true"></div><div class="haze" aria-hidden="true"></div>
   <div class="top"><span class="live" id="live" hidden><i></i><span id="liveN">1 in ascolto ora</span></span><span class="onair" aria-hidden="true">ON AIR</span></div>
   <div class="title">
-    <div class="disc" aria-hidden="true"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="vinyl"></div><div class="sheen"></div></div>
+    <div class="disc" aria-hidden="true"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="dg"></div><div class="vinyl"></div><div class="sheen"></div></div>
     <div><span class="freq">● IN DIRETTA 24/7</span><h1>Radio <b>EDT</b></h1><p>La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.</p></div>
   </div>
 </header>
 <main class="wrap">
-  <section class="unit" id="unit" aria-label="Lettore Radio EDT">
-    <img class="cover" id="cover" src="img/prog/sveglia.jpg" alt="">
+  <section class="unit dab" id="unit" aria-label="Lettore Radio EDT">
     <div class="vbox" id="vbox" hidden title="Tocca per lo schermo intero"><div id="vplayer"></div><span class="vtag">▶ VIDEOCLIP</span><a class="vyt" id="vyt" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ Guarda su YouTube</a></div>
-    <div>
+    <div class="dTop">
+    <img class="cover" id="cover" src="img/prog/sveglia.jpg" alt="">
       <div class="lcd" aria-live="polite">
         <div class="row"><span id="hourLbl">RADIO EDT</span><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span id="clock">--:--</span></div>
         <div class="now" id="now"><span id="nowT">Premi play per andare in onda</span></div>
@@ -172,13 +211,17 @@ body.carMode{overflow:hidden}
         <div class="bar"><i id="prog"></i></div>
       </div>
     </div>
-    <div class="ctl">
-      <button class="knob" id="play" aria-label="Accendi la radio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="dCtl">
+      <div class="ci"><button class="rb" id="dProg" type="button" aria-label="Programmi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button><span>Programmi</span></div>
+      <div class="ci"><button class="knob" id="play" aria-label="Accendi la radio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><span>Play</span></div>
+      <div class="ci"><button class="rb" id="dChat" type="button" aria-label="Chat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H8l-4 4z"/></svg></button><span>Chat</span></div>
+      <div class="ci"><div class="arc" id="dVol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div><span>Volume</span></div>
+    </div>
+    <div class="dBtn">
       <button class="carBtn" id="carBtn" type="button">🚗 Modalità auto</button>
       <a class="carBtn dedBtn" href="#form" onclick="setTimeout(()=>document.getElementById('fMsg').focus(),500)">🎙 Manda una dedica</a>
-      <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
-      <label class="vol">Videoclip <select id="vcMode"><option value="wifi">Solo Wi-Fi</option><option value="sempre">Sempre</option><option value="mai">Mai</option></select></label>
     </div>
+    <div class="dOpt"><label class="vol">Videoclip <select id="vcMode"><option value="wifi">Solo Wi-Fi</option><option value="sempre">Sempre</option><option value="mai">Mai</option></select></label><input type="range" id="vol" min="0" max="1" step="0.05" value="1" hidden></div>
   </section>
   <div class="reacts" id="reacts" aria-label="Reazioni al pezzo in onda"><span>Ti piace il pezzo?</span><button data-e="🔥">🔥</button><button data-e="🍺">🍺</button><button data-e="😂">😂</button><button data-e="🤘">🤘</button><button id="shareB" title="Condividi su WhatsApp" aria-label="Condividi">📤</button><div class="rlayer" id="rlayer" aria-hidden="true"></div><small class="rnote">I tuoi voti fanno la Classifica EDT del weekend</small></div>
   <div class="chatMini" id="chatMini" role="button" tabindex="0" aria-label="Apri la chat"><div class="cmH"><b>💬 Chat in diretta</b><span id="cmN"></span></div><div id="cmL" class="cmL"><span class="note">Caricamento…</span></div><button type="button" class="cmB">💬 Scrivi in chat</button></div>
@@ -277,7 +320,7 @@ function want(url){if(blobs.has(url))return blobs.get(url).p;const e={url:null,o
  blobs.set(url,e);return e.p}
 function prune(keep){for(const[u,e]of blobs)if(!keep.includes(u)){if(e.url)URL.revokeObjectURL(e.url);blobs.delete(u)}}
 const srcOf=it=>{const e=blobs.get(urlOf(it));return e&&e.ok?e.url:urlOf(it)};
-const P=[new Audio(),new Audio()];P.forEach(a=>{a.preload='auto'});
+const P=[new Audio(),new Audio()];P.forEach(a=>{a.preload='auto'});window.edtP=P;
 let duck=1;window.edtDuck=k=>{duck=k;P.forEach(a=>{if(!a._fd)a.volume=vol*duck})};window.edtOn=()=>on;
 let lastP='',busy=false,A=0,on=false,ci=-1,vol=1,lastKey='',artP='',retry=null,selH=null;
 const act=()=>P[A],sb=()=>P[1-A];
@@ -569,11 +612,109 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   modx('/chat',{name,msg,su,k:GK||undefined}).then(r=>{$('cSend').disabled=false;
    if(r&&r.ok){ct.value='';cno.textContent=isG()?'🎙 Scrivi da Gabbah.':'Resta 24 ore. Niente link, numeri di telefono o insulti pesanti; se vedi qualcosa di brutto tocca ⚑.';if(!es)carica();ct.focus()}
    else cno.textContent=(r&&r.motivo)||'Non sono riuscito a mandarlo, riprova.'})}}
-const VER='202612170945';let newV=null;
+const VER='202612181930';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkV()});window.addEventListener('focus',chkV);
+}
+</script>
+<script>
+/* === GRAFICA 3D + LETTORE DAB TOUCH (18/12) === */
+{
+const $$=i=>document.getElementById(i),hero=document.querySelector('.hero'),unit=$$('unit'),pulse=$$('pulse'),dg=document.querySelector('.disc .dg');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+const lite=(navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=3;
+let tx=0,ty=0,gx=0,gy=0,ux=0,uy=0,ugx=0,ugy=0,lastIn=-9,beat=0,heroVis=true;
+new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe(hero);
+const isOn=()=>document.body.classList.contains('isOn');
+// musica: sul computer i bassi veri, sul telefono un battito regolare (niente Web Audio: la radio deve continuare a schermo spento)
+let an=null,fd=null;
+function hookAudio(){if(an||touch||!window.edtP)return;try{const C=new (window.AudioContext||window.webkitAudioContext)();an=C.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.6;
+  window.edtP.forEach(a=>{a.crossOrigin='anonymous';C.createMediaElementSource(a).connect(an)});an.connect(C.destination);fd=new Uint8Array(an.frequencyBinCount);
+  document.addEventListener('click',()=>C.state==='suspended'&&C.resume())}catch(e){an=null}}
+$$('play').addEventListener('click',hookAudio,true);
+function level(t){
+  if(!isOn()){beat*=.9;return}
+  if(an){an.getByteFrequencyData(fd);let b=0;for(let i=1;i<6;i++)b+=fd[i];b=b/5/255;const k=Math.max(0,(b-.55)/.45);beat=k>beat?k:beat*.88}
+  else{const ph=(t*2.03)%1;beat=Math.max(beat*.86,Math.exp(-ph*7)*.8)}
+}
+// foto con profondità (WebGL)
+const cv=$$('gl'),gl=!reduce&&cv.getContext('webgl');let draw=()=>{};
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0,1);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision mediump float;
+uniform sampler2D im,dp;uniform vec2 of,sc,sf,ia,L0,L1,L2;uniform vec4 bar,air;uniform float t,bt,lt;varying vec2 v;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+float g(vec2 u,vec2 p,float k){return exp(-length((u-p)*ia)*k);}
+void main(){
+ vec2 u=v*sc+sf,uu=u;float d=texture2D(dp,u).r;
+ for(int i=0;i<4;i++){if(lt>.5&&i>0)break;uu=u+of*(d-.45);d=texture2D(dp,uu).r;}
+ vec3 c=texture2D(im,uu).rgb;float far=smoothstep(.38,.10,d);
+ if(lt<.5){float f=n(uu*vec2(5.,8.)+vec2(t*.06,t*.01))*.6+n(uu*vec2(12.,16.)-vec2(t*.11,0.))*.4;c+=vec3(.55,.45,.48)*smoothstep(.35,.85,f)*far*.30;}
+ float b1=step(.45,fract(t*.62)),b2=step(.45,fract(t*.62+.5));
+ c+=vec3(1.,.12,.08)*(g(uu,L0,90.)*b1*1.4+g(uu,L0,22.)*b1*.25+(g(uu,L1,110.)+g(uu,L2,110.))*b2*1.1)*far;
+ vec2 q=uu-bar.xy,s=bar.zw-bar.xy;float hh=clamp(dot(q,s)/dot(s,s),0.,1.);
+ c+=vec3(.85,.9,1.)*exp(-length((q-s*hh)*ia)*70.)*(.75+.25*n(vec2(t*9.,1.)))*.55;
+ if(air.z>0.){float on=1.-.55*step(.93,fract(t*.23))-.4*step(.97,fract(t*.71));vec2 a0=air.xy,a1=air.zw;
+  float inA=step(a0.x,uu.x)*step(uu.x,a1.x)*step(a1.y,uu.y)*step(uu.y,a0.y);
+  c*=mix(1.,on*(1.05+bt*.25),inA);c+=vec3(1.,.1,.12)*g(uu,(a0+a1)*.5,9.)*(.10+bt*.35)*on;}
+ gl_FragColor=vec4(c*(1.+bt*.07),1.);}`));
+  gl.linkProgram(p);gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  const U=k=>gl.getUniformLocation(p,k);gl.uniform1i(U('im'),0);gl.uniform1i(U('dp'),1);gl.uniform1f(U('lt'),lite?1:0);
+  const PTS={hero2:{w:1920,h:1080,L:[[787,212],[764,272],[800,270]],bar:[1032,484,1122,484],air:[1628,330,1832,422]},
+             hero2m:{w:900,h:1080,L:[[196,213],[173,272],[208,272]],bar:[424,484,505,484],air:null}};
+  let cur='',iw=1,ih=1,ready=0;
+  const tex=(i,src,cb)=>{const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);cb&&cb(im)};im.src=src};
+  const load=()=>{const k=innerWidth<=700?'hero2m':'hero2';if(k===cur)return;cur=k;ready=0;const P=PTS[k],uv=(x,y)=>[x/P.w,1-y/P.h];
+    P.L.forEach((l,i)=>gl.uniform2f(U('L'+i),...uv(...l)));gl.uniform4f(U('bar'),...uv(P.bar[0],P.bar[1]),...uv(P.bar[2],P.bar[3]));
+    gl.uniform4f(U('air'),...(P.air?[...uv(P.air[0],P.air[1]),...uv(P.air[2],P.air[3])]:[0,0,0,0]));gl.uniform2f(U('ia'),P.w/P.h,1);
+    tex(0,'img/'+k+'.jpg',im=>{iw=im.width;ih=im.height;if(++ready===2)document.body.classList.add('gl3d')});tex(1,'img/'+k+'_d.png',()=>{if(++ready===2)document.body.classList.add('gl3d')})};
+  draw=t=>{const w=cv.clientWidth,h=cv.clientHeight,r=lite?1:Math.min(devicePixelRatio,1.5);
+    if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+    if(ready<2)return;gl.viewport(0,0,cv.width,cv.height);
+    const m=innerWidth<=700,px=m?.6:.7,py=m?.6:.5,z=1.11,ca=w/h,ia=iw/ih;let sx=1/z,sy=1/z;if(ca>ia)sy*=ia/ca;else sx*=ca/ia;
+    gl.uniform2f(U('sc'),sx,sy);gl.uniform2f(U('sf'),(1-sx)*px,(1-sy)*(1-py));gl.uniform2f(U('of'),tx*.046,-ty*.032);
+    gl.uniform1f(U('t'),t);gl.uniform1f(U('bt'),beat);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  load();addEventListener('resize',load);
+}
+// movimento: dito, mouse o inclinazione del telefono
+const tm=()=>performance.now()/1000;let vd=false;
+addEventListener('pointermove',e=>{if(vd)return;gx=Math.max(-1,Math.min(1,e.clientX/innerWidth*2-1));gy=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1));
+  const r=unit.getBoundingClientRect();ugx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1));ugy=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1));lastIn=tm()},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gx=ugx=Math.max(-1,Math.min(1,e.gamma/25));gy=ugy=Math.max(-1,Math.min(1,(e.beta-50)/25));lastIn=tm()});
+function loop(){
+  const t=tm();
+  if(!document.hidden&&!reduce){
+    level(t);
+    if(t-lastIn>2.5){gx=Math.sin(t*.45)*.7;gy=Math.cos(t*.33)*.45;ugx=Math.sin(t*.4+1)*.6;ugy=Math.cos(t*.3)*.4}
+    tx+=(gx-tx)*.07;ty+=(gy-ty)*.07;ux+=(ugx-ux)*.08;uy+=(ugy-uy)*.08;
+    const o=beat.toFixed(3);
+    if(heroVis){hero.style.setProperty('--tx',tx.toFixed(3));hero.style.setProperty('--ty',ty.toFixed(3));pulse.style.opacity=o;if(dg)dg.style.opacity=o;draw(t)}
+    unit.style.setProperty('--ry',(ux*8).toFixed(2)+'deg');unit.style.setProperty('--rx',(-uy*6).toFixed(2)+'deg');unit.style.setProperty('--b',o);
+  }
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+// tasti del lettore DAB
+$$('dProg').addEventListener('click',()=>$$('list').closest('section').scrollIntoView({behavior:'smooth',block:'start'}));
+$$('dChat').addEventListener('click',()=>$$('chatMini').click());
+const vi=$$('vol'),arc=$$('dVol');
+const showV=()=>{unit.style.setProperty('--v',(+vi.value).toFixed(3));arc.setAttribute('aria-valuenow',Math.round(vi.value*100))};
+const setV=x=>{vi.value=Math.max(0,Math.min(1,x));vi.dispatchEvent(new Event('input',{bubbles:true}));showV()};
+let kd=null;
+arc.addEventListener('pointerdown',e=>{kd={x:e.clientX,y:e.clientY,v:+vi.value};vd=true;arc.setPointerCapture(e.pointerId)});
+arc.addEventListener('pointermove',e=>{if(kd)setV(kd.v+((e.clientX-kd.x)-(e.clientY-kd.y))/160)});
+arc.addEventListener('pointerup',()=>{kd=null;vd=false});arc.addEventListener('pointercancel',()=>{kd=null;vd=false});
+arc.addEventListener('wheel',e=>{e.preventDefault();setV(+vi.value-e.deltaY/800)},{passive:false});
+arc.addEventListener('keydown',e=>{if(/Right|Up/.test(e.key)){e.preventDefault();setV(+vi.value+.05)}if(/Left|Down/.test(e.key)){e.preventDefault();setV(+vi.value-.05)}});
+showV();setInterval(showV,1000);
 }
 </script>
 </body>

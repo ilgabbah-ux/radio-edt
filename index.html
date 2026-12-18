@@ -159,6 +159,11 @@ body.carMode{overflow:hidden}
 .title h1{text-shadow:0 1px 0 #cfcac0,0 2px 0 #b9b3a8,0 3px 0 #a39d92,0 4px 0 #8c867c,0 5px 0 #6f6a62,0 6px 0 #4d4943,0 14px 28px rgba(0,0,0,.85)}
 .title h1 b{text-shadow:0 1px 0 #f0c000,0 2px 0 #d9ad00,0 3px 0 #c29900,0 4px 0 #a88400,0 5px 0 #8a6c00,0 6px 0 #5e4a00,0 0 22px rgba(255,214,0,.4),0 14px 28px rgba(0,0,0,.85)}
 .disc{transform:perspective(800px) rotateX(calc(14deg + var(--ty)*-14deg)) rotateY(calc(var(--tx)*22deg))}
+/* disco 3D come nell'app 1.19: inclinazione forte, ombra che si sposta, riflesso che scorre, battito */
+.disc{transform:perspective(600px) rotateX(calc(14deg + var(--ty)*-26deg)) rotateY(calc(var(--tx)*34deg)) scale(calc(1 + var(--b,0)*.08))}
+.disc .dsh{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.4) 60%,transparent);filter:blur(7px);pointer-events:none;transform:translate(calc(var(--tx)*-16px),calc(16px + var(--ty)*-11px));opacity:calc(.6 + var(--b,0)*.3)}
+.disc .gl{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.disc .gl::after{content:'';position:absolute;left:30%;top:-25%;width:40%;height:150%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translate(calc(var(--tx)*75%),calc(var(--ty)*30%)) rotate(28deg)}
 .disc .vinyl{box-shadow:0 0 0 2px rgba(224,38,43,.9),0 0 26px rgba(224,38,43,.6),0 5px 0 #050505,0 7px 0 #2a0607,0 22px 40px rgba(0,0,0,.75)}
 .disc .dg{position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 40px 10px rgba(255,40,45,.8);opacity:0;pointer-events:none}
 .wrap .dab{--rx:0deg;--ry:0deg;--b:0;--v:1;display:block;perspective:none;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));border:0;padding:16px;border-radius:24px;background:linear-gradient(145deg,#1b1b21,#050507 60%);color:#f1efe9;box-shadow:0 0 0 1px #2c2c33,0 0 calc(12px + var(--b)*30px) rgba(224,38,43,calc(.35 + var(--b)*.5)),0 24px 44px rgba(0,0,0,.7)}
@@ -194,7 +199,7 @@ body.carMode{overflow:hidden}
   <div class="bg" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div class="pulse" id="pulse" aria-hidden="true"></div><div class="haze" aria-hidden="true"></div>
   <div class="top"><span class="live" id="live" hidden><i></i><span id="liveN">1 in ascolto ora</span></span><span class="onair" aria-hidden="true">ON AIR</span></div>
   <div class="title">
-    <div class="disc" aria-hidden="true"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="dg"></div><div class="vinyl"></div><div class="sheen"></div></div>
+    <div class="disc" aria-hidden="true"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="dsh"></div><div class="dg"></div><div class="vinyl"></div><div class="sheen"></div><div class="gl"></div></div>
     <div><span class="freq">● IN DIRETTA 24/7</span><h1>Radio <b>EDT</b></h1><p>La radio dell'Enduro Drinking Team. Tranquilli, è un giro easy.</p></div>
   </div>
 </header>
@@ -612,7 +617,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   modx('/chat',{name,msg,su,k:GK||undefined}).then(r=>{$('cSend').disabled=false;
    if(r&&r.ok){ct.value='';cno.textContent=isG()?'🎙 Scrivi da Gabbah.':'Resta 24 ore. Niente link, numeri di telefono o insulti pesanti; se vedi qualcosa di brutto tocca ⚑.';if(!es)carica();ct.focus()}
    else cno.textContent=(r&&r.motivo)||'Non sono riuscito a mandarlo, riprova.'})}}
-const VER='202612181930';let newV=null;
+const VER='202612182300';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);
@@ -697,7 +702,7 @@ function loop(){
     if(t-lastIn>2.5){gx=Math.sin(t*.45)*.7;gy=Math.cos(t*.33)*.45;ugx=Math.sin(t*.4+1)*.6;ugy=Math.cos(t*.3)*.4}
     tx+=(gx-tx)*.07;ty+=(gy-ty)*.07;ux+=(ugx-ux)*.08;uy+=(ugy-uy)*.08;
     const o=beat.toFixed(3);
-    if(heroVis){hero.style.setProperty('--tx',tx.toFixed(3));hero.style.setProperty('--ty',ty.toFixed(3));pulse.style.opacity=o;if(dg)dg.style.opacity=o;draw(t)}
+    if(heroVis){hero.style.setProperty('--b',o);hero.style.setProperty('--tx',tx.toFixed(3));hero.style.setProperty('--ty',ty.toFixed(3));pulse.style.opacity=o;if(dg)dg.style.opacity=o;draw(t)}
     unit.style.setProperty('--ry',(ux*8).toFixed(2)+'deg');unit.style.setProperty('--rx',(-uy*6).toFixed(2)+'deg');unit.style.setProperty('--b',o);
   }
   requestAnimationFrame(loop)}

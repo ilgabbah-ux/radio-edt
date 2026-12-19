@@ -1,2 +1,17 @@
 # Battute PROPOSTE (da approvare dal Gabbah: NON usarle prima). Formato: id | personaggio | battuta
-# (vuoto: le proposte del 16/12 sono state approvate il 16/12 e spostate nella riserva come C1-C15)
+# Proposte del 19/12/2026 (la riserva è scesa a 5 battute)
+P1 | Paletta | Paletta ha lavato il T7 a mano, con lo shampoo per capelli. Al bar dicono che adesso ha più volume lui della moto.
+P2 | Paletta | Paletta ha fatto il primo guado col T7: una pozzanghera nel parcheggio del bar. Ha chiesto se si può mettere nel curriculum.
+P3 | Costa | Il Terrano grigio di Costa ha una spia nuova sul cruscotto. Costa non sa cosa vuol dire, ma ormai le chiama per nome.
+P4 | Costa | Costa ha regalato al Terrano grigio un albero di Natale profumato. Il carro attrezzi lo ha riconosciuto dall'odore.
+P5 | Miti | Miti ha scritto "Protettore" anche sul fasciatoio. La bimba ha già capito chi comanda: lei.
+P6 | Miti | Miti ha fatto il primo giro in moto dopo settimane: si è fermato dopo cinque minuti a controllare il baby monitor.
+P7 | Purcello | La band di Purcello ha fatto le prove in garage: i vicini hanno chiamato, ma per chiedere la scaletta.
+P8 | Purcello | Purcello ha cambiato le corde della chitarra prima del concerto. Quelle della moto, invece, le cambia al prossimo anno.
+P9 | Mirco | Mirco è tornato dalla caccia col carniere vuoto: in compenso ha trovato tre guanti persi al ritrovo dell'E di ti.
+P10 | Mirco | Mirco ha comprato un binocolo per la caccia. Per ora lo usa per vedere chi è già arrivato al bar.
+P11 | Sergio | Sergio si allena per il concorso dei pompieri portando la spesa su per le scale di corsa. Le uova non hanno passato la selezione.
+P12 | Angelo | Angelo ha fatto il controllo della catena: canta ancora, ma adesso sa anche il ritornello.
+P13 | Luigi | Luigi ha portato la XR dal meccanico già accesa, in moto da casa sua. Il meccanico l'ha sistemata senza spegnerla.
+P14 | Gusta | Al Gusta Ranch il menu della Christmas Madness 2 è così segreto che lo conosce solo la griglia.
+P15 | Gabbah | Il Gabbah dice che il femore di titanio vale come pezzo speciale: adesso vuole iscriversi nella categoria prototipi.

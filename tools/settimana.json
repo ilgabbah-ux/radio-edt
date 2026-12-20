@@ -1,27 +1,27 @@
 {
 "v-edt-news": [
-"lib/w/v-edt-news-2026-12-13.m4a",
-43.16
+"lib/w/v-edt-news-2026-12-20.m4a",
+40.47
 ],
 "v-maggie-1": [
-"lib/w/v-maggie-1-2026-12-13.m4a",
-16.45
+"lib/w/v-maggie-1-2026-12-20.m4a",
+15.29
 ],
 "v-maggie-2": [
-"lib/w/v-maggie-2-2026-12-13.m4a",
-14.32
+"lib/w/v-maggie-2-2026-12-20.m4a",
+18.7
 ],
 "v-maggie-3": [
-"lib/w/v-maggie-3-2026-12-13.m4a",
-16.89
+"lib/w/v-maggie-3-2026-12-20.m4a",
+15.17
 ],
 "v-rock-assolo": [
 "lib/w/v-rock-assolo-2026-12-16.m4a",
 24.76
 ],
 "v-giro-consiglio": [
-"lib/w/v-giro-consiglio-2026-12-13.m4a",
-23.03
+"lib/w/v-giro-consiglio-2026-12-20.m4a",
+24.71
 ],
 "v-pranzo-sfogo-erika": [
 "lib/w/v-pranzo-sfogo-erika-2026-12-13.m4a",
@@ -56,20 +56,20 @@
 20.18
 ],
 "v-pranzo-ricetta": [
-"lib/w/v-pranzo-ricetta-2026-12-09.m4a",
-25.59
+"lib/w/v-pranzo-ricetta-2026-12-20.m4a",
+24.71
 ],
 "v-purcello-chiamata": [
-"lib/w/v-purcello-chiamata-2026-12-09.m4a",
-18.63
+"lib/w/v-purcello-chiamata-2026-12-20.m4a",
+19.75
 ],
 "v-battle-dedica": [
-"lib/w/v-battle-dedica-2026-12-09.m4a",
-14.39
+"lib/w/v-battle-dedica-2026-12-20.m4a",
+15.83
 ],
 "v-rock-volume": [
-"lib/w/v-rock-volume-2026-12-09.m4a",
-20.87
+"lib/w/v-rock-volume-2026-12-20.m4a",
+23.03
 ],
 "v-rock-playlist": [
 "lib/w/v-rock-playlist-2026-12-13.m4a",
@@ -102,5 +102,17 @@
 "v-opossum-gara": [
 "lib/w/v-opossum-gara-2026-12-16.m4a",
 17.26
+],
+"v-opossum-protettore": [
+"lib/w/v-opossum-protettore-2026-12-20.m4a",
+19.68
+],
+"v-opossum-meccanica": [
+"lib/w/v-opossum-meccanica-2026-12-20.m4a",
+16.24
+],
+"v-opossum-foto": [
+"lib/w/v-opossum-foto-2026-12-20.m4a",
+18.32
 ]
 }

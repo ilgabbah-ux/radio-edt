@@ -2,19 +2,11 @@
 # Usa SOLO queste. Quando ne usi una, spostala in battute_usate.txt (data | personaggio | id | battuta).
 # Approvate dal Gabbah il 13/12/2026 (ex proposte P1-P15 del 12/12, rinumerate A1-A15)
 # Approvate dal Gabbah il 16/12/2026 (ex proposte P1-P15 del 14/12, rinumerate B1-B15)
-B3 | Costa | Costa ha installato un navigatore sul Terrano grigio. La prima destinazione impostata: "officina più vicina".
 B5 | Miti | Miti ha montato una GoPro sul passeggino: il video più visto è la bimba che dorme durante una salita.
 # Approvate dal Gabbah il 16/12/2026 (proposte P1-P15 del 16/12, rinumerate C1-C15)
 C2 | Paletta | Paletta ha comprato le gomme tassellate per il T7. Le tiene in salotto: sono troppo belle per sporcarle.
-C10 | Mirco | Mirco ha messo il richiamo per cinghiali come suoneria. Al ritrovo, quando gli squilla il telefono, scappano tutti.
 # Approvate dal Gabbah il 19/12/2026 (proposte P1-P15 del 19/12, rinumerate D1-D15)
-D1 | Paletta | Paletta ha lavato il T7 a mano, con lo shampoo per capelli. Al bar dicono che adesso ha più volume lui della moto.
 D2 | Paletta | Paletta ha fatto il primo guado col T7: una pozzanghera nel parcheggio del bar. Ha chiesto se si può mettere nel curriculum.
 D3 | Costa | Il Terrano grigio di Costa ha una spia nuova sul cruscotto. Costa non sa cosa vuol dire, ma ormai le chiama per nome.
-D4 | Costa | Costa ha regalato al Terrano grigio un albero di Natale profumato. Il carro attrezzi lo ha riconosciuto dall'odore.
-D6 | Miti | Miti ha fatto il primo giro in moto dopo settimane: si è fermato dopo cinque minuti a controllare il baby monitor.
-D7 | Purcello | La band di Purcello ha fatto le prove in garage: i vicini hanno chiamato, ma per chiedere la scaletta.
 D9 | Mirco | Mirco è tornato dalla caccia col carniere vuoto: in compenso ha trovato tre guanti persi al ritrovo dell'E di ti.
 D11 | Sergio | Sergio si allena per il concorso dei pompieri portando la spesa su per le scale di corsa. Le uova non hanno passato la selezione.
-D12 | Angelo | Angelo ha fatto il controllo della catena: canta ancora, ma adesso sa anche il ritornello.
-D13 | Luigi | Luigi ha portato la XR dal meccanico già accesa, in moto da casa sua. Il meccanico l'ha sistemata senza spegnerla.

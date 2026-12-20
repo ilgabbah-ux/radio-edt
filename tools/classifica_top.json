@@ -1,33 +1,10 @@
 [
  {
-  "id": "s-tsm-long-way-to-the-top",
-  "title": "Long Way to the Top – The Sound Machine (cover AC/DC)",
-  "voti": 4,
-  "emoji": {
-   "🔥": 1,
-   "🍺": 1,
-   "😂": 1,
-   "🤘": 1
-  }
- },
- {
-  "id": "s-la-ballata-di-paletta",
-  "title": "La Ballata di Paletta",
+  "id": "s-tsm-hammer-to-fall",
+  "title": "Hammer to Fall – The Sound Machine (cover Queen)",
   "voti": 3,
   "emoji": {
-   "🍺": 1,
-   "🤘": 1,
-   "😂": 1
-  }
- },
- {
-  "id": "s-spinta-divina",
-  "title": "Spinta Divina",
-  "voti": 3,
-  "emoji": {
-   "🤘": 1,
-   "😂": 1,
-   "🔥": 1
+   "🍺": 3
   }
  },
  {
@@ -36,16 +13,31 @@
   "voti": 2,
   "emoji": {
    "🤘": 1,
+   "🍺": 1
+  }
+ },
+ {
+  "id": "s-i-re-dell-ignoranza-4x4",
+  "title": "I Re dell'Ignoranza 4x4",
+  "voti": 1,
+  "emoji": {
    "🔥": 1
   }
  },
  {
-  "id": "s-stadium-hook",
-  "title": "Coro da Stadio EDT",
-  "voti": 2,
+  "id": "s-rock-2-life",
+  "title": "Rock fino alla Fine",
+  "voti": 1,
   "emoji": {
-   "🤘": 1,
-   "😂": 1
+   "🍺": 1
+  }
+ },
+ {
+  "id": "s-mirco-e-gabbah-fest",
+  "title": "Mirco e Gabbah Fest",
+  "voti": 1,
+  "emoji": {
+   "🤘": 1
   }
  }
 ]

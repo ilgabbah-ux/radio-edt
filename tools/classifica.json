@@ -1,75 +1,75 @@
 {
-"from": "2026-12-13",
+"from": "2026-12-20",
 "items": [
 [
-"lib/w/classifica-2026-12-13-0.m4a",
-17.93,
+"lib/w/classifica-2026-12-20-0.m4a",
+18.32,
 "Classifica EDT – si parte!",
 "sigla"
 ],
 [
-"lib/w/classifica-2026-12-13-1.m4a",
-8.83,
+"lib/w/classifica-2026-12-20-1.m4a",
+6.75,
 "Classifica EDT: numero 5",
 "talk"
 ],
 [
-"s-stadium-hook",
-136.9,
-"#5 · Coro da Stadio EDT",
+"s-mirco-e-gabbah-fest",
+221.92,
+"#5 · Mirco e Gabbah Fest",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-13-2.m4a",
-11.88,
+"lib/w/classifica-2026-12-20-2.m4a",
+8.62,
 "Classifica EDT: numero 4",
+"talk"
+],
+[
+"s-rock-2-life",
+127.4,
+"#4 · Rock fino alla Fine",
+"song"
+],
+[
+"lib/w/classifica-2026-12-20-3.m4a",
+7.3,
+"Classifica EDT: numero 3",
+"talk"
+],
+[
+"s-i-re-dell-ignoranza-4x4",
+228.56,
+"#3 · I Re dell'Ignoranza 4x4",
+"song"
+],
+[
+"lib/w/classifica-2026-12-20-4.m4a",
+10.71,
+"Classifica EDT: numero 2",
 "talk"
 ],
 [
 "s-tsm-thunderstruck",
 225.44,
-"#4 · Thunderstruck – The Sound Machine (cover AC/DC)",
+"#2 · Thunderstruck – The Sound Machine (cover AC/DC)",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-13-3.m4a",
-8.07,
-"Classifica EDT: numero 3",
-"talk"
-],
-[
-"s-spinta-divina",
-241.97,
-"#3 · Spinta Divina",
-"song"
-],
-[
-"lib/w/classifica-2026-12-13-4.m4a",
-10.25,
-"Classifica EDT: numero 2",
-"talk"
-],
-[
-"s-la-ballata-di-paletta",
-210.93,
-"#2 · La Ballata di Paletta",
-"song"
-],
-[
-"lib/w/classifica-2026-12-13-5.m4a",
-13.21,
+"lib/w/classifica-2026-12-20-5.m4a",
+14.22,
 "Classifica EDT: numero 1",
 "talk"
 ],
 [
-"s-tsm-long-way-to-the-top",
-167.45,
-"#1 · Long Way to the Top – The Sound Machine (cover AC/DC)",
+"s-tsm-hammer-to-fall",
+154.33,
+"#1 · Hammer to Fall – The Sound Machine (cover Queen)",
 "song"
 ],
 [
-"lib/w/classifica-2026-12-13-6.m4a",
-18.14,
+"lib/w/classifica-2026-12-20-6.m4a",
+23.54,
 "Classifica EDT – alla prossima",
 "talk"
 ]

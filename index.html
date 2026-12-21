@@ -695,7 +695,10 @@ void main(){
 const tm=()=>performance.now()/1000;let vd=false;
 addEventListener('pointermove',e=>{if(vd)return;gx=Math.max(-1,Math.min(1,e.clientX/innerWidth*2-1));gy=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1));
   const r=unit.getBoundingClientRect();ugx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1));ugy=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1));lastIn=tm()},{passive:true});
-addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gx=ugx=Math.max(-1,Math.min(1,e.gamma/25));gy=ugy=Math.max(-1,Math.min(1,(e.beta-50)/25));lastIn=tm()});
+// beta/gamma sono riferiti al telefono in verticale: in orizzontale vanno scambiati, se no l'inclinazione resta bloccata al massimo
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const a=((screen.orientation&&screen.orientation.angle)||window.orientation||0)%360,l=a===90||a===270||a===-90;
+  const h=l?(a===90?e.beta:-e.beta):e.gamma,v=l?Math.abs(e.gamma):e.beta;
+  gx=ugx=Math.max(-1,Math.min(1,h/25));gy=ugy=Math.max(-1,Math.min(1,(v-50)/25));lastIn=tm()});
 function loop(){
   const t=tm();
   if(!document.hidden&&!reduce){

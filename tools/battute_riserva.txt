@@ -4,3 +4,19 @@
 # Approvate dal Gabbah il 16/12/2026 (ex proposte P1-P15 del 14/12, rinumerate B1-B15)
 # Approvate dal Gabbah il 16/12/2026 (proposte P1-P15 del 16/12, rinumerate C1-C15)
 # Approvate dal Gabbah il 19/12/2026 (proposte P1-P15 del 19/12, rinumerate D1-D15)
+# Approvate dal Gabbah il 22/12/2026 (proposte P1-P15 del 20/12, rinumerate E1-E15)
+E1 | Paletta | Paletta ha assicurato il T7 con la polizza "casa-bar": copre solo il tragitto fino al bancone.
+E2 | Paletta | Paletta ha fatto la foto del T7 infangato per i social. Il fango l'aveva portato da casa, in un vasetto.
+E3 | Costa | Sul Terrano grigio di Costa la ruota di scorta ha fatto più chilometri di quella davanti.
+E4 | Costa | Costa ha chiesto a Babbo Natale un Terrano nuovo. Babbo Natale gli ha mandato il numero del carro attrezzi.
+E5 | Miti | Miti ha tolto la sveglia dal telefono: tanto la bimba suona sempre prima, e senza tasto "rimanda".
+E6 | Miti | Miti cambia un pannolino in meno tempo di quanto ci metteva a cambiare una camera d'aria.
+E7 | Purcello | Purcello ha fatto un concerto acustico: ha staccato l'amplificatore e il volume è rimasto uguale.
+E8 | Purcello | Purcello ha accordato la chitarra sul rumore del due tempi: adesso la band suona in miscela al due per cento.
+E9 | Mirco | Mirco ha comprato una tuta mimetica così buona che al ritrovo l'hanno dato per disperso.
+E10 | Mirco | Mirco al capanno tiene accesa Radio E di ti: i cinghiali ormai mandano le dediche.
+E11 | Sergio | Sergio si allena per il concorso dei pompieri spegnendo le candeline alle feste degli altri. Con l'estintore.
+E12 | Sergio | Sergio ha appeso la tuta da moto accanto alla divisa da pompiere: la tuta da moto chiede quando tocca a lei.
+E13 | Angelo | Angelo ha fatto il tagliando alla moto: ha controllato che fosse ancora in garage.
+E14 | Luigi | Luigi tiene in tasca un motorino d'avviamento della XR. Non lo monta: lo stringe mentre dà la pedivella, porta fortuna.
+E15 | Gabbah | Il fisioterapista ha dato al Gabbah una pedana per gli esercizi della gamba. Lui ha chiesto anche il manubrio.

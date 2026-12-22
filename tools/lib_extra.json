@@ -1532,5 +1532,77 @@
   ],
   "rotk": 3,
   "from": "2027-01-07"
+ },
+ {
+  "id": "v-spot-madness-ponpin",
+  "title": "Christmas Madness 2 – Tatiana ragazza Pon Pin",
+  "kind": "talk",
+  "dur": 42.2,
+  "prog": "pranzo",
+  "hour": 13,
+  "at": 2100,
+  "rot": [
+   [
+    "v-spot-madness-ponpin",
+    42.2,
+    "Christmas Madness 2 – Tatiana ragazza Pon Pin"
+   ]
+  ],
+  "from": "2026-12-22",
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-madness-ponpin",
+  "title": "Christmas Madness 2 – Tatiana ragazza Pon Pin",
+  "kind": "talk",
+  "dur": 42.2,
+  "prog": "aperitivo",
+  "hour": 17,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-madness-ponpin",
+    42.2,
+    "Christmas Madness 2 – Tatiana ragazza Pon Pin"
+   ]
+  ],
+  "from": "2026-12-22",
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-madness-ponpin",
+  "title": "Christmas Madness 2 – Tatiana ragazza Pon Pin",
+  "kind": "talk",
+  "dur": 42.2,
+  "prog": "rock",
+  "hour": 20,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-madness-ponpin",
+    42.2,
+    "Christmas Madness 2 – Tatiana ragazza Pon Pin"
+   ]
+  ],
+  "from": "2026-12-22",
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-madness-ponpin",
+  "title": "Christmas Madness 2 – Tatiana ragazza Pon Pin",
+  "kind": "talk",
+  "dur": 42.2,
+  "prog": "giro",
+  "hour": 9,
+  "at": 1200,
+  "rot": [
+   [
+    "v-spot-madness-ponpin",
+    42.2,
+    "Christmas Madness 2 – Tatiana ragazza Pon Pin"
+   ]
+  ],
+  "from": "2026-12-27",
+  "to": "2026-12-27"
  }
 ]

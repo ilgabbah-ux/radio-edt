@@ -185,3 +185,6 @@
 2026-12-22 | Tutti | N52 | (commento neutro) Genitori, coraggio: il garage è grande, ci state tutti. (TG (vacanze di Natale))
 2026-12-22 | Tutti | N53 | (commento neutro) Il fango quest'anno lo porta Babbo Natale. (TG (meteo))
 2026-12-22 | Tutti | N54 | (commento neutro) Nel Cuneese il fango arriva puntuale nel pomeriggio, come il caffè al bar. (Il meteo del pilota (Svetlana))
+2026-12-22 | Tutti | N55 | (commento neutro) Pressione delle gomme e dei pacchi regalo, tassellati pure loro. (Prima Marcia 10:25 (Linus))
+2026-12-22 | Gusta | N56 | (commento neutro) Christmas Madness 2 il 27: dress code tuta da enduro o maglione di Natale, meglio tutti e due. (Trattoria Gusta Ranch 13:25 (Gusta))
+2026-12-22 | Tutti | N57 | (commento neutro) In officina il rumore più bello è l'assolo, secondo solo al due tempi che parte al primo colpo. (Officina Rock 19:25 (Renard))

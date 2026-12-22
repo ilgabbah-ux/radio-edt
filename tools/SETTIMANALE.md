@@ -73,3 +73,4 @@ divisi tra già usciti su Spotify (pal/streaming.json) e NON ancora usciti = can
 e dopo una canzone richiesta. Quando un brano nuovo esce su Ditto, aggiungi qui il suo smart link (dashboard Ditto › uscita › Get Your SmartLink).
 Parlati Spotify fissi (lib/v-stm-*.m4a, testi approvati dal Gabbah l'11/12, `tools/stm_parlati.py`): Linus 9:20, Costa 12:20, Katiusha 14:35, Angelo 16:20, Svetlana 17:20;
 Irina (anteprima e pre-save Christmas Madness Irish) 22:20 fino al 21/12. Sono in lib_extra.json: non toglierli.
+- Spot Cattive Marce (22/12/2026, ok del Gabbah): 17 spot v-spot-cattive-* in lib_extra.json, 4 al giorno (~10:40, nel weekend 9:40; 14:50, 19:50, 22:40). Auguri fino al 26/12 (quello di tutte solo 24-25/12), dal 27/12 al 6/1 completo EDT + presentazione + bikini, dal 7/1 solo i 4 bikini. Si spengono da soli (from/to): non toglierli. Mai nelle ore delle barzellette di Maggie (7-8).

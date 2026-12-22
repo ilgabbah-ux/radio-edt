@@ -746,5 +746,791 @@
   "at": 1200,
   "nota": "parlati Spotify 11/12",
   "to": "2026-12-21"
+ },
+ {
+  "id": "v-spot-cattive-auguri-svetlana",
+  "title": "Cattive Marce – Auguri di Svetlana",
+  "kind": "talk",
+  "dur": 10.56,
+  "prog": "giro",
+  "hour": 10,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-svetlana",
+    10.56,
+    "Cattive Marce – Auguri di Svetlana"
+   ],
+   [
+    "v-spot-cattive-auguri-katiusha",
+    11.72,
+    "Cattive Marce – Auguri di Katiusha"
+   ],
+   [
+    "v-spot-cattive-auguri-irina",
+    10.83,
+    "Cattive Marce – Auguri di Irina"
+   ],
+   [
+    "v-spot-cattive-auguri-tatiana",
+    11.13,
+    "Cattive Marce – Auguri di Tatiana"
+   ]
+  ],
+  "rotk": 0,
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-completo-svetlana",
+  "title": "Cattive Marce – Svetlana e il completo EDT",
+  "kind": "talk",
+  "dur": 15.48,
+  "prog": "giro",
+  "hour": 10,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-completo-svetlana",
+    15.48,
+    "Cattive Marce – Svetlana e il completo EDT"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-irina",
+    9.38,
+    "Cattive Marce – Irina cerca un uomo"
+   ],
+   [
+    "v-spot-cattive-completo-tatiana",
+    15.48,
+    "Cattive Marce – Tatiana, taglia S"
+   ],
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-katiusha",
+    8.38,
+    "Cattive Marce – Katiusha e la traccia"
+   ],
+   [
+    "v-spot-cattive-regali-irina",
+    15.48,
+    "Cattive Marce – Irina e i regali EDT"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ],
+   [
+    "v-spot-cattive-svetlana",
+    8.18,
+    "Cattive Marce – Svetlana, la cattiva"
+   ],
+   [
+    "v-spot-cattive-completo-katiusha",
+    15.48,
+    "Cattive Marce – Katiusha a meno dieci"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-tatiana",
+    8.28,
+    "Cattive Marce – Tatiana non spinge"
+   ]
+  ],
+  "rotk": 0,
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "from": "2026-12-27",
+  "to": "2027-01-06"
+ },
+ {
+  "id": "v-spot-cattive-giro-easy",
+  "title": "Cattive Marce – Svetlana decide il giro easy",
+  "kind": "talk",
+  "dur": 11.38,
+  "prog": "giro",
+  "hour": 10,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ]
+  ],
+  "rotk": 0,
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "from": "2027-01-07"
+ },
+ {
+  "id": "v-spot-cattive-auguri-svetlana",
+  "title": "Cattive Marce – Auguri di Svetlana",
+  "kind": "talk",
+  "dur": 10.56,
+  "prog": "giro",
+  "hour": 9,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-svetlana",
+    10.56,
+    "Cattive Marce – Auguri di Svetlana"
+   ],
+   [
+    "v-spot-cattive-auguri-katiusha",
+    11.72,
+    "Cattive Marce – Auguri di Katiusha"
+   ],
+   [
+    "v-spot-cattive-auguri-irina",
+    10.83,
+    "Cattive Marce – Auguri di Irina"
+   ],
+   [
+    "v-spot-cattive-auguri-tatiana",
+    11.13,
+    "Cattive Marce – Auguri di Tatiana"
+   ]
+  ],
+  "rotk": 0,
+  "days": [
+   5,
+   6
+  ],
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-completo-svetlana",
+  "title": "Cattive Marce – Svetlana e il completo EDT",
+  "kind": "talk",
+  "dur": 15.48,
+  "prog": "giro",
+  "hour": 9,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-completo-svetlana",
+    15.48,
+    "Cattive Marce – Svetlana e il completo EDT"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-irina",
+    9.38,
+    "Cattive Marce – Irina cerca un uomo"
+   ],
+   [
+    "v-spot-cattive-completo-tatiana",
+    15.48,
+    "Cattive Marce – Tatiana, taglia S"
+   ],
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-katiusha",
+    8.38,
+    "Cattive Marce – Katiusha e la traccia"
+   ],
+   [
+    "v-spot-cattive-regali-irina",
+    15.48,
+    "Cattive Marce – Irina e i regali EDT"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ],
+   [
+    "v-spot-cattive-svetlana",
+    8.18,
+    "Cattive Marce – Svetlana, la cattiva"
+   ],
+   [
+    "v-spot-cattive-completo-katiusha",
+    15.48,
+    "Cattive Marce – Katiusha a meno dieci"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-tatiana",
+    8.28,
+    "Cattive Marce – Tatiana non spinge"
+   ]
+  ],
+  "rotk": 0,
+  "days": [
+   5,
+   6
+  ],
+  "from": "2026-12-27",
+  "to": "2027-01-06"
+ },
+ {
+  "id": "v-spot-cattive-giro-easy",
+  "title": "Cattive Marce – Svetlana decide il giro easy",
+  "kind": "talk",
+  "dur": 11.38,
+  "prog": "giro",
+  "hour": 9,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ]
+  ],
+  "rotk": 0,
+  "days": [
+   5,
+   6
+  ],
+  "from": "2027-01-07"
+ },
+ {
+  "id": "v-spot-cattive-auguri-svetlana",
+  "title": "Cattive Marce – Auguri di Svetlana",
+  "kind": "talk",
+  "dur": 10.56,
+  "prog": "opossum",
+  "hour": 14,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-svetlana",
+    10.56,
+    "Cattive Marce – Auguri di Svetlana"
+   ],
+   [
+    "v-spot-cattive-auguri-katiusha",
+    11.72,
+    "Cattive Marce – Auguri di Katiusha"
+   ],
+   [
+    "v-spot-cattive-auguri-irina",
+    10.83,
+    "Cattive Marce – Auguri di Irina"
+   ],
+   [
+    "v-spot-cattive-auguri-tatiana",
+    11.13,
+    "Cattive Marce – Auguri di Tatiana"
+   ]
+  ],
+  "rotk": 1,
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-completo-svetlana",
+  "title": "Cattive Marce – Svetlana e il completo EDT",
+  "kind": "talk",
+  "dur": 15.48,
+  "prog": "opossum",
+  "hour": 14,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-completo-svetlana",
+    15.48,
+    "Cattive Marce – Svetlana e il completo EDT"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-irina",
+    9.38,
+    "Cattive Marce – Irina cerca un uomo"
+   ],
+   [
+    "v-spot-cattive-completo-tatiana",
+    15.48,
+    "Cattive Marce – Tatiana, taglia S"
+   ],
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-katiusha",
+    8.38,
+    "Cattive Marce – Katiusha e la traccia"
+   ],
+   [
+    "v-spot-cattive-regali-irina",
+    15.48,
+    "Cattive Marce – Irina e i regali EDT"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ],
+   [
+    "v-spot-cattive-svetlana",
+    8.18,
+    "Cattive Marce – Svetlana, la cattiva"
+   ],
+   [
+    "v-spot-cattive-completo-katiusha",
+    15.48,
+    "Cattive Marce – Katiusha a meno dieci"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-tatiana",
+    8.28,
+    "Cattive Marce – Tatiana non spinge"
+   ]
+  ],
+  "rotk": 3,
+  "from": "2026-12-27",
+  "to": "2027-01-06"
+ },
+ {
+  "id": "v-spot-cattive-giro-easy",
+  "title": "Cattive Marce – Svetlana decide il giro easy",
+  "kind": "talk",
+  "dur": 11.38,
+  "prog": "opossum",
+  "hour": 14,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ]
+  ],
+  "rotk": 1,
+  "from": "2027-01-07"
+ },
+ {
+  "id": "v-spot-cattive-auguri-svetlana",
+  "title": "Cattive Marce – Auguri di Svetlana",
+  "kind": "talk",
+  "dur": 10.56,
+  "prog": "rock",
+  "hour": 19,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-svetlana",
+    10.56,
+    "Cattive Marce – Auguri di Svetlana"
+   ],
+   [
+    "v-spot-cattive-auguri-katiusha",
+    11.72,
+    "Cattive Marce – Auguri di Katiusha"
+   ],
+   [
+    "v-spot-cattive-auguri-irina",
+    10.83,
+    "Cattive Marce – Auguri di Irina"
+   ],
+   [
+    "v-spot-cattive-auguri-tatiana",
+    11.13,
+    "Cattive Marce – Auguri di Tatiana"
+   ]
+  ],
+  "rotk": 2,
+  "to": "2026-12-23"
+ },
+ {
+  "id": "v-spot-cattive-auguri-tutte",
+  "title": "Cattive Marce – Auguri da tutte",
+  "kind": "talk",
+  "dur": 31.04,
+  "prog": "rock",
+  "hour": 19,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-tutte",
+    31.04,
+    "Cattive Marce – Auguri da tutte"
+   ]
+  ],
+  "rotk": 0,
+  "from": "2026-12-24",
+  "to": "2026-12-25"
+ },
+ {
+  "id": "v-spot-cattive-auguri-svetlana",
+  "title": "Cattive Marce – Auguri di Svetlana",
+  "kind": "talk",
+  "dur": 10.56,
+  "prog": "rock",
+  "hour": 19,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-svetlana",
+    10.56,
+    "Cattive Marce – Auguri di Svetlana"
+   ],
+   [
+    "v-spot-cattive-auguri-katiusha",
+    11.72,
+    "Cattive Marce – Auguri di Katiusha"
+   ],
+   [
+    "v-spot-cattive-auguri-irina",
+    10.83,
+    "Cattive Marce – Auguri di Irina"
+   ],
+   [
+    "v-spot-cattive-auguri-tatiana",
+    11.13,
+    "Cattive Marce – Auguri di Tatiana"
+   ]
+  ],
+  "rotk": 2,
+  "from": "2026-12-26",
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-completo-svetlana",
+  "title": "Cattive Marce – Svetlana e il completo EDT",
+  "kind": "talk",
+  "dur": 15.48,
+  "prog": "rock",
+  "hour": 19,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-completo-svetlana",
+    15.48,
+    "Cattive Marce – Svetlana e il completo EDT"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-irina",
+    9.38,
+    "Cattive Marce – Irina cerca un uomo"
+   ],
+   [
+    "v-spot-cattive-completo-tatiana",
+    15.48,
+    "Cattive Marce – Tatiana, taglia S"
+   ],
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-katiusha",
+    8.38,
+    "Cattive Marce – Katiusha e la traccia"
+   ],
+   [
+    "v-spot-cattive-regali-irina",
+    15.48,
+    "Cattive Marce – Irina e i regali EDT"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ],
+   [
+    "v-spot-cattive-svetlana",
+    8.18,
+    "Cattive Marce – Svetlana, la cattiva"
+   ],
+   [
+    "v-spot-cattive-completo-katiusha",
+    15.48,
+    "Cattive Marce – Katiusha a meno dieci"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-tatiana",
+    8.28,
+    "Cattive Marce – Tatiana non spinge"
+   ]
+  ],
+  "rotk": 6,
+  "from": "2026-12-27",
+  "to": "2027-01-06"
+ },
+ {
+  "id": "v-spot-cattive-giro-easy",
+  "title": "Cattive Marce – Svetlana decide il giro easy",
+  "kind": "talk",
+  "dur": 11.38,
+  "prog": "rock",
+  "hour": 19,
+  "at": 3000,
+  "rot": [
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ]
+  ],
+  "rotk": 2,
+  "from": "2027-01-07"
+ },
+ {
+  "id": "v-spot-cattive-auguri-svetlana",
+  "title": "Cattive Marce – Auguri di Svetlana",
+  "kind": "talk",
+  "dur": 10.56,
+  "prog": "battle",
+  "hour": 22,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-auguri-svetlana",
+    10.56,
+    "Cattive Marce – Auguri di Svetlana"
+   ],
+   [
+    "v-spot-cattive-auguri-katiusha",
+    11.72,
+    "Cattive Marce – Auguri di Katiusha"
+   ],
+   [
+    "v-spot-cattive-auguri-irina",
+    10.83,
+    "Cattive Marce – Auguri di Irina"
+   ],
+   [
+    "v-spot-cattive-auguri-tatiana",
+    11.13,
+    "Cattive Marce – Auguri di Tatiana"
+   ]
+  ],
+  "rotk": 3,
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-completo-svetlana",
+  "title": "Cattive Marce – Svetlana e il completo EDT",
+  "kind": "talk",
+  "dur": 15.48,
+  "prog": "battle",
+  "hour": 22,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-completo-svetlana",
+    15.48,
+    "Cattive Marce – Svetlana e il completo EDT"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-irina",
+    9.38,
+    "Cattive Marce – Irina cerca un uomo"
+   ],
+   [
+    "v-spot-cattive-completo-tatiana",
+    15.48,
+    "Cattive Marce – Tatiana, taglia S"
+   ],
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-katiusha",
+    8.38,
+    "Cattive Marce – Katiusha e la traccia"
+   ],
+   [
+    "v-spot-cattive-regali-irina",
+    15.48,
+    "Cattive Marce – Irina e i regali EDT"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ],
+   [
+    "v-spot-cattive-svetlana",
+    8.18,
+    "Cattive Marce – Svetlana, la cattiva"
+   ],
+   [
+    "v-spot-cattive-completo-katiusha",
+    15.48,
+    "Cattive Marce – Katiusha a meno dieci"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-tatiana",
+    8.28,
+    "Cattive Marce – Tatiana non spinge"
+   ]
+  ],
+  "rotk": 9,
+  "from": "2026-12-27",
+  "to": "2027-01-06"
+ },
+ {
+  "id": "v-spot-cattive-giro-easy",
+  "title": "Cattive Marce – Svetlana decide il giro easy",
+  "kind": "talk",
+  "dur": 11.38,
+  "prog": "battle",
+  "hour": 22,
+  "at": 2400,
+  "rot": [
+   [
+    "v-spot-cattive-giro-easy",
+    11.38,
+    "Cattive Marce – Svetlana decide il giro easy"
+   ],
+   [
+    "v-spot-cattive-trovarmi",
+    10.98,
+    "Cattive Marce – Katiusha: prima devi trovarmi"
+   ],
+   [
+    "v-spot-cattive-ops",
+    11.78,
+    "Cattive Marce – Irina: ops, mi sono sporcata"
+   ],
+   [
+    "v-spot-cattive-traguardo",
+    11.08,
+    "Cattive Marce – Tatiana al traguardo"
+   ]
+  ],
+  "rotk": 3,
+  "from": "2027-01-07"
  }
 ]

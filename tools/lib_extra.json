@@ -1604,5 +1604,59 @@
   ],
   "from": "2026-12-27",
   "to": "2026-12-27"
+ },
+ {
+  "id": "v-spot-cattive-canti",
+  "title": "Cattive Marce – Canti di Natale alla porta",
+  "kind": "talk",
+  "dur": 29.2,
+  "prog": "pranzo",
+  "hour": 12,
+  "at": 2700,
+  "rot": [
+   [
+    "v-spot-cattive-canti",
+    29.2,
+    "Cattive Marce – Canti di Natale alla porta"
+   ]
+  ],
+  "from": "2026-12-23",
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-canti",
+  "title": "Cattive Marce – Canti di Natale alla porta",
+  "kind": "talk",
+  "dur": 29.2,
+  "prog": "aperitivo",
+  "hour": 18,
+  "at": 1800,
+  "rot": [
+   [
+    "v-spot-cattive-canti",
+    29.2,
+    "Cattive Marce – Canti di Natale alla porta"
+   ]
+  ],
+  "from": "2026-12-23",
+  "to": "2026-12-26"
+ },
+ {
+  "id": "v-spot-cattive-canti",
+  "title": "Cattive Marce – Canti di Natale alla porta",
+  "kind": "talk",
+  "dur": 29.2,
+  "prog": "battle",
+  "hour": 21,
+  "at": 2700,
+  "rot": [
+   [
+    "v-spot-cattive-canti",
+    29.2,
+    "Cattive Marce – Canti di Natale alla porta"
+   ]
+  ],
+  "from": "2026-12-23",
+  "to": "2026-12-26"
  }
 ]

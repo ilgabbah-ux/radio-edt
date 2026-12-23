@@ -127,7 +127,7 @@ def make_day(d, tg=None, recent=None):
         if 7<=h<=22 and p not in ('rock','classifica') and not any(2100<=x[0]<=2900 for x in spec):   # un parlato in più verso :40
             jc=[x for x in JOLLY if x not in P['talk'] and tc.get(x,0)<2 and lasth.get(x,-9)<h-3]
             if jc: jj=rnd.choice(jc); tc[jj]=tc.get(jj,0)+1; lasth[jj]=h; spec.append((2400+rnd.randint(-90,90),V(jj,TITLES.get(jj,'Radio EDT'))))
-        if h in SPILLA_H.get(d.isoformat(),()) and 'j-spilla-richiamo' in M: spec.append((rnd.choice((600,1500,2400,3000))+rnd.randint(-120,120),S('j-spilla-richiamo')))   # spilla Very Ignorant Person: richiamo 3 volte al giorno (9-22), poi 15 minuti per la dedica
+        if h in SPILLA_H.get(d.isoformat(),()) and 'j-spilla-richiamo' in M: spec.append((rnd.choice((600,1500,2400,3000))+rnd.randint(-120,120),S('j-spilla-richiamo')))   # spilla Very Ignorant Person: richiamo 3 volte al giorno (9-22), poi 5 minuti per la dedica
         if PUBS and rnd.random()<0.6 and not any(x[0]==1200 for x in spec): spec.append((1200,BLOCCO(rnd,S(SPILLA_PUBS[(d.toordinal()+dc.get('_spilla',0))%len(SPILLA_PUBS)] if SPILLA_PUBS and 7<=h<=22 and dc.get('_spilla',0)<5 and rnd.random()<0.6 and not dc.__setitem__('_spilla',dc.get('_spilla',0)+1) else rnd.choice(PUBS)))))   # pubblicità alle :20
         spec.sort(key=lambda x:x[0])
         pool=POOL.get(p,POOL['battle'])[:]; gen=GEN_DAY if p!='notte' else GEN_DAY+POOL['notte']

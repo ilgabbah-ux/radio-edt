@@ -574,10 +574,10 @@ window.edtShareRias=async(t,sub,files,c,btn)=>{const u=new URL('riascolta.html',
   ul.innerHTML=past.map(x=>'<li><time>'+hm(x.st)+'</time><img loading="lazy" alt="" src="img/song/'+x.id+'.jpg" onerror="this.style.visibility=\'hidden\'"><span>'+x.title.replace(/</g,'&lt;')+'</span></li>').join('')+(all.length>4?'<li class="more"><button type="button" id="pastMore">'+(tutti?'Mostra meno':'Mostra tutti')+'</button></li>':'');const b=document.getElementById('pastMore');if(b)b.onclick=()=>{tutti=!tutti;last='';draw()}}catch(e){}}
  draw();setInterval(draw,20000)})();
 
-/* Spilla Very Ignorant Person: nei 15 minuti dopo il richiamo in onda, fascia gialla col conto alla rovescia e tasto che apre la dedica già scritta (come nell'app 1.14) */
-(()=>{const sb=document.createElement('div');sb.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;background:#ffd600;color:#111;font-weight:800;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px #0009;display:none;align-items:center;gap:12px;max-width:94vw;cursor:pointer';sb.innerHTML='<span>🏆 RICHIAMO SPILLA · <b class="t">15:00</b></span><button type="button" style="background:#111;color:#ffd600;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer">✍️ Scrivi «SIIII così si fa!»</button>';document.body.appendChild(sb);
+/* Spilla Very Ignorant Person: nei 5 minuti dopo il richiamo in onda, fascia gialla col conto alla rovescia e tasto che apre la dedica già scritta (come nell'app 1.14) */
+(()=>{const sb=document.createElement('div');sb.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;background:#ffd600;color:#111;font-weight:800;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px #0009;display:none;align-items:center;gap:12px;max-width:94vw;cursor:pointer';sb.innerHTML='<span>🏆 RICHIAMO SPILLA · <b class="t">05:00</b></span><button type="button" style="background:#111;color:#ffd600;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer">✍️ Scrivi «SIIII così si fa!»</button>';document.body.appendChild(sb);
 sb.onclick=()=>{const m=$('fMsg'),n=$('fName');m.value='SIIII così si fa! 🏆';$('form').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{(n.value.trim()?m:n).focus()},500)};
-setInterval(()=>{const now=Date.now();let r=null;for(const it of TL)if(it.id==='j-spilla-richiamo'&&now>=it.st&&now<it.st+9e5)r=it;if(!r){sb.style.display='none';return}const l=Math.floor((r.st+9e5-now)/1000);sb.querySelector('.t').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');sb.style.display='flex'},1000)})();
+setInterval(()=>{const now=Date.now();let r=null;for(const it of TL)if(it.id==='j-spilla-richiamo'&&now>=it.st&&now<it.st+3e5)r=it;if(!r){sb.style.display='none';return}const l=Math.floor((r.st+3e5-now)/1000);sb.querySelector('.t').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');sb.style.display='flex'},1000)})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* ===== CHAT degli ascoltatori: in tempo reale da Firebase (/chat, ultime 24 ore), si scrive solo dal controllo automatico ===== */
@@ -618,7 +618,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   modx('/chat',{name,msg,su,k:GK||undefined}).then(r=>{$('cSend').disabled=false;
    if(r&&r.ok){ct.value='';cno.textContent=isG()?'🎙 Scrivi da Gabbah.':'Resta 24 ore. Niente link, numeri di telefono o insulti pesanti; se vedi qualcosa di brutto tocca ⚑.';if(!es)carica();ct.focus()}
    else cno.textContent=(r&&r.motivo)||'Non sono riuscito a mandarlo, riprova.'})}}
-const VER='202612211830';let newV=null;
+const VER='202612231730';let newV=null;
 function chkV(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.v&&v.v!==VER){newV=v.v;tryReload()}}).catch(()=>{})}
 function tryReload(){if(!newV||(on&&new Date().getMinutes()!==0))return;try{if(sessionStorage.getItem('rv')===newV)return;sessionStorage.setItem('rv',newV)}catch(e){}location.reload()}
 chkV();setInterval(chkV,300000);setInterval(tryReload,15000);

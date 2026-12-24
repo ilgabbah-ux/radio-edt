@@ -1,17 +1,1 @@
 # Battute PROPOSTE (da approvare dal Gabbah: NON usarle prima). Formato: id | personaggio | battuta
-# Proposte del 23/12/2026 (ricambio di metà settimana): da approvare
-P1 | Paletta | Paletta ha montato il navigatore sul T7: l'unico indirizzo salvato è "bar".
-P2 | Paletta | Paletta ha fatto il rodaggio del T7 per due anni: dice che ancora non si fida.
-P3 | Costa | Costa ha regalato al Terrano grigio un portachiavi a forma di carro attrezzi: così si sentono in famiglia.
-P4 | Costa | Il Terrano grigio di Costa ha più bollini del meccanico che della revisione.
-P5 | Miti | Miti ha messo il paraschiena alla bimba per il primo giro in passeggino: omologato pure lui.
-P6 | Miti | Miti conta le ore di sonno come una volta contava i giri in pista: poche e sempre di notte.
-P7 | Purcello | Purcello ha chiesto al pubblico di accendere gli accendini: si sono accese tre moto.
-P8 | Purcello | Purcello ha cambiato le corde della chitarra prima del concerto: la catena della moto aspetta ancora.
-P9 | Mirco | Mirco è stato al capanno tutta la notte in silenzio: il cinghiale si è addormentato prima di lui.
-P10 | Mirco | Mirco ha comprato un fischietto per richiamare le anatre: al ritrovo si sono presentati solo gli Opossum.
-P11 | Sergio | Sergio prova la discesa dal palo dei pompieri sul lampione davanti al bar. Il barista gli ha dato il voto.
-P12 | Sergio | Sergio per il concorso porta la tuta da moto in lavatrice ogni settimana: è l'unico modo che ha di farla girare.
-P13 | Angelo | Angelo ha comprato un cavalletto nuovo per la moto: almeno qualcosa la tiene su.
-P14 | Luigi | Luigi ha insegnato alla XR a restare accesa: le parla piano e non tocca mai la manopola.
-P15 | Gabbah | Il Gabbah fa gli esercizi di riabilitazione in garage: la moto lo guarda e fa il tifo.

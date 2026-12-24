@@ -5,8 +5,4 @@
 # Approvate dal Gabbah il 16/12/2026 (proposte P1-P15 del 16/12, rinumerate C1-C15)
 # Approvate dal Gabbah il 19/12/2026 (proposte P1-P15 del 19/12, rinumerate D1-D15)
 # Approvate dal Gabbah il 22/12/2026 (proposte P1-P15 del 20/12, rinumerate E1-E15)
-E5 | Miti | Miti ha tolto la sveglia dal telefono: tanto la bimba suona sempre prima, e senza tasto "rimanda".
-E7 | Purcello | Purcello ha fatto un concerto acustico: ha staccato l'amplificatore e il volume è rimasto uguale.
 E9 | Mirco | Mirco ha comprato una tuta mimetica così buona che al ritrovo l'hanno dato per disperso.
-E12 | Sergio | Sergio ha appeso la tuta da moto accanto alla divisa da pompiere: la tuta da moto chiede quando tocca a lei.
-E15 | Gabbah | Il fisioterapista ha dato al Gabbah una pedana per gli esercizi della gamba. Lui ha chiesto anche il manubrio.

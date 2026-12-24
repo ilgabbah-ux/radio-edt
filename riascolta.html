@@ -53,10 +53,21 @@ h1{font-family:Oswald,sans-serif;font-size:26px;margin:4px 0}
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 /* solo file della radio: tg/, lib/, giorno/ (niente indirizzi esterni) */
 const ok=f=>/^(tg|lib|giorno)\/[\w\-\/.]+\.m4a$/.test(f)&&!f.includes('..');
-const files=(q.get('f')||'').split(',').map(s=>s.trim()).filter(ok).slice(0,12);
-const tit=(q.get('t')||'Radio EDT').slice(0,80), sub=(q.get('s')||'').slice(0,80);
+/* link corti (r/<rubrica>/?AAAA-MM-GG): i file si cercano qui; i link lunghi di prima (t, s, f, c) continuano a funzionare */
+const RUB={tg:['Il TG del Gabbah','img/prog/tg.jpg'],classifica:['La Classifica EDT','img/prog/classifica.jpg'],barzellette:['Le Barzellette di Maggie','img/prog/maggie.jpg',/Barzellette di Maggie/i],oroscopo:['Le Stelle di Katiusha','img/rub/oroscopo.jpg',/Stelle di Katiusha/i]};
+const rk=q.get('r'),R=Object.hasOwn(RUB,rk||'')?RUB[rk]:null;
+const rd=/^\d{4}-\d\d-\d\d$/.test(q.get('d')||'')?q.get('d'):new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
+const file=id=>String(id).includes('/')?String(id):'lib/'+id+'.m4a';
+const js=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const cerca=async()=>{if(rk==='tg')return['tg/'+rd+'.m4a'];
+ if(rk==='classifica'){const c=await js('tools/classifica.json');return((c&&c.items)||[]).map(i=>file(i[0]))}
+ const p=await js('pal/'+rd+'.json'),f=[];for(const h of(p&&p.hours)||[]){let t=h.t;for(const x of h.items||[]){if(R[2].test(x[2])&&t<=Date.now()&&!f.includes(file(x[0])))f.push(file(x[0]));t+=x[1]*1000}}return f};
+const dm=rd.slice(8)+'/'+rd.slice(5,7);
+const tit=R?R[0]:(q.get('t')||'Radio EDT').slice(0,80), sub=R?(rk==='classifica'?'l\'ultima · dal 5° al 1°':rk==='oroscopo'?'l\'oroscopo del '+dm:'del '+dm):(q.get('s')||'').slice(0,80);
 $('tit').textContent=tit;$('sub').textContent=sub;document.title=tit+' · Riascolta su Radio EDT';
-const c=(q.get('c')||'');if(/^img\/[\w\-\/.]+\.jpg$/.test(c)&&!c.includes('..'))$('cov').src=c;
+const c=R?R[1]:(q.get('c')||'');if(/^img\/[\w\-\/.]+\.jpg$/.test(c)&&!c.includes('..'))$('cov').src=c;
+(async()=>{
+const files=(R?await cerca():(q.get('f')||'').split(',').map(s=>s.trim())).filter(ok).slice(0,R?20:12);
 const a=new Audio();a.preload='metadata';let i=0;
 const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const lab=()=>$('lcd').textContent=files.length>1?'Parte '+(i+1)+' di '+files.length:'';
@@ -68,7 +79,9 @@ a.ontimeupdate=()=>{$('pr').style.width=(a.duration?a.currentTime/a.duration*100
 a.onended=()=>{if(i<files.length-1){i++;a.src=files[i];lab();a.play().catch(()=>{})}else{$('play').textContent='▶';i=0;a.src=files[0];lab()}};
 a.onerror=()=>{if(i<files.length-1){i++;a.src=files[i];lab();a.play().catch(()=>{})}else $('lcd').innerHTML='<span class="err">Questo riascolto non è più disponibile. Ascolta la diretta!</span>'};
 $('bar').onclick=e=>{if(a.duration){const r=$('bar').getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}};
-$('sh').onclick=async()=>{const u=location.href,t='🎧 '+tit+' su Radio EDT';try{if(navigator.share){await navigator.share({title:t,text:t,url:u});return}}catch(e){return}
+})();
+/* si condivide solo il link: così «Copia» copia un indirizzo che si apre nel browser */
+$('sh').onclick=async()=>{const u=R?new URL('r/'+rk+'/'+(rk==='classifica'?'':'?'+rd),location.href).href:location.href;try{if(navigator.share){await navigator.share({title:tit+' su Radio EDT',url:u});return}}catch(e){return}
  try{await navigator.clipboard.writeText(u);$('sh').textContent='✅ Link copiato'}catch(e){prompt('Copia il link:',u)}};
 }
 </script>

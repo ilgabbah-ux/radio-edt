@@ -7,18 +7,13 @@
 # Approvate dal Gabbah il 22/12/2026 (proposte P1-P15 del 20/12, rinumerate E1-E15)
 # Approvate dal Gabbah il 24/12/2026 (proposte P1-P15 del 23/12, rinumerate F1-F15)
 E9 | Mirco | Mirco ha comprato una tuta mimetica così buona che al ritrovo l'hanno dato per disperso.
-F1 | Paletta | Paletta ha montato il navigatore sul T7: l'unico indirizzo salvato è "bar".
 F2 | Paletta | Paletta ha fatto il rodaggio del T7 per due anni: dice che ancora non si fida.
-F3 | Costa | Costa ha regalato al Terrano grigio un portachiavi a forma di carro attrezzi: così si sentono in famiglia.
 F4 | Costa | Il Terrano grigio di Costa ha più bollini del meccanico che della revisione.
 F5 | Miti | Miti ha messo il paraschiena alla bimba per il primo giro in passeggino: omologato pure lui.
 F6 | Miti | Miti conta le ore di sonno come una volta contava i giri in pista: poche e sempre di notte.
 F7 | Purcello | Purcello ha chiesto al pubblico di accendere gli accendini: si sono accese tre moto.
 F8 | Purcello | Purcello ha cambiato le corde della chitarra prima del concerto: la catena della moto aspetta ancora.
-F9 | Mirco | Mirco è stato al capanno tutta la notte in silenzio: il cinghiale si è addormentato prima di lui.
 F10 | Mirco | Mirco ha comprato un fischietto per richiamare le anatre: al ritrovo si sono presentati solo gli Opossum.
 F11 | Sergio | Sergio prova la discesa dal palo dei pompieri sul lampione davanti al bar. Il barista gli ha dato il voto.
 F12 | Sergio | Sergio per il concorso porta la tuta da moto in lavatrice ogni settimana: è l'unico modo che ha di farla girare.
 F13 | Angelo | Angelo ha comprato un cavalletto nuovo per la moto: almeno qualcosa la tiene su.
-F14 | Luigi | Luigi ha insegnato alla XR a restare accesa: le parla piano e non tocca mai la manopola.
-F15 | Gabbah | Il Gabbah fa gli esercizi di riabilitazione in garage: la moto lo guarda e fa il tifo.

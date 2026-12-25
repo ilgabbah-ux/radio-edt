@@ -18,7 +18,19 @@ met=[x for x in clip if 'meteo' in x[2].lower()]
 if not met: manca.append('meteo del pilota delle 8:15')
 par=[x for x in par if 'meteo' not in x[2].lower()]
 if len(par)<3: manca.append(f'parlati nuovi del giorno: {len(par)} su 3')
-if dd.weekday()<5:
+# Calendario scolastico Piemonte 2026/27 (DGR n. 2541 dell'11/05/2026): barzellette di Maggie solo nei giorni di scuola.
+# Aggiornare ANNO e VACANZE ogni anno scolastico. Fuori dall'anno scolastico (estate) niente barzellette.
+ANNO=(datetime.date(2026,9,14),datetime.date(2027,6,10))
+VACANZE=[(datetime.date(2026,12,7),datetime.date(2026,12,8)),   # ponte dell'Immacolata
+         (datetime.date(2026,12,23),datetime.date(2027,1,6)),   # vacanze di Natale
+         (datetime.date(2027,2,6),datetime.date(2027,2,10)),    # Carnevale
+         (datetime.date(2027,3,25),datetime.date(2027,3,30)),   # Pasqua
+         (datetime.date(2027,6,2),datetime.date(2027,6,2))]     # Festa della Repubblica
+FESTE=[(11,1),(12,8),(12,25),(12,26),(1,1),(1,6),(4,25),(5,1),(6,2)]   # festività nazionali (mese, giorno)
+def giorno_di_scuola(g):
+    if g.weekday()>=5 or (g.month,g.day) in FESTE or not ANNO[0]<=g<=ANNO[1]: return False
+    return not any(a<=g<=b for a,b in VACANZE)
+if giorno_di_scuola(dd):
     vecchie=[x[0] for h in H.values() for x in h if str(x[0]).startswith('v-maggie-')]
     if vecchie or len(mag)<3: manca.append(f'barzellette di Maggie nuove: {len(mag)} su 3 (ancora in onda le vecchie: {", ".join(vecchie) or "nessuna"})')
 for f in {x[0] for h in H.values() for x in h if '/' in str(x[0])}:

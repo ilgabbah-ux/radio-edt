@@ -31,7 +31,7 @@ Obiettivo: il TG del giorno, letto dal Gabbah, va in onda alle 7:30, 12:30, 16:3
 10. Se le notizie non si trovano o qualcosa va storto: NON pubblicare un TG vecchio. Il palinsesto va avanti con la musica.
 
 
-## Barzellette di Maggie (solo giorni di scuola, lun–ven non festivi)
+## Barzellette di Maggie (solo giorni di scuola, lun–ven non festivi: calendario Piemonte in `tools/controllo.py`, funzione giorno_di_scuola)
 Ogni mattina 3 barzellette NUOVE per bambini (pulite, brevi, 15–25 s l'una), mai ripetute: prima leggi `tools/maggie_usate.txt` e scegline di diverse, poi aggiungi una riga per ognuna (data + battuta finale).
 Voce Maggie m8F8F2jyrUFZrIlGrm0e (eleven_v4, generations_count 1). Poi, per ognuna:
 `python3 tools/clip.py AAAA-MM-GG 7 15 "Le Barzellette di Maggie" b1.mp3 --al-posto-di v-maggie-1`

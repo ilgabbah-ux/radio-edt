@@ -30,6 +30,9 @@ FESTE=[(11,1),(12,8),(12,25),(12,26),(1,1),(1,6),(4,25),(5,1),(6,2)]   # festivi
 def giorno_di_scuola(g):
     if g.weekday()>=5 or (g.month,g.day) in FESTE or not ANNO[0]<=g<=ANNO[1]: return False
     return not any(a<=g<=b for a,b in VACANZE)
+# Promemoria: il giorno dopo la fine delle lezioni e poi ogni giorno dal 1° settembre, finché ANNO/VACANZE non sono aggiornati.
+if dd==ANNO[1]+datetime.timedelta(days=1) or (dd>ANNO[1] and dd>=datetime.date(ANNO[1].year,9,1)):
+    manca.append('calendario scolastico da aggiornare in tools/controllo.py (ANNO e VACANZE del nuovo anno, dalla delibera della Regione Piemonte)')
 if giorno_di_scuola(dd):
     vecchie=[x[0] for h in H.values() for x in h if str(x[0]).startswith('v-maggie-')]
     if vecchie or len(mag)<3: manca.append(f'barzellette di Maggie nuove: {len(mag)} su 3 (ancora in onda le vecchie: {", ".join(vecchie) or "nessuna"})')

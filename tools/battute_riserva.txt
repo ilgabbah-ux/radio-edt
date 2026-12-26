@@ -6,12 +6,8 @@
 # Approvate dal Gabbah il 19/12/2026 (proposte P1-P15 del 19/12, rinumerate D1-D15)
 # Approvate dal Gabbah il 22/12/2026 (proposte P1-P15 del 20/12, rinumerate E1-E15)
 # Approvate dal Gabbah il 24/12/2026 (proposte P1-P15 del 23/12, rinumerate F1-F15)
-E9 | Mirco | Mirco ha comprato una tuta mimetica così buona che al ritrovo l'hanno dato per disperso.
-F2 | Paletta | Paletta ha fatto il rodaggio del T7 per due anni: dice che ancora non si fida.
-F4 | Costa | Il Terrano grigio di Costa ha più bollini del meccanico che della revisione.
 F5 | Miti | Miti ha messo il paraschiena alla bimba per il primo giro in passeggino: omologato pure lui.
 F6 | Miti | Miti conta le ore di sonno come una volta contava i giri in pista: poche e sempre di notte.
-F7 | Purcello | Purcello ha chiesto al pubblico di accendere gli accendini: si sono accese tre moto.
 F8 | Purcello | Purcello ha cambiato le corde della chitarra prima del concerto: la catena della moto aspetta ancora.
 F10 | Mirco | Mirco ha comprato un fischietto per richiamare le anatre: al ritrovo si sono presentati solo gli Opossum.
 F11 | Sergio | Sergio prova la discesa dal palo dei pompieri sul lampione davanti al bar. Il barista gli ha dato il voto.

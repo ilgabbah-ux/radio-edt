@@ -1,1 +1,17 @@
 # Battute PROPOSTE (da approvare dal Gabbah: NON usarle prima). Formato: id | personaggio | battuta
+# Proposte del 26/12/2026 (riserva scesa a 7): da approvare dal Gabbah
+G1 | Paletta | Paletta ha messo l'antifurto satellitare sul T7: segnala solo quando si allontana dal bar.
+G2 | Paletta | Paletta lava il T7 prima di uscire e dopo essere tornato: in mezzo, ha preso solo un caffè.
+G3 | Costa | Costa ha regalato al Terrano grigio un deodorante a forma di pino: almeno l'odore del bosco lo sente.
+G4 | Costa | Il Terrano grigio di Costa ha il navigatore che, invece dell'indirizzo, chiede il numero dell'officina.
+G5 | Miti | Miti ha montato le luci supplementari sul passeggino: ora la bimba vede il fango prima di lui.
+G6 | Miti | Miti fa il rodaggio del passeggino nuovo: niente sterrato per i primi mille metri.
+G7 | Purcello | Purcello ha fatto stage diving al concerto: il pubblico l'ha preso e l'ha portato fino al bar.
+G8 | Purcello | Purcello ha scritto una ballata rock sulla sua moto: dura poco, come l'ultima uscita.
+G9 | Mirco | Mirco ha montato il richiamo per cinghiali sulla moto: ora lo seguono a ogni giro.
+G10 | Mirco | Mirco si apposta all'alba nel capanno: l'unico che arriva puntuale è il caffè del termos.
+G11 | Sergio | Sergione si allena per il concorso salendo le scale col casco da moto: dice che è per abituarsi al peso.
+G12 | Sergio | Sergione non esce in moto fino a marzo: la moto ha chiesto di poter fare il concorso al posto suo.
+G13 | Angelo | Angelo ha trovato la data dell'ultimo cambio olio: era scritta sul calendario del 2019.
+G14 | Luigi | Luigi parcheggia la XR solo in discesa: così, se si spegne, riparte a spinta.
+G15 | Gabbah | Il Gabbah ha messo un adesivo "titanio inside" sulla gamba: ora vuole anche lo sponsor.

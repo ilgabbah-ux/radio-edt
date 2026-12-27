@@ -1,43 +1,52 @@
 [
  {
-  "id": "s-tsm-hammer-to-fall",
-  "title": "Hammer to Fall – The Sound Machine (cover Queen)",
-  "voti": 3,
-  "emoji": {
-   "🍺": 3
-  }
- },
- {
-  "id": "s-tsm-thunderstruck",
-  "title": "Thunderstruck – The Sound Machine (cover AC/DC)",
-  "voti": 2,
+  "id": "s-tsm-rockin-in-the-free-world",
+  "title": "Rockin' in the Free World – The Sound Machine (cover Neil Young)",
+  "voti": 6,
   "emoji": {
    "🤘": 1,
-   "🍺": 1
+   "🍺": 1,
+   "😂": 2,
+   "🔥": 2
   }
  },
  {
-  "id": "s-i-re-dell-ignoranza-4x4",
-  "title": "I Re dell'Ignoranza 4x4",
-  "voti": 1,
+  "id": "s-disgelo-dance",
+  "title": "Disgelo Dance",
+  "voti": 4,
   "emoji": {
+   "🍺": 2,
+   "🤘": 1,
    "🔥": 1
   }
  },
  {
-  "id": "s-rock-2-life",
-  "title": "Rock fino alla Fine",
-  "voti": 1,
+  "id": "s-a-te-e-famiglia",
+  "title": "A te e famiglia!",
+  "voti": 3,
   "emoji": {
-   "🍺": 1
+   "🤘": 1,
+   "🍺": 1,
+   "😂": 1
   }
  },
  {
-  "id": "s-mirco-e-gabbah-fest",
-  "title": "Mirco e Gabbah Fest",
-  "voti": 1,
+  "id": "s-spinta-divina",
+  "title": "Spinta Divina",
+  "voti": 3,
   "emoji": {
-   "🤘": 1
+   "🍺": 1,
+   "🤘": 2
+  }
+ },
+ {
+  "id": "s-salita-infame-giro-easy-cap-3",
+  "title": "Salita Infame – Giro Easy Cap. 3",
+  "voti": 3,
+  "emoji": {
+   "🤘": 1,
+   "😂": 1,
+   "🍺": 1
   }
  }
 ]

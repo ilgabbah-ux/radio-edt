@@ -1573,5 +1573,23 @@
   "src": "A_TE_E_FAMIGLIA.mp3",
   "xmas": true,
   "xf": 1.15
+ },
+ {
+  "id": "s-krampus",
+  "title": "Krampus",
+  "kind": "song",
+  "dur": 179.6,
+  "src": "KRAMPUS.mp3",
+  "xmas": true,
+  "xf": 2.0
+ },
+ {
+  "id": "s-snow-me-your-love",
+  "title": "Snow Me Your Love",
+  "kind": "song",
+  "dur": 173.6,
+  "src": "Snow me your love.mp3",
+  "xmas": true,
+  "xf": 1.05
  }
 ]

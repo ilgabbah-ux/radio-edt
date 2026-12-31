@@ -1,17 +1,1 @@
 # Battute PROPOSTE (da approvare dal Gabbah: NON usarle prima). Formato: id | personaggio | battuta
-# Proposte del 30/12/2026 (ricambio di metà settimana): servono l'ok del Gabbah
-H1 | Paletta | Paletta ha comprato le borse laterali per il T7: dentro ci tiene il panno per lucidarlo e la tessera del bar.
-H2 | Paletta | Paletta ha fatto il tagliando al T7 a 300 km: il meccanico ha trovato solo polvere di caffè.
-H3 | Costa | Il Terrano grigio di Costa ha festeggiato Capodanno in officina: il meccanico gli ha fatto pure gli auguri.
-H4 | Costa | Costa ha messo il Terrano grigio nella lista dei buoni propositi: "arrivare a destinazione".
-H5 | Miti | Miti ha messo il paramani al passeggino: dice che d'inverno la bimba guida meglio.
-H6 | Miti | Miti misura i progressi della bimba come i tempi in pista: oggi ha fatto un giro del salotto in quattro minuti.
-H7 | Purcello | Purcello ha cambiato le corde della chitarra con i raggi della ruota: suona sempre in tensione.
-H8 | Purcello | Al concerto Purcello ha chiesto al pubblico le corna: gli hanno risposto con le leve della frizione.
-H9 | Mirco | Mirco ha mimetizzato la moto da cespuglio per la caccia: adesso non la trova più nemmeno lui.
-H10 | Mirco | Mirco ha appeso il trofeo al garage: è la marmitta che ha perso inseguendo un cinghiale.
-H11 | Sergio | Sergione si allena per il concorso con l'idrante: ha lavato la moto così forte che adesso è pulita fino a marzo.
-H12 | Sergio | Sergione fa il nodo da pompiere anche ai lacci degli stivali da cross: per toglierli serve la squadra.
-H13 | Angelo | La moto di Angelo ha la spia dell'olio accesa da così tanto che ormai la usano come luce di posizione.
-H14 | Luigi | Luigi ha fatto il conto alla rovescia di Capodanno con la XR accesa: per paura, l'ha tenuta in moto fino alla Befana.
-H15 | Gabbah | Il Gabbah ha fatto la prima uscita col femore di titanio: al metal detector del bar ha suonato pure il casco.

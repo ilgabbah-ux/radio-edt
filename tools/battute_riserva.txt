@@ -15,11 +15,8 @@ G9 | Mirco | Mirco ha montato il richiamo per cinghiali sulla moto: ora lo seguo
 H2 | Paletta | Paletta ha fatto il tagliando al T7 a 300 km: il meccanico ha trovato solo polvere di caffè.
 H4 | Costa | Costa ha messo il Terrano grigio nella lista dei buoni propositi: "arrivare a destinazione".
 H5 | Miti | Miti ha messo il paramani al passeggino: dice che d'inverno la bimba guida meglio.
-H6 | Miti | Miti misura i progressi della bimba come i tempi in pista: oggi ha fatto un giro del salotto in quattro minuti.
 H7 | Purcello | Purcello ha cambiato le corde della chitarra con i raggi della ruota: suona sempre in tensione.
 H8 | Purcello | Al concerto Purcello ha chiesto al pubblico le corna: gli hanno risposto con le leve della frizione.
 H10 | Mirco | Mirco ha appeso il trofeo al garage: è la marmitta che ha perso inseguendo un cinghiale.
 H11 | Sergio | Sergione si allena per il concorso con l'idrante: ha lavato la moto così forte che adesso è pulita fino a marzo.
 H12 | Sergio | Sergione fa il nodo da pompiere anche ai lacci degli stivali da cross: per toglierli serve la squadra.
-H13 | Angelo | La moto di Angelo ha la spia dell'olio accesa da così tanto che ormai la usano come luce di posizione.
-H15 | Gabbah | Il Gabbah ha fatto la prima uscita col femore di titanio: al metal detector del bar ha suonato pure il casco.
